@@ -1,0 +1,33 @@
+noise,group,model,comments,hate_comments,mean_words_changed,flip_%,recall_drop,comments_used
+random,key word changed,Word TF-IDF,909,598,3.108,30.913,0.304,all changed
+random,key word changed,Char TF-IDF,909,598,3.108,19.032,0.156,all changed
+random,key word changed,BiLSTM + FastText,909,598,3.108,21.562,0.204,all changed
+random,key word changed,XLM-R,909,598,3.108,24.642,0.217,all changed
+random,no key word changed,Word TF-IDF,7716,1835,2.536,8.087,-0.002,all changed
+random,no key word changed,Char TF-IDF,7716,1835,2.536,6.752,0.023,all changed
+random,no key word changed,BiLSTM + FastText,7716,1835,2.536,5.512,0.001,all changed
+random,no key word changed,XLM-R,7716,1835,2.536,5.893,0.02,all changed
+rules,key word changed,Word TF-IDF,912,600,3.126,30.373,0.293,all changed
+rules,key word changed,Char TF-IDF,912,600,3.126,16.228,0.135,all changed
+rules,key word changed,BiLSTM + FastText,912,600,3.126,19.627,0.179,all changed
+rules,key word changed,XLM-R,912,600,3.126,20.724,0.181,all changed
+rules,no key word changed,Word TF-IDF,7732,1833,2.54,8.057,0.005,all changed
+rules,no key word changed,Char TF-IDF,7732,1833,2.54,6.105,0.017,all changed
+rules,no key word changed,BiLSTM + FastText,7732,1833,2.54,5.117,0.006,all changed
+rules,no key word changed,XLM-R,7732,1833,2.54,5.294,0.008,all changed
+random,key word changed,Word TF-IDF,269,184,1.0,34.201,0.299,one changed word
+random,key word changed,Char TF-IDF,269,184,1.0,20.074,0.125,one changed word
+random,key word changed,BiLSTM + FastText,269,184,1.0,16.233,0.156,one changed word
+random,key word changed,XLM-R,269,184,1.0,22.924,0.183,one changed word
+random,no key word changed,Word TF-IDF,3049,795,1.0,6.658,0.0,one changed word
+random,no key word changed,Char TF-IDF,3049,795,1.0,6.494,0.036,one changed word
+random,no key word changed,BiLSTM + FastText,3049,795,1.0,4.646,0.007,one changed word
+random,no key word changed,XLM-R,3049,795,1.0,5.302,0.019,one changed word
+rules,key word changed,Word TF-IDF,267,183,1.0,30.337,0.262,one changed word
+rules,key word changed,Char TF-IDF,267,183,1.0,16.854,0.098,one changed word
+rules,key word changed,BiLSTM + FastText,267,183,1.0,14.856,0.095,one changed word
+rules,key word changed,XLM-R,267,183,1.0,17.104,0.118,one changed word
+rules,no key word changed,Word TF-IDF,3048,789,1.0,7.185,0.013,one changed word
+rules,no key word changed,Char TF-IDF,3048,789,1.0,4.757,0.024,one changed word
+rules,no key word changed,BiLSTM + FastText,3048,789,1.0,4.364,0.008,one changed word
+rules,no key word changed,XLM-R,3048,789,1.0,4.549,0.011,one changed word

@@ -1,0 +1,363 @@
+# Results record: Robustness of Romanized Bangla Hate Speech Classification to Spelling Variation
+
+**Last updated:** 2026-12-01
+
+**Current DRAFT target message** (to be revised after step 6 review and the human tests):
+"Romanized Bangla classifiers look robust to average spelling variation, but they fail on
+unseen spellings and on misspelled key words. The most accurate model is not the most
+robust, and augmentation gives much less than it seems under fair evaluation."
+
+How to read this file: every number comes from a saved file in `results/` (named under
+*Source*). Notebooks: 01 = `01_model_building`, 02 = `02_spelling_robustness`,
+03 = `03_improvement`, 04 = `04_noise_extensions`. "Drop" = clean score minus noisy score.
+Unless stated, values are mean over seeds (3 model seeds for BiLSTM and XLM-R, 3 perturbation
+seeds for noise) and intervals are 95% bootstrap CIs (1,000 resamples of the test set).
+Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
+**superseded** = replaced by newer evidence (see Section 4).
+
+---
+
+## 1. Main findings (headline)
+
+1. **Clean test: char TF-IDF and XLM-R tie for best.** Macro-F1 char TF-IDF 0.770 [0.755, 0.784],
+   XLM-R 0.770 ± 0.004 [0.756, 0.783]; paired difference 0.000 [-0.010, +0.011]. BiLSTM + FastText
+   0.754 ± 0.005 [0.741, 0.768]; word TF-IDF 0.746 [0.732, 0.762].
+   *Source:* 01 §6.6, `model_comparison_seeds.csv`, `model_pairwise_bootstrap.csv`.
+2. **Re-spelling key hate words is the most damaging noise.** Changing only key-word occurrences
+   (4.2% of words) lowers hate recall by 0.093-0.165, vs at most 0.004 for a matched control that
+   changes the same number of other words; extra macro-F1 drop (targeted - control) is significant
+   for every model, e.g. word TF-IDF +0.048 [0.037, 0.060], XLM-R +0.032 [0.024, 0.040].
+   *Source:* 04 §12.4, `targeted_runs.csv`, `targeted_vs_control_bootstrap.csv`. *Status:* draft.
+3. **Average spelling noise mostly costs hate recall.** With about half of the words re-spelled
+   (46%), hate recall falls 0.053-0.126 and 8.7-14.7% of predictions flip, while macro-F1 falls
+   only 0.023-0.053. *Source:* 02 §8.4, `bias_summary.csv`.
+4. **Which model is "most robust" depends on how realistic the noise is.** Under single-change
+   noise XLM-R drops more than the BiLSTM (random 50%: +0.010 [0.002, 0.018]); under realistic
+   multi-change noise they tie (+0.002 [-0.006, +0.010]); under key-word noise char TF-IDF is
+   best (vs XLM-R -0.010 [-0.018, -0.002]). Word TF-IDF is the least robust in every setting
+   (e.g. multi-change 50%: char -0.015 [-0.027, -0.003] vs word).
+   *Source:* `bias_drop_bootstrap.csv`, `multi_model_bootstrap.csv`, `targeted_model_bootstrap.csv`.
+5. **Our generated noise is gentler than real spelling variation.** Single-change rules alter
+   1.10 letters per word on average, vs 1.61 for real BanTH same-word spellings and 2.26 for
+   Dakshina; drops measured with single-change noise are lower bounds.
+   *Source:* 04 §10.1, `edit_distance_comparison.csv`.
+6. **Augmentation helps little on fair noise but clearly on key-word noise; normalization does
+   not help.** On random/attested noise gains are small and model-specific (word TF-IDF random 25%
+   +0.008 [0.001, 0.015]; XLM-R attested 50% +0.007 [0.002, 0.011]); on targeted noise three models
+   gain (word TF-IDF +0.015 [0.007, 0.024], XLM-R +0.013 [0.008, 0.019], BiLSTM +0.010
+   [0.006, 0.015] at 100%), but the BiLSTM and XLM-R lose about 0.02 hate precision. Lookup
+   normalization: no fair-test gain has a CI above 0.
+   *Source:* `aug_bootstrap_gain.csv`, `targeted_aug_bootstrap.csv`, `norm_bootstrap_gain.csv`.
+
+---
+
+## 2. Findings by section
+
+### Section 2: Data (notebook 01)
+- **F2.1 Class balance is identical in all splits:** 28.43% hate (train 8,495 / 29,879; val
+  1,062 / 3,736; test 1,062 / 3,735). *Source:* 01 §2.3, `class_balance.csv`. *Status:* confirmed (2026-11-27).
+- **F2.2 Data are clean:** no missing, empty or exact-duplicate texts; near-duplicates train 57,
+  val 3, test 3; texts shared across splits: train-val 14, train-test 9, val-test 2.
+  *Source:* 01 §2.4, `data_quality.csv`, `split_overlap.csv`. *Status:* confirmed (2026-11-27).
+- **F2.3 Comments are short:** median 7 words in every split (train mean 10.2, 95th percentile 27,
+  99th 55). *Source:* 01 §2.5, `text_length_stats.csv`. *Status:* confirmed (2026-11-27).
+- **F2.4 Spelling variation is common in BanTH itself:** e.g. the word for "good" appears as
+  valo 1,051, vlo 178, balo 109, bhalo 106, vhalo 35 times; "now" as akhon 636, ekhon 424, akon 206.
+  *Source:* 01 §2.8, `spelling_variants_handpicked.csv`, `spelling_variants_auto.csv`. *Status:* confirmed (2026-11-27).
+
+### Section 3: Preprocessing (notebook 01)
+- **F3.1 Cleaning never changes spelling:** only lowercasing, @mentions, URLs and whitespace;
+  90.0% of train texts change (almost all by lowercasing), 4 mentions and 0 URLs removed in train,
+  0 unexpected changes. *Source:* 01 §3.4-3.5, `cleaning_report.csv`. *Status:* confirmed (2026-11-27).
+- **F3.2 Emojis are kept and some carry label signal:** hate rate with 😡 49.8%, 🤬 56.8%, ❤ 5.1%
+  (base rate 28.4%). *Source:* 01 §3.2, `emoji_hate_rate_train.csv`. *Status:* confirmed (2026-11-27).
+
+### Sections 4-6: Models and comparison (notebook 01)
+- **F4.1 TF-IDF settings chosen on val:** word C = 3.0 (val macro-F1 0.750), char C = 1.0 (0.769).
+  *Source:* 01 §4.3, `tfidf_tuning_val.csv`. *Status:* confirmed (2026-11-27).
+- **F4.2 TF-IDF test macro-F1:** word 0.746, char 0.770 (majority class 0.417).
+  *Source:* 01 §4.5, `baseline_scores.csv`. *Status:* confirmed (2026-11-27).
+- **F5.1 BiLSTM setting chosen on val with 3 seeds:** lr 1e-3, dropout 0.3, mean+max pooling,
+  val 0.7654 ± 0.0015 (next best 0.7621 ± 0.0037 and 0.7609 ± 0.0016).
+  *Source:* 01 §5.9, `bilstm_tuning_val.csv`, `bilstm_seed_selection_val.csv`. *Status:* confirmed (2026-11-30).
+- **F5.2 BiLSTM test:** macro-F1 0.7543 ± 0.0051, hate F1 0.650 ± 0.017, hate recall
+  0.658 ± 0.063 (recall varies most between seeds). *Source:* 01 §5.10, `bilstm_seed_summary.csv`.
+  *Status:* confirmed (2026-11-30).
+- **F6.1 XLM-R (3 seeds, schedule B):** test macro-F1 0.7702 ± 0.0036, val 0.7712 ± 0.0074,
+  hate recall 0.682 ± 0.008. *Source:* 01 §6.5, `xlmr_seed_summary.csv`, `xlmr_seed_scores.csv`.
+  *Status:* confirmed (2026-11-30).
+- **F6.2 Paired comparison (test macro-F1):** char vs XLM-R +0.000 [-0.010, +0.011] (tie);
+  char vs BiLSTM +0.016 [0.004, 0.028]; XLM-R vs BiLSTM +0.016 [0.006, 0.027]; char vs word
+  +0.024 [0.010, 0.037]; XLM-R vs word +0.024 [0.011, 0.038]; BiLSTM vs word +0.008
+  [-0.005, +0.021] (not significant). *Source:* 01 §6.6, `model_pairwise_bootstrap.csv`.
+  *Status:* confirmed (2026-11-30).
+
+### Section 7: Spelling rules and noise (notebook 02)
+- **F7.1 391 spelling rules from Dakshina** (each seen in at least 200 spelling pairs), in 9 types;
+  vowel swap is the most frequent type (55 rules, 199,254 pairs).
+  *Source:* 02 §7.2, `spelling_rules.csv`, `spelling_rule_types.csv`. *Status:* confirmed (2026-11-30).
+- **F7.2 English words are protected:** without the filter 623 of 8,019 rule changes (7.8%) would
+  hit English words; with the Brown + modern list, 0. *Source:* 02 §7.6, `english_skip_check.csv`.
+  *Status:* confirmed (2026-11-30).
+- **F7.3 Attested spellings:** 4,366 spelling pairs for 2,206 words, from BanTH train only
+  (e.g. valo -> vlo, balo, bhalo). *Source:* 02 §7.5, `attested_variants.csv`. *Status:* confirmed (2026-11-30).
+- **F7.4 Realism on train:** 42.9% of rule-generated spellings already occur in BanTH train,
+  vs 23.9% for random letter edits (attested 100% by design).
+  *Source:* 02 §7.7, `perturb_realism_train.csv`. *Status:* confirmed (2026-11-30).
+- **F7.5 Noisy test sets:** 27 official sets (3 types x 10/25/50% x 3 seeds) + 9 matched sets.
+  Words actually changed: attested 4.75 / 11.82 / 23.56%, rules 9.34 / 23.13 / 46.33%, random
+  9.29 / 23.03 / 46.16%. *Source:* 02 §7.8-7.10, `noisy_test_overview.csv`. *Status:* confirmed (2026-11-30).
+
+### Section 8: Bias measurement (notebook 02)
+- **F8.1 Noise mostly costs hate recall:** at 25% (rules/random) recall drop 0.035-0.058, flips
+  5.1-8.1%; at 50% recall drop 0.053-0.126, flips 8.7-14.7%, macro-F1 drop 0.023-0.053.
+  *Source:* 02 §8.4, `bias_summary.csv`. *Status:* confirmed (2026-11-30).
+- **F8.2 Word TF-IDF is the least robust:** 50% rules noise, gaps in drop vs word TF-IDF: char
+  -0.024 [-0.037, -0.011], BiLSTM -0.025 [-0.036, -0.014], XLM-R -0.016 [-0.028, -0.004].
+  *Source:* 02 §8.7, `bias_drop_bootstrap.csv`. *Status:* confirmed (2026-11-30; still holds under multi-change, F11.4).
+- **F8.3 XLM-R drops more than the BiLSTM at 50% single-change noise:** rules +0.009 [0.001, 0.017],
+  random +0.010 [0.002, 0.018]. *Source:* 02 §8.7, `bias_drop_bootstrap.csv`.
+  *Status:* superseded (2026-12-01): holds only for single-change noise (Section 4).
+- **F8.4 Real spellings hurt least on the same words:** matched sets at 25% (11.8% of words),
+  macro-F1 drop attested 0.001-0.006 vs rules 0.004-0.013 and random 0.006-0.014.
+  *Source:* 02 §8.6, `bias_matched_25.csv`. *Status:* confirmed (2026-11-30); caveat C1.
+- **F8.5 Unseen spellings hurt XLM-R, not the BiLSTM:** 56.4% (rules) and 75.5% (random) of new
+  spellings never occur in train (attested 0%). With one changed word, unseen spellings raise
+  XLM-R flips in all 4 settings (+1.1 to +2.3 points, e.g. random 50%: 7.09 -> 9.40%), not the
+  BiLSTM's (7.09 -> 6.54%); word TF-IDF flips more when the new spelling is a known word.
+  *Source:* 02 §8.11, `bias_unseen_share.csv`, `bias_seen_unseen.csv`. *Status:* confirmed (2026-11-30).
+- **F8.6 RQ3, rule types differ little:** flip rate averaged over models 4.4-5.7% for the 8 main
+  types (vowel swap highest, consonant changes lowest); word TF-IDF is hit hardest by h add (12.3%).
+  *Source:* 02 §8.8, `bias_rq3_rule_types.csv`. *Status:* confirmed (2026-11-30).
+- **F8.7 Emojis do not cushion the spelling drop:** removing emojis changes drops by -0.0017 to
+  +0.0021. *Source:* 02 §8.9, `bias_emoji_ablation.csv`. *Status:* confirmed (2026-11-30).
+- **F8.8 Topic check inconclusive:** no consistent flip difference for "hasina" (117 comments) or
+  "police" (202); "meye" comments flip 15.0-20.3% vs 6.3-9.7% but n = 20.
+  *Source:* 02 §8.10, `bias_topic_check.csv`. *Status:* confirmed (2026-11-30).
+
+### Section 9: Augmentation and normalization (notebook 03)
+- **F9.1 Augmented train and clean scores:** 29,879 comments + 22,778 re-spelled copies (25% rules
+  noise, seed 1000); clean test macro-F1 changes by -0.0025 to +0.0027 (XLM-R 0.770 -> 0.768).
+  *Source:* 03 §9.1.6, `aug_comparison.csv`. *Status:* confirmed (2026-12-01).
+- **F9.2 Big gains only under rules noise (not a fair test):** 50% drop word TF-IDF 0.048 -> 0.023,
+  XLM-R 0.032 -> 0.019. *Source:* 03 §9.1.6, `aug_comparison.csv`. *Status:* confirmed (2026-12-01).
+- **F9.3 Fair-noise gains are small and model-specific:** word TF-IDF random 25% +0.008
+  [0.001, 0.015] (matched threshold 25%: +0.009 [0.002, 0.016]; 50%: +0.010 [0.001, 0.019]);
+  XLM-R attested 50% +0.007 [0.002, 0.011] (matched 25%: +0.004 [0.001, 0.008]); BiLSTM and char
+  TF-IDF: no CI above 0. *Source:* 03 §9.1.9, `aug_bootstrap_gain.csv`. *Status:* confirmed (2026-12-01).
+- **F9.4 BiLSTM and XLM-R shift toward predicting hate after augmentation:** % predicted hate
+  29.1 -> 31.7 and 29.2 -> 31.4; hate precision 0.646 -> 0.628 and 0.664 -> 0.643. With
+  val-matched thresholds (0.447-0.628) none of the BiLSTM's gains is significant.
+  *Source:* 03 §9.1.7-9.1.9, `aug_comparison.csv`, `aug_thresholds.csv`, `aug_bootstrap_gain.csv`.
+  *Status:* confirmed (2026-12-01).
+- **F9.5 Lookup normalization does not help:** 1,498 attested spellings mapped to 713 canonical
+  ones; clean macro-F1 changes by at most 0.0013; on fair tests (random, rules) gains range
+  -0.002 to +0.004 and no CI is above 0. *Source:* 03 §9.2, `norm_comparison.csv`,
+  `norm_bootstrap_gain.csv`. *Status:* confirmed (2026-12-01).
+
+### Section 10: Noise diagnosis (notebook 04)
+- **F10.1 Real users change more letters per word:** mean edit distance BanTH same-word pairs 1.61
+  (47.4% change 2+ letters), Dakshina 2.26 (68.2%); our rules 1.10 (10.3%), random 1.25 (25.3%,
+  all swaps), attested noise 1.09. *Source:* 04 §10.1, `edit_distance_comparison.csv`. *Status:* confirmed (2026-12-01).
+- **F10.2 Key words are rarely hit by our noise:** key words (top 300 hate log-odds in train, seen
+  in 10+ comments) are 4.4% of changed words at 25% rules/random noise, about their share of
+  changeable test words. *Source:* 04 §10.2, `keywords_train.csv` + `data/processed/noisy/changes.csv`.
+  *Status:* confirmed (2026-12-01).
+- **F10.3 When a key word changes, models fail:** all changed comments at 25%: flips 16.2-30.9% vs
+  5.1-8.1% without a key word, hate recall drop 0.135-0.304 vs -0.002 to 0.023; with exactly one
+  changed word: flips 14.9-34.2% vs 4.4-7.2%. *Source:* 04 §10.2, `keyword_flips.csv`.
+  *Status:* confirmed (2026-12-01); caveat C9.
+
+### Section 11: Multi-change noise (notebook 04)
+- **F11.1 Multi-change noise matches real edit distances:** 1.58 letters per word vs 1.61 real
+  (total variation distance 0.016; single rules 0.371), on exactly the same words as the rules sets.
+  *Source:* 04 §11.3, `multi_edit_distance_match.csv`. *Status:* confirmed (2026-12-01).
+- **F11.2 Realism of multi-change spellings:** 100% pass the same-word check (single rules 98.5%),
+  but only 31.3% already occur in BanTH train (single rules 42.9%); 10.41% show an odd sign
+  (single rules 6.26%, attested noise 0.22%). *Source:* 04 §11.3, 11.8, `multi_realism.csv`,
+  `multi_odd_forms.csv`. *Status:* F11.2 realism confirmed (2026-12-01); odd-form count draft.
+- **F11.3 Realistic noise hurts letter-level models more:** extra drop (multi - single, 50%):
+  char +0.010 [0.004, 0.017], BiLSTM +0.012 [0.007, 0.017], XLM-R +0.005 [-0.000, +0.011],
+  word +0.001 [-0.005, +0.008]. *Source:* 04 §11.5, `multi_vs_single_bootstrap.csv`. *Status:* confirmed (2026-12-01).
+- **F11.4 Under realistic noise only word TF-IDF stays clearly less robust:** 50% gaps vs word:
+  char -0.015 [-0.027, -0.003], BiLSTM -0.014 [-0.025, -0.002], XLM-R -0.012 [-0.024, +0.000];
+  XLM-R vs BiLSTM +0.002 [-0.006, +0.010]; char vs XLM-R -0.003 [-0.013, +0.006].
+  *Source:* 04 §11.7, `multi_model_bootstrap.csv`. *Status:* draft.
+- **F11.5 Augmentation on multi-change noise (weaker test):** only word TF-IDF gains (25%: +0.011
+  [0.004, 0.018]; 50%: +0.011 [0.001, 0.019]). *Source:* 04 §11.5, `multi_aug_bootstrap.csv`.
+  *Status:* confirmed (2026-12-01).
+
+### Section 12: Targeted key-word noise (notebook 04)
+- **F12.1 Setup and coverage:** 283 changeable key words (17 English ones skipped) occur in 969 test
+  comments (26%); 50.0% of their occurrences have attested spellings (other words 50.7%), so the
+  matched control uses the same mix of real and multi-change spellings.
+  *Source:* 04 §12.1, `targeted_attested_coverage.csv`. *Status:* draft.
+- **F12.2 Key-word noise vs matched control:** at 100% (4.16% of words), hate recall drop word
+  0.165, BiLSTM 0.122, XLM-R 0.119, char 0.093 vs at most 0.004 for the control; changed comments
+  flip 13.9-28.8% vs 3.8-5.7%; all 8 targeted - control gaps significant (e.g. BiLSTM +0.037
+  [0.028, 0.045]). *Source:* 04 §12.4, `targeted_runs.csv`, `targeted_changed_comments.csv`,
+  `targeted_vs_control_bootstrap.csv`. *Status:* draft.
+- **F12.3 Char TF-IDF is most robust to key-word noise:** 100% gaps: char vs XLM-R -0.010
+  [-0.018, -0.002], vs BiLSTM -0.012 [-0.021, -0.004], vs word -0.027 [-0.038, -0.016]; XLM-R vs
+  BiLSTM -0.002 [-0.011, +0.006]. *Source:* 04 §12.4, `targeted_model_bootstrap.csv`. *Status:* draft.
+- **F12.4 Augmentation helps on key-word noise:** gains at 100%: word +0.015 [0.007, 0.024], XLM-R
+  +0.013 [0.008, 0.019], BiLSTM +0.010 [0.006, 0.015], char +0.002 [-0.003, +0.007]; no gain on the
+  control; mostly fewer hate -> non-hate flips; BiLSTM and XLM-R precision still about 0.02 lower.
+  *Source:* 04 §12.5, `targeted_aug_bootstrap.csv`, `targeted_aug_comparison.csv`. *Status:* draft.
+
+---
+
+## 3. Superseded findings
+
+| Old claim (first stated) | New evidence | Why it changed | Date |
+|---|---|---|---|
+| "XLM-R drops significantly more than the BiLSTM at 50%" (Section 8, 2026-11-30): rules +0.009 [0.001, 0.017], random +0.010 [0.002, 0.018] | Multi-change 50%: +0.002 [-0.006, +0.010]; targeted 100%: -0.002 [-0.011, +0.006] (`multi_model_bootstrap.csv`, `targeted_model_bootstrap.csv`) | Holds only under single-change noise, which is gentler than real spelling variation (F10.1); with realistic or key-word noise the gap disappears | 2026-12-01 |
+| "Letter-level models (char TF-IDF, BiLSTM) are the most robust" (Section 8 hypothesis, 2026-11-30): e.g. char vs XLM-R random 50% -0.016 [-0.025, -0.007] | Multi-change 50%: char, BiLSTM and XLM-R tie (F11.4); targeted: char TF-IDF best, BiLSTM = XLM-R (F12.3) | The ranking depends on noise realism: the advantage was measured under gentle single-change noise | 2026-12-01 |
+| BiLSTM test macro-F1 0.739 (first setting, one run, 2026-11-27; `bilstm_scores.csv`: 0.7386) | 0.7543 ± 0.0051 after val tuning and 3 seeds (`bilstm_seed_summary.csv`) | Mean+max pooling chosen on val; 3 seeds give a fairer estimate | 2026-11-30 |
+| XLM-R test macro-F1 0.773 (one 7-epoch run; `xlmr_scores.csv`: 0.7733) | 0.7702 ± 0.0036 over 3 seeds (`xlmr_seed_summary.csv`) | Single run refined by seed averaging (seed 42 reproduces 0.773) | 2026-11-30 |
+| "Augmentation improves the BiLSTM's hate recall drop" (Section 9 checkpoint A, 2026-12-01) | With val-matched thresholds none of the BiLSTM's gains is significant (`aug_bootstrap_gain.csv`, F9.4) | Part of the gain came from predicting more hate (lower precision), not robustness | 2026-12-01 |
+| Draft message "augmentation gives much less than it seems under fair evaluation" (2026-12-01) | Holds for random, attested and multi-change noise (F9.3, F11.5), but on key-word noise 3 of 4 models gain significantly (F12.4) | Key-word noise is a new fair-ish test; message to be revised after step 6 review | 2026-12-01 (under revision) |
+| Rule order in `extract_rules()` and Section 7 realism counts (2026-11-30) | Tie-break fix: same 391 rules; realism per-type counts changed by up to 10, totals and percentages identical (42.9%) | Ties in rule counts were ordered by Python's set order; the saved noisy sets stay official | 2026-11-30 |
+
+---
+
+## 4. Caveats and limitations found so far
+
+- **C1 Attested spellings come from train:** every attested spelling occurs in BanTH train (0% unseen,
+  `bias_unseen_share.csv`), so the models have seen them; their small drops partly reflect this.
+- **C2 Rules noise is not a fair test for augmentation**, which used the same generator; multi-change
+  noise and the multi-change half of targeted noise use the same rules (weaker tests).
+- **C3 Attested noise is not a fair test for lookup normalization** (the mapping uses the same pairs).
+- **C4 About 10% of multi-change outputs look odd** (10.41%: new q/x, doubled first letter or an
+  unseen letter triple; `multi_odd_forms.csv`); they come from the Dakshina rules (single rules 6.26%).
+- **C5 Only 31.3% of multi-change spellings already occur in BanTH train** (`multi_realism.csv`).
+- **C6 BanTH's Bangla column is machine-made:** alignment errors exist (e.g. unrelated words such
+  as "hotta" or "bondo" listed among spellings of "good" in `spelling_variants_auto.csv`), so the
+  BanTH same-word edit-distance reference may slightly overstate real variation.
+- **C7 Single annotator so far:** no labels or noisy versions have been checked by humans yet
+  (label check 0 / 100 filled; realism tests not returned).
+- **C8 Many comparisons:** 36+ paired tests per analysis; we trust only patterns that repeat across
+  noise types.
+- **C9 Key-word confounds:** key words are chosen because models rely on them, and comments with a
+  changed key word are mostly hate (600 of 912 vs 1,833 of 7,732; `keyword_flips.csv`); the matched
+  control (Section 12) addresses the first point.
+- **C10 Saved noisy sets predate the rule tie-break fix:** rebuilding the rules sets would change
+  3-27 words per set (attested and random sets reproduce exactly).
+- **C11 Dakshina reflects Indian Bengali romanization**; BanTH is Bangladeshi (step 7 will compare).
+- **C12 Threshold matching is not yet done for multi-change and targeted noise**; augmented models
+  reuse the original hyperparameters (not re-tuned).
+- **C13 XLM-R fp16 predictions differ for a few borderline comments** depending on batch grouping
+  (99.96-100% agreement); within each analysis every text is predicted once (cached).
+
+---
+
+## 5. Open questions and pending checks
+
+- **Human checks (Phase 1, steps 1 and 3):** label check by helpers (Cohen's kappa, % meaning kept
+  for rules vs attested); realism tests for rules and multi-change noise (files in `results/human/`,
+  gitignored).
+- **Sensitivity checks:** key-word list size and minimum count; edit-distance target from Dakshina
+  instead of BanTH; threshold matching for multi-change and targeted noise; model-vs-model tests
+  for augmented models.
+- **Step 7:** Indian (Dakshina) vs Bangladeshi (BanTH) romanization habits.
+- **Phase 2b:** robustness methods M0 (ensemble), M1 (phonetic key), M5 (subword regularization),
+  M4 (consistency training), M10 (combined, if justified); shared evaluation in `src/method_eval.py`.
+- **Phase 3:** TB-OLID, cross-dataset test, Romanized-pretrained encoder, LLM check.
+- **Target message:** revise after step 6 review and the human tests.
+
+---
+
+## 6. Index of tracked result files (`results/`)
+
+**Data and preprocessing (01 §2-3)**
+- `class_balance.csv`: hate / non-hate counts and hate % per split.
+- `data_quality.csv`: missing, empty, exact and near duplicates per split.
+- `split_overlap.csv`: number of texts shared between splits.
+- `text_length_stats.csv`: words per comment (min, max, mean, median, p95, p99) per split.
+- `top30_words_per_class.csv`: 30 most frequent words per class (train).
+- `spelling_variants_handpicked.csv`: spelling counts of 11 common words (train).
+- `spelling_variants_auto.csv`: Bangla words with the most Roman spellings (train).
+- `cleaning_report.csv`: texts changed, mentions and URLs removed per split.
+- `emoji_hate_rate_train.csv`: most common emojis and their hate rate (train).
+
+**Models (01 §4-6)**
+- `tfidf_tuning_val.csv`: val macro-F1 for each C (word and char TF-IDF).
+- `baseline_scores.csv`: val/test scores of majority class, word and char TF-IDF.
+- `bilstm_history.csv`, `bilstm_scores.csv`: first BiLSTM setting (training curve, val/test scores).
+- `bilstm_tuning_val.csv`, `bilstm_tuning_history.csv`: 8 BiLSTM settings on val (seed 42).
+- `bilstm_seed_runs_val.csv`, `bilstm_seed_runs_history.csv`: top 3 settings x 3 seeds on val.
+- `bilstm_seed_selection_val.csv`: mean ± std val macro-F1 of the top 3 settings.
+- `bilstm_history_seed{42,43,44}.csv`: training curves of the final BiLSTM seeds.
+- `bilstm_seed_scores.csv`, `bilstm_seed_summary.csv`: final BiLSTM val/test scores per seed, mean ± std.
+- `xlmr_history.csv`, `xlmr_scores.csv`: first 7-epoch XLM-R run.
+- `xlmr_history_subset.csv`, `xlmr_scores_subset.csv`: 500-comment XLM-R test run (pipeline check only).
+- `xlmr_history_seed{42,43,44}.csv`: training curves of the XLM-R seeds.
+- `xlmr_seed_scores.csv`, `xlmr_seed_summary.csv`: XLM-R val/test scores per seed, mean ± std.
+- `model_comparison_test.csv`: test scores of all models (first runs).
+- `model_comparison_seeds.csv`: val/test macro-F1 mean ± std and test 95% CI for all models.
+- `model_pairwise_bootstrap.csv`: paired bootstrap of test macro-F1 between models.
+- `test_predictions.csv`: test labels and predictions of every model and seed (no text).
+
+**Spelling rules and noise (02 §7)**
+- `spelling_rules.csv`: the 391 Dakshina rules (old, new, position, count, chance, prob, type).
+- `spelling_rule_types.csv`: rules and pairs per rule type.
+- `rule_choice_share.csv`: expected share of picks per rule type for test words.
+- `english_skip_check.csv`: English words changed without / with the English filters.
+- `attested_variants.csv`: attested spelling pairs from BanTH train (word, variant, Bangla word, count).
+- `attested_examples.csv`: 20 random attested pairs for a manual look.
+- `perturb_realism_train.csv`: % of new spellings found in BanTH train, per change type.
+- `noisy_test_overview.csv`: % of words and comments changed per noise type and rate.
+- `noisy_change_types_25.csv`: change types per noise type at 25% (seed 42).
+
+**Bias measurement (02 §8)**
+- `bias_runs.csv`: scores, drops and flip rate of every model seed on every set (with/without emojis).
+- `bias_summary.csv`: mean ± std of macro-F1, drops, hate recall and flip rate per model and set.
+- `bias_matched_25.csv`: the same for the matched 25% sets.
+- `bias_drop_bootstrap.csv`: paired bootstrap of drops between models (25% and 50%).
+- `bias_rq3_rule_types.csv`: flip rate by rule type (rules 10%) and the random control.
+- `bias_emoji_ablation.csv`: clean macro-F1 and drops with and without emojis.
+- `bias_topic_check.csv`: flip rates with / without the words hasina, police, meye.
+- `bias_unseen_share.csv`: % of new spellings unseen in train per noise type and rate.
+- `bias_seen_unseen.csv`: flip rate and hate recall drop, all-seen vs has-unseen comments.
+
+**Augmentation and normalization (03 §9)**
+- `aug_bilstm_history_seed{42,43,44}.csv`, `aug_xlmr_history_seed{42,43,44}.csv`: training curves of the augmented models.
+- `aug_runs.csv`: scores of every augmented model seed on every set.
+- `aug_comparison.csv`: original vs augmented, mean ± std (default threshold).
+- `aug_thresholds.csv`: val-matched thresholds of the augmented models.
+- `aug_comparison_matched.csv`: original vs augmented at the matched thresholds.
+- `aug_bootstrap_gain.csv`: paired bootstrap of gain (drop original - drop augmented), both thresholds.
+- `norm_runs.csv`, `norm_comparison.csv`: original models on normalized text, and comparison with un-normalized.
+- `norm_bootstrap_gain.csv`: paired bootstrap of the normalization gain.
+
+**Noise diagnosis, multi-change and targeted noise (04 §10-12)**
+- `edit_distance_comparison.csv`: letters changed per word, real spelling pairs vs our noise.
+- `keywords_train.csv`: the 300 key words with hate log-odds (contains slurs; no comments).
+- `keyword_flips.csv`: flip rate and hate recall drop, key word changed vs not.
+- `multi_edit_distance_match.csv`: edit-distance match of multi-change noise to the real target.
+- `multi_realism.csv`: same-word check and % found in train, single vs multi-change.
+- `multi_odd_forms.csv`: share of odd re-spellings per noise type.
+- `multi_runs.csv`: scores of original and augmented models on the multi-change sets.
+- `multi_vs_single.csv`, `multi_vs_single_bootstrap.csv`: single vs multi-change drops and their paired bootstrap.
+- `multi_model_bootstrap.csv`: paired bootstrap between models on multi-change noise.
+- `multi_aug_comparison.csv`, `multi_aug_bootstrap.csv`: original vs augmented on multi-change noise.
+- `targeted_attested_coverage.csv`: attested coverage of key words vs other words.
+- `targeted_runs.csv`: scores of original and augmented models on targeted and control sets.
+- `targeted_vs_control.csv`, `targeted_vs_control_bootstrap.csv`: targeted vs control drops and their paired bootstrap.
+- `targeted_changed_comments.csv`: flip rate and recall drop on changed comments only.
+- `targeted_model_bootstrap.csv`: paired bootstrap between models on targeted noise.
+- `targeted_aug_comparison.csv`, `targeted_aug_bootstrap.csv`: original vs augmented on targeted and control noise.
+
+**Figures (`results/figures/`)**
+- `class_balance.png`, `text_length_distribution.png`, `top30_words_per_class.png`: data exploration (01 §2).
+- `confusion_tfidf_test.png`, `confusion_bilstm_test.png`, `confusion_xlmr_test.png`: test confusion matrices (01 §4-6).
+- `bilstm_training_curve.png`, `bilstm_tuning_val.png`: BiLSTM training and tuning curves (01 §5).
+- `spelling_rule_types.png`: spelling pairs per rule type (02 §7).
+- `bias_main.png`: macro-F1 drop vs % of words changed, per model and noise type (02 §8).
+- `aug_summary.png`: macro-F1 drop, original vs augmented (03 §9.3).
+- `edit_distance_comparison.png`: letters changed per word, real vs ours (04 §10).
+- `multi_edit_distance_match.png`: real target vs multi-change vs single rules (04 §11).
+
+Not tracked (gitignored): files with comment text (`bilstm_val_errors.csv`, `char_types_train.csv`,
+`label_check_sample.csv`, `results/human/`), prediction caches (`noisy_predictions*.csv`,
+`noisy_probabilities.csv`), and `tfidf_word_top_tokens.csv` (caught by the `*token*` secrets pattern).

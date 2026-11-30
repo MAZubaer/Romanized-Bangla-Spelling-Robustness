@@ -1,0 +1,7 @@
+source,words,mean,1,2,3,4,5+
+real: attested pairs,2183,1.25,77.74,19.61,2.52,0.14,0.0
+real: BanTH same-word pairs,3257,1.61,52.56,35.77,10.13,1.29,0.25
+real: Dakshina pairs,217559,2.26,31.76,32.8,20.65,9.49,5.3
+ours: attested noise,11491,1.09,91.04,8.63,0.33,0.0,0.0
+ours: rules noise,22489,1.1,89.67,10.17,0.16,0.0,0.0
+ours: random noise,22392,1.25,74.73,25.27,0.0,0.0,0.0

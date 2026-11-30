@@ -16,6 +16,8 @@ from itertools import count, permutations
 
 import pandas as pd
 
+from src.diagnosis import edit_distance
+
 VOWELS = set("aeiouy")
 LETTERS = "abcdefghijklmnopqrstuvwxyz"
 WORD_PATTERN = re.compile(r"[a-z0-9]+(?:[*@$#%'][a-z0-9]+)*")  # same words as tokenize()
@@ -133,6 +135,34 @@ def respell(word, rules, rng):
     return word[:i] + new + word[i + len(old):], kind
 
 
+def multi_respell(word, rules, rng, k_weights, attempts=10):
+    """Re-spell a word with as many letter changes as real users make. A target number of changed
+    letters k is drawn from k_weights ({k: share}, measured from real spelling pairs); rules are
+    applied one after another until the word differs by k letters (edit distance). The result must
+    still look like the same word (same_word_shape() without the one-kind check). If no try hits k
+    exactly, the closest valid result is used; if none is valid, a single rule is applied."""
+    target = rng.choices(list(k_weights), weights=list(k_weights.values()))[0]
+    best, best_gap = None, None
+    for _ in range(attempts):
+        new, kinds = word, []
+        for _ in range(3 * target):
+            candidate, kind = respell(new, rules, rng)
+            if kind is None:
+                break
+            new, kinds = candidate, kinds + [kind]
+            if edit_distance(word, new) >= target:
+                break
+        if new == word or not same_word_shape(word, new, one_type=False):
+            continue
+        gap = abs(edit_distance(word, new) - target)
+        result = (new, kinds[0] if len(set(kinds)) == 1 else "mixed")
+        if gap == 0:
+            return result
+        if best is None or gap < best_gap:
+            best, best_gap = result, gap
+    return best if best is not None else respell(word, rules, rng)
+
+
 def random_edit(word, rng):
     """Control: one random letter insert, delete, substitute or swap of two neighbours."""
     i = rng.randrange(len(word))
@@ -221,8 +251,8 @@ def sound_key(word):
     return word
 
 
-def same_word_shape(a, b, min_similarity=0.6):
-    """Checks 2-4 of attested_variants()."""
+def same_word_shape(a, b, min_similarity=0.6, one_type=True):
+    """Checks 2-4 of attested_variants() (check 4 only if one_type=True)."""
     shorter, longer = sorted([a, b], key=len)
     if shorter in longer and len(longer) - len(shorter) >= 2:
         return False
@@ -231,15 +261,16 @@ def same_word_shape(a, b, min_similarity=0.6):
         return False
     if SequenceMatcher(None, ka, kb, autojunk=False).ratio() < min_similarity:
         return False
-    return change_type(a, b) not in ("mixed", "other")
+    return not one_type or change_type(a, b) not in ("mixed", "other")
 
 
-def attested_variants(roman_texts, bangla_texts, min_count=3, min_share=0.6, min_similarity=0.6):
+def attested_variants(roman_texts, bangla_texts, min_count=3, min_share=0.6, min_similarity=0.6, one_type=True):
     """Spellings of the same word that occur in BanTH. Two spellings count as the same word when
       1. both are usually written as the same Bangla-script word (in min_share of their min_count+ uses),
       2. they sound alike (difflib ratio of sound_key() >= min_similarity) and start with the same sound,
       3. neither is the other plus 2+ letters (desh / bidesh are different words),
-      4. the difference is one kind of spelling change (a Dakshina rule type, not 'mixed' or 'other').
+      4. the difference is one kind of spelling change (a Dakshina rule type, not 'mixed' or 'other');
+         one_type=False skips this check (keeps spellings that differ by several kinds of change).
     Returns a DataFrame: word, variant, bangla, count (how often the variant was seen)."""
     by_roman = defaultdict(Counter)
     for (x, y), c in word_pairs(roman_texts, bangla_texts).items():
@@ -256,7 +287,7 @@ def attested_variants(roman_texts, bangla_texts, min_count=3, min_share=0.6, min
     for y, spellings in groups.items():
         for a, _ in spellings:
             for b, count in spellings:
-                if a != b and same_word_shape(a, b, min_similarity):
+                if a != b and same_word_shape(a, b, min_similarity, one_type):
                     rows.append((a, b, y, count))
     table = pd.DataFrame(rows, columns=["word", "variant", "bangla", "count"])
     return table.sort_values(["word", "count"], ascending=[True, False]).reset_index(drop=True)
@@ -308,7 +339,14 @@ def _variant_dict(variants):
     return {w: (list(g["variant"]), list(g["count"])) for w, g in variants.groupby("word")}
 
 
-def _edit_fn(kind, rules=None, variants=None, types=None):
+def _edit_fn(kind, rules=None, variants=None, types=None, k_weights=None):
+    if kind == "targeted":
+        rule_list, variant_dict = _rule_list(rules, types), _variant_dict(variants)
+        return lambda w, rng: (attested_edit(w, variant_dict, rng) if w in variant_dict
+                               else multi_respell(w, rule_list, rng, k_weights))
+    if kind == "rules_multi":
+        rule_list = _rule_list(rules, types)
+        return lambda w, rng: multi_respell(w, rule_list, rng, k_weights)
     if kind == "rules":
         rule_list = _rule_list(rules, types)
         return lambda w, rng: respell(w, rule_list, rng)
@@ -331,21 +369,52 @@ def attested_noise(text, rate, seed, variants, skip_words=None):
     return _edit_words(text, rate, seed, _edit_fn("attested", variants=variants), skip_words)
 
 
+def perturb_multi(text, rate, seed, rules, k_weights, skip_words=None):
+    """Same words as perturb(), each re-spelled with a realistic number of letter changes (multi_respell)."""
+    return _edit_words(text, rate, seed, _edit_fn("rules_multi", rules=rules, k_weights=k_weights), skip_words)
+
+
 def random_noise(text, rate, seed, skip_words=None):
     """Same words as perturb(), changed by one random letter edit (control)."""
     return _edit_words(text, rate, seed, random_edit, skip_words)
 
 
 def perturb_dataset(df, text_col, rate, seed, kind, rules=None, variants=None, skip_words=None,
-                    types=None, positions=None):
-    """Perturb every comment of a split with kind = 'rules', 'attested' or 'random'.
+                    types=None, positions=None, k_weights=None):
+    """Perturb every comment of a split with kind = 'rules', 'rules_multi' (needs k_weights), 'attested' or 'random'.
     Each comment gets its own seed (seed-row). Returns (new DataFrame, log of all changes).
     positions: optional {comment id: word numbers} -> change exactly those words (matched sets)."""
-    edit_fn = _edit_fn(kind, rules, variants, types)
+    edit_fn = _edit_fn(kind, rules, variants, types, k_weights)
     texts, log = [], []
     for row, (cid, text) in enumerate(zip(df["id"], df[text_col])):
         chosen = None if positions is None else positions.get(cid, set())
         new, changes = _edit_words(text, rate, f"{seed}-{row}", edit_fn, skip_words, chosen)
+        texts.append(new)
+        log += [{"id": cid, **c} for c in changes]
+    out = df.copy()
+    out[text_col] = texts
+    out["n_changed"] = out["id"].map(pd.Series([c["id"] for c in log]).value_counts()).fillna(0).astype(int)
+    return out, pd.DataFrame(log, columns=["id", "position", "word", "new_word", "type"])
+
+
+def targeted_dataset(df, text_col, targets, rate, seed, rules, variants, k_weights, skip_words=None, control=False):
+    """Targeted noise: in every comment, re-spell `rate` of the occurrences of the target words
+    (an attested spelling if one exists, else multi-change). control=True is the matched control:
+    the same NUMBER of words is re-spelled in the same comment, but chosen among the other words
+    that could be changed (not targets). The 50% words are a subset of the 100% words.
+    Returns (new DataFrame with n_changed, log of changes)."""
+    skip_words = skip_words or set()
+    edit_fn = _edit_fn("targeted", rules, variants, k_weights=k_weights)
+    texts, log = [], []
+    for row, (cid, text) in enumerate(zip(df["id"], df[text_col])):
+        words = [m.group() for m in WORD_PATTERN.finditer(text)]
+        changeable = [i for i, w in enumerate(words) if w.isalpha() and len(w) >= 3 and w not in skip_words]
+        pick = random.Random(f"target-{seed}-{row}")
+        chosen = [i for i in changeable if words[i] in targets and pick.random() < rate]
+        if control:
+            others = [i for i in changeable if words[i] not in targets]
+            chosen = random.Random(f"control-{seed}-{row}").sample(others, min(len(chosen), len(others)))
+        new, changes = _edit_words(text, 1.0, f"{seed}-{row}", edit_fn, skip_words, set(chosen))
         texts.append(new)
         log += [{"id": cid, **c} for c in changes]
     out = df.copy()

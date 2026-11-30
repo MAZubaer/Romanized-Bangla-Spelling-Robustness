@@ -92,3 +92,33 @@ def macro_f1_boot(y, pred, idx):
     f1_hate = 2 * tp / np.maximum(2 * tp + fp + fn, 1)
     f1_non_hate = 2 * tn / np.maximum(2 * tn + fn + fp, 1)
     return (f1_hate + f1_non_hate) / 2
+
+
+def model_file(name):
+    """File or folder name of a saved model in models/ (original or prefixed, e.g. aug_*)."""
+    return f"{name}_lr.joblib" if "tfidf" in name else f"{name}.pt" if "bilstm" in name else name
+
+
+def load_predictor(name, model_dir, device, lookup=None, bilstm_setting=None, proba=False,
+                   max_len=64, batch_size=64, xlmr_max_len=128, pred_batch=64):
+    """Load a saved model from model_dir (never trains) and return its predict function.
+    BiLSTM models need the FastText lookup and the chosen setting (dropout, pooling)."""
+    import joblib
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+    from src.bilstm import BiLSTMClassifier
+
+    path = model_dir / model_file(name)
+    if not path.exists():
+        raise FileNotFoundError(f"STOP: saved model {path.name} is missing; nothing is retrained")
+    if "tfidf" in name:
+        predict_fn = tfidf_predictor(joblib.load(path), proba)
+    elif "bilstm" in name:
+        model = BiLSTMClassifier(300, 128, bilstm_setting["dropout"], pooling=bilstm_setting["pooling"]).to(device)
+        model.load_state_dict(torch.load(path, map_location=device))
+        predict_fn = bilstm_predictor(model, lookup, max_len, batch_size, device, proba)
+    else:
+        model = AutoModelForSequenceClassification.from_pretrained(path).to(device)
+        predict_fn = xlmr_predictor(model, AutoTokenizer.from_pretrained(path), xlmr_max_len, pred_batch, device, proba)
+    print("loaded", path.name)
+    return predict_fn

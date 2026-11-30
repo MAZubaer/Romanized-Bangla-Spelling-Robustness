@@ -75,7 +75,7 @@ def compare_versions(runs_orig, runs_aug, rates=(25, 50), labels=("original", "a
     return table
 
 
-def comparison_tables(comparison, names, digits=3, fair=("attested", "random"), noise_names=None):
+def comparison_tables(comparison, names, digits=3, fair=("attested", "random"), noise_names=None, rates=(25, 50)):
     """'mean ± std' tables from compare_versions(): clean scores, drops on the noise types in `fair`,
     precision and flips on the same noise types, and rules noise alone. noise_names renames noise
     types in the column headers (e.g. to mark which ones are fair tests)."""
@@ -83,6 +83,8 @@ def comparison_tables(comparison, names, digits=3, fair=("attested", "random"), 
         part = comparison[comparison["noise"].isin(noises) & comparison["rate"].isin(rates)].copy()
         part["model"] = part["model"].map(names)
         part["noise"] = part["noise"].replace(noise_names or {})
+        if part.empty:
+            return pd.DataFrame()
         tables = {}
         for metric, label in metrics.items():
             fmt = f"{{:.{1 if 'flip' in metric or 'pct' in metric else digits}f}}".format
@@ -90,7 +92,7 @@ def comparison_tables(comparison, names, digits=3, fair=("attested", "random"), 
             tables[label] = part.pivot(index=["model", "version"], columns=["noise", "rate"], values="value")
         return pd.concat(tables, axis=1)
 
-    fair, rates = list(fair), [25, 50]
+    fair, rates = list(fair), list(rates)
     return {
         "clean": wide(["clean"], {"macro_f1": "macro-F1", "precision_hate": "hate precision",
                                   "recall_hate": "hate recall", "pred_hate_pct": "% predicted hate"}, [0]),
@@ -110,13 +112,17 @@ def matched_threshold(p_val, target_rate):
     return float(ordered[k]) if k < len(ordered) else 0.0
 
 
+def bootstrap_drop(y, by_set, names, noise, rate, noise_seeds, idx):
+    """Macro-F1 drop (clean - noisy) on each resampled test set, mean over the model seeds in
+    `names` and the perturbation seeds. by_set: {set name: DataFrame of predictions in id order}."""
+    drops = [macro_f1_boot(y, by_set["clean"][n].to_numpy(), idx)
+             - macro_f1_boot(y, by_set[f"{noise}_{rate}_seed{p}"][n].to_numpy(), idx)
+             for n in names for p in noise_seeds]
+    return np.mean(drops, axis=0)
+
+
 def bootstrap_gain(y, by_set_orig, by_set_aug, names_orig, names_aug, noise, rate, noise_seeds, idx):
     """Paired bootstrap of gain = drop(original) - drop(augmented) on the same resampled test sets.
-    by_set_*: {set name: DataFrame of predictions in id order}. Each drop is the mean over the
-    model seeds and perturbation seeds. A positive gain means augmentation made the model more robust."""
-    def mean_drop(by_set, names):
-        drops = [macro_f1_boot(y, by_set["clean"][n].to_numpy(), idx)
-                 - macro_f1_boot(y, by_set[f"{noise}_{rate}_seed{p}"][n].to_numpy(), idx)
-                 for n in names for p in noise_seeds]
-        return np.mean(drops, axis=0)
-    return mean_drop(by_set_orig, names_orig) - mean_drop(by_set_aug, names_aug)
+    A positive gain means augmentation made the model more robust."""
+    return (bootstrap_drop(y, by_set_orig, names_orig, noise, rate, noise_seeds, idx)
+            - bootstrap_drop(y, by_set_aug, names_aug, noise, rate, noise_seeds, idx))

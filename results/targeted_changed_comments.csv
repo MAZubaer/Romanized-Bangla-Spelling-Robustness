@@ -1,0 +1,17 @@
+noise,group,model,comments,hate_comments,mean_words_changed,flip_%,recall_drop
+control,100%,Word TF-IDF,2817,1785,1.314,5.715,0.006
+control,100%,Char TF-IDF,2817,1785,1.314,4.792,0.008
+control,100%,BiLSTM + FastText,2817,1785,1.314,4.201,-0.006
+control,100%,XLM-R,2817,1785,1.314,4.236,0.007
+control,50%,Word TF-IDF,1631,1064,1.161,4.66,0.005
+control,50%,Char TF-IDF,1631,1064,1.161,4.231,0.012
+control,50%,BiLSTM + FastText,1631,1064,1.161,3.76,-0.004
+control,50%,XLM-R,1631,1064,1.161,3.781,0.007
+targeted,100%,Word TF-IDF,2907,1860,1.392,28.793,0.283
+targeted,100%,Char TF-IDF,2907,1860,1.392,17.062,0.16
+targeted,100%,BiLSTM + FastText,2907,1860,1.392,23.747,0.209
+targeted,100%,XLM-R,2907,1860,1.392,23.426,0.204
+targeted,50%,Word TF-IDF,1697,1121,1.2,22.805,0.216
+targeted,50%,Char TF-IDF,1697,1121,1.2,13.907,0.128
+targeted,50%,BiLSTM + FastText,1697,1121,1.2,19.701,0.163
+targeted,50%,XLM-R,1697,1121,1.2,19.544,0.17
