@@ -77,3 +77,52 @@ def predict_xlmr(model, loader, device):
         with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=use_fp16):
             preds.append(model(**batch).logits.argmax(dim=1).cpu())
     return torch.cat(preds).numpy()
+
+
+def fine_tune_xlmr(model_name, tokenizer, train_texts, train_labels, val_texts, val_labels, out_dir, seed,
+                   device, max_len=128, batch_size=16, lr=2e-5, warmup=0.1, schedule_epochs=7, max_epochs=4,
+                   patience=1):
+    """Fine-tune XLM-R as in Section 6 (schedule B): the learning rate schedule is planned for
+    `schedule_epochs`, but training stops after `max_epochs`, or earlier when val macro-F1 has not
+    improved for `patience` epochs. Class weights come from train_labels. The best epoch is saved
+    to out_dir. Returns the history (one dict per epoch)."""
+    import time
+
+    import numpy as np
+    from sklearn.metrics import f1_score
+    from transformers import AutoModelForSequenceClassification
+
+    from src.config import set_seed
+
+    set_seed(seed)
+    train_loader = make_xlmr_loader(train_texts, train_labels, tokenizer, max_len, batch_size, shuffle=True, seed=seed)
+    val_loader = make_xlmr_loader(val_texts, val_labels, tokenizer, max_len, batch_size, shuffle=False)
+    model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2).to(device)
+
+    counts = np.bincount(np.asarray(train_labels))
+    weights = torch.tensor(len(train_labels) / (2 * counts), dtype=torch.float32, device=device)
+    loss_fn = nn.CrossEntropyLoss(weight=weights)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+    total_steps = schedule_epochs * len(train_loader)
+    scheduler = linear_warmup_schedule(optimizer, int(warmup * total_steps), total_steps)
+    scaler = torch.amp.GradScaler("cuda", enabled=(device == "cuda"))
+
+    history, best_f1, bad_epochs = [], 0, 0
+    for epoch in range(1, max_epochs + 1):
+        start = time.time()
+        loss = train_one_epoch_xlmr(model, train_loader, loss_fn, optimizer, scheduler, scaler, device)
+        val_f1 = f1_score(list(val_labels), predict_xlmr(model, val_loader, device), average="macro")
+        history.append({"epoch": epoch, "train_loss": round(loss, 4), "val_macro_f1": round(val_f1, 4),
+                        "minutes": round((time.time() - start) / 60, 1)})
+        print(f"seed {seed}", history[-1], flush=True)
+        if val_f1 > best_f1:
+            best_f1, bad_epochs = val_f1, 0
+            model.save_pretrained(out_dir)
+            tokenizer.save_pretrained(out_dir)
+        else:
+            bad_epochs += 1
+            if bad_epochs >= patience:
+                break
+    del model, optimizer, scheduler
+    torch.cuda.empty_cache()
+    return history

@@ -15,11 +15,15 @@ measure how much their performance drops when words are spelled differently
 1. `notebooks/01_model_building.ipynb`: Sections 1-6 (data, cleaning, the four models,
    model comparison). Run this first: it writes the cleaned splits to `data/processed/`
    and the models to `models/`.
-2. `notebooks/02_spelling_robustness.ipynb`: Section 7 onward (spelling rules, noisy test
+2. `notebooks/02_spelling_robustness.ipynb`: Sections 7-8 (spelling rules, noisy test
    sets, robustness measurement). It reads everything it needs from disk.
+3. `notebooks/03_improvement.ipynb`: Section 9 (training with re-spelled copies of the
+   train comments, then the same robustness measurement). It reads everything it needs
+   from disk and saves its new models as `models/aug_*`.
 
-Saved models and noisy test sets are loaded if they exist, so re-running is fast and
-nothing is retrained. `notebooks/projectntb1.ipynb` is our sandbox for trying new work.
+Run them in the order 01 -> 02 -> 03. Saved models and noisy test sets are loaded if they
+exist, so re-running is fast and nothing is retrained. `notebooks/projectntb1.ipynb` is our
+sandbox for trying new work.
 
 ## Setup
 
@@ -33,8 +37,8 @@ nothing is retrained. `notebooks/projectntb1.ipynb` is our sandbox for trying ne
 ```
 data/raw/         original downloads, never modified
 data/processed/   cleaned splits; noisy test sets in data/processed/noisy/
-notebooks/        01_model_building, 02_spelling_robustness, projectntb1 (sandbox)
-src/              shared code: config, preprocessing, perturb, metrics, bilstm, xlmr
+notebooks/        01_model_building, 02_spelling_robustness, 03_improvement, projectntb1 (sandbox)
+src/              shared code: config, preprocessing, perturb, robustness, augment, metrics, bilstm, xlmr
 results/          result tables (CSV) and figures (PNG)
 models/           saved model weights
 ```
