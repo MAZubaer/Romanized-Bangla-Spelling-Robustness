@@ -9,6 +9,7 @@ results/label_check_sample.csv
 # large prediction tables that can be regenerated stay local
 results/noisy_predictions.csv
 results/noisy_predictions_aug.csv
+results/noisy_probabilities.csv
 *.tsv
 *.parquet
 *.jsonl

@@ -139,3 +139,11 @@ def fit(model, train_loader, val_loader, y_val, loss_fn, lr, epochs, patience, d
                 break
     model.load_state_dict(best_state)
     return history
+
+
+@torch.no_grad()
+def predict_proba(model, loader, device):
+    """Probability of 'hate' for every comment in the loader, in order (argmax = probability > 0.5)."""
+    model.eval()
+    probs = [torch.softmax(model(x.to(device), lengths), dim=1)[:, 1].cpu() for x, lengths, _ in loader]
+    return torch.cat(probs).numpy()

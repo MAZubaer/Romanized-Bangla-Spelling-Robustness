@@ -1,0 +1,9 @@
+model,augmented,original_val_hate_%,augmented_val_hate_%_at_0.5,threshold,augmented_val_hate_%_at_threshold
+Word TF-IDF,aug_tfidf_word,30.2195,29.0418,0.482,30.2195
+Char TF-IDF,aug_tfidf_char,31.8522,32.6552,0.5087,31.8522
+BiLSTM + FastText,aug_bilstm_fasttext_seed42,30.621,30.5139,0.497,30.621
+BiLSTM + FastText,aug_bilstm_fasttext_seed43,23.5278,32.7088,0.6283,23.5278
+BiLSTM + FastText,aug_bilstm_fasttext_seed44,30.4069,27.3822,0.4466,30.4069
+XLM-R,aug_xlmr_base_seed42,29.6574,31.4507,0.545,29.6574
+XLM-R,aug_xlmr_base_seed43,28.9615,29.1488,0.5057,28.9615
+XLM-R,aug_xlmr_base_seed44,28.5064,31.1831,0.5824,28.5064

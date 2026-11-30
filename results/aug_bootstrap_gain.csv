@@ -1,0 +1,33 @@
+threshold,model,noise,rate,gain,ci_low,ci_high,share_positive
+default,Word TF-IDF,attested,25,0.0019,-0.0032,0.0069,0.764
+default,Word TF-IDF,attested,50,0.0025,-0.0051,0.0097,0.742
+default,Word TF-IDF,random,25,0.008,0.0007,0.0149,0.987
+default,Word TF-IDF,random,50,0.007,-0.0013,0.016,0.937
+default,Char TF-IDF,attested,25,-0.0016,-0.0058,0.0023,0.225
+default,Char TF-IDF,attested,50,-0.0025,-0.0083,0.003,0.186
+default,Char TF-IDF,random,25,-0.0017,-0.0069,0.0038,0.275
+default,Char TF-IDF,random,50,-0.0038,-0.0104,0.0028,0.123
+default,BiLSTM + FastText,attested,25,0.0026,-0.0,0.0054,0.973
+default,BiLSTM + FastText,attested,50,0.0031,-0.0013,0.0074,0.919
+default,BiLSTM + FastText,random,25,0.0011,-0.0033,0.0055,0.675
+default,BiLSTM + FastText,random,50,0.0019,-0.0036,0.0074,0.765
+default,XLM-R,attested,25,0.0031,-0.0,0.0063,0.974
+default,XLM-R,attested,50,0.0067,0.0022,0.0112,0.999
+default,XLM-R,random,25,0.0024,-0.002,0.0069,0.85
+default,XLM-R,random,50,0.0057,-0.0004,0.0117,0.965
+matched,Word TF-IDF,attested,25,0.0032,-0.0021,0.0085,0.875
+matched,Word TF-IDF,attested,50,0.0032,-0.0038,0.0104,0.795
+matched,Word TF-IDF,random,25,0.0087,0.0016,0.0155,0.994
+matched,Word TF-IDF,random,50,0.0098,0.0012,0.0186,0.99
+matched,Char TF-IDF,attested,25,-0.0009,-0.0051,0.0031,0.331
+matched,Char TF-IDF,attested,50,0.0001,-0.0056,0.0055,0.526
+matched,Char TF-IDF,random,25,0.0001,-0.0053,0.0055,0.513
+matched,Char TF-IDF,random,50,-0.0019,-0.0088,0.0049,0.277
+matched,BiLSTM + FastText,attested,25,0.0016,-0.0014,0.0046,0.837
+matched,BiLSTM + FastText,attested,50,0.0013,-0.003,0.0057,0.691
+matched,BiLSTM + FastText,random,25,0.0013,-0.003,0.0055,0.712
+matched,BiLSTM + FastText,random,50,0.0013,-0.0039,0.0064,0.697
+matched,XLM-R,attested,25,0.0044,0.0012,0.0075,0.994
+matched,XLM-R,attested,50,0.007,0.0025,0.0114,0.997
+matched,XLM-R,random,25,0.0035,-0.0009,0.0079,0.938
+matched,XLM-R,random,50,0.0054,-0.0007,0.0112,0.961

@@ -79,6 +79,20 @@ def predict_xlmr(model, loader, device):
     return torch.cat(preds).numpy()
 
 
+@torch.no_grad()
+def predict_proba_xlmr(model, loader, device):
+    """Probability of 'hate' for every comment in the loader, in order (argmax = probability > 0.5)."""
+    model.eval()
+    use_fp16 = device == "cuda"
+    probs = []
+    for batch in loader:
+        batch = {key: value.to(device) for key, value in batch.items()}
+        batch.pop("labels")
+        with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=use_fp16):
+            logits = model(**batch).logits
+        probs.append(torch.softmax(logits.float(), dim=1)[:, 1].cpu())
+    return torch.cat(probs).numpy()
+
 def fine_tune_xlmr(model_name, tokenizer, train_texts, train_labels, val_texts, val_labels, out_dir, seed,
                    device, max_len=128, batch_size=16, lr=2e-5, warmup=0.1, schedule_epochs=7, max_epochs=4,
                    patience=1):
@@ -123,6 +137,8 @@ def fine_tune_xlmr(model_name, tokenizer, train_texts, train_labels, val_texts, 
             bad_epochs += 1
             if bad_epochs >= patience:
                 break
-    del model, optimizer, scheduler
+    del model, optimizer, scheduler, scaler
+    import gc
+    gc.collect()
     torch.cuda.empty_cache()
     return history

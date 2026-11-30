@@ -6,14 +6,15 @@ the same in two test sets (e.g. an unchanged comment in a noisy set) is predicte
 always gets the same prediction. A "flip" can then only come from a change in the text.
 """
 
+import gc
 import re
 
 import numpy as np
 import torch
 
-from src.bilstm import make_loader, predict
+from src.bilstm import make_loader, predict, predict_proba
 from src.preprocessing import tokenize
-from src.xlmr import make_xlmr_loader, predict_xlmr
+from src.xlmr import make_xlmr_loader, predict_proba_xlmr, predict_xlmr
 
 # Same emoji ranges as Section 3, plus the invisible joiner / variation characters that come with emojis
 EMOJI_PATTERN = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿️‍]")
@@ -32,31 +33,36 @@ def predict_with_cache(predict_fn, texts, cache):
     return np.array([cache[t] for t in texts])
 
 
-def tfidf_predictor(pipeline):
+def tfidf_predictor(pipeline, proba=False):
+    """proba=True returns the probability of 'hate' instead of the 0/1 label (same for the two below)."""
+    if proba:
+        return lambda texts: pipeline.predict_proba(texts)[:, 1]
     return lambda texts: pipeline.predict(texts)
 
 
-def bilstm_predictor(model, lookup, max_len, batch_size, device):
+def bilstm_predictor(model, lookup, max_len, batch_size, device, proba=False):
     def predict_fn(texts):
         tokens = [tokenize(t) for t in texts]
         loader = make_loader(tokens, np.zeros(len(texts), dtype=int), lookup, max_len, batch_size, shuffle=False)
-        return predict(model, loader, device)
+        return predict_proba(model, loader, device) if proba else predict(model, loader, device)
     return predict_fn
 
 
-def xlmr_predictor(model, tokenizer, max_len, batch_size, device):
+def xlmr_predictor(model, tokenizer, max_len, batch_size, device, proba=False):
     """Texts are sorted by length first, so each batch needs little padding (faster), then put back in order."""
     def predict_fn(texts):
         order = np.argsort([len(t) for t in texts], kind="stable")
         loader = make_xlmr_loader([texts[i] for i in order], np.zeros(len(texts), dtype=int), tokenizer,
                                   max_len, batch_size, shuffle=False)
-        preds = np.empty(len(texts), dtype=int)
-        preds[order] = predict_xlmr(model, loader, device)
-        return preds
+        out = np.empty(len(texts), dtype=float if proba else int)
+        out[order] = predict_proba_xlmr(model, loader, device) if proba else predict_xlmr(model, loader, device)
+        return out
     return predict_fn
 
 
 def free_gpu():
+    """Release GPU memory that Python no longer uses (objects first, then PyTorch's cache)."""
+    gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
 

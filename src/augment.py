@@ -41,12 +41,15 @@ def score_runs(preds, set_info, model_groups):
                 if name not in preds:
                     continue
                 scores = evaluate(g["label"], g[name])
+                before, after = clean[name].to_numpy(), g[name].to_numpy()
                 rows.append({"set": name_set, "model": group,
                              "model_seed": int(name.split("seed")[1]) if "seed" in name else 0,
                              "macro_f1": scores["macro_f1"], "recall_hate": scores["recall_hate"],
                              "precision_hate": scores["precision_hate"],
-                             "pred_hate_pct": 100 * g[name].mean(),
-                             "flip_rate": 100 * (g[name].to_numpy() != clean[name].to_numpy()).mean()})
+                             "pred_hate_pct": 100 * after.mean(),
+                             "flip_rate": 100 * (after != before).mean(),
+                             "flip_to_nonhate": 100 * ((before == 1) & (after == 0)).mean(),
+                             "flip_to_hate": 100 * ((before == 0) & (after == 1)).mean()})
     runs = pd.DataFrame(rows).merge(set_info, on="set")
     base = runs[runs["set"] == "clean"].set_index(["model", "model_seed"])[["macro_f1", "recall_hate"]]
     runs = runs.join(base, on=["model", "model_seed"], rsuffix="_clean")
@@ -62,12 +65,46 @@ def compare_versions(runs_orig, runs_aug, rates=(25, 50)):
     both = pd.concat([runs_orig.assign(version="original"), runs_aug.assign(version="augmented")])
     both = both[both["model"].isin(runs_aug["model"].unique()) & ~both["matched"]]
     both = both[(both["noise"] == "clean") | both["rate"].isin(rates)]
-    metrics = ["macro_f1", "f1_drop", "recall_hate", "recall_drop", "precision_hate", "pred_hate_pct", "flip_rate"]
+    metrics = ["macro_f1", "f1_drop", "recall_hate", "recall_drop", "precision_hate", "pred_hate_pct",
+               "flip_rate", "flip_to_nonhate", "flip_to_hate"]
     table = (both.groupby(["model", "version", "noise", "rate"])
              .agg(runs=("macro_f1", "size"), **{f"{m}_{s}": (m, s) for m in metrics for s in ["mean", "std"]})
              .reset_index())
     table["fair_test"] = table["noise"] != "rules"
     return table
+
+
+def comparison_tables(comparison, names, digits=3):
+    """'mean ± std' tables from compare_versions(): clean scores, drops on the fair tests
+    (attested, random), precision and flips on the fair tests, and rules noise (not a fair test)."""
+    def wide(noises, metrics, rates):
+        part = comparison[comparison["noise"].isin(noises) & comparison["rate"].isin(rates)].copy()
+        part["model"] = part["model"].map(names)
+        tables = {}
+        for metric, label in metrics.items():
+            fmt = f"{{:.{1 if 'flip' in metric or 'pct' in metric else digits}f}}".format
+            part["value"] = part[f"{metric}_mean"].map(fmt) + " ± " + part[f"{metric}_std"].fillna(0).map(fmt)
+            tables[label] = part.pivot(index=["model", "version"], columns=["noise", "rate"], values="value")
+        return pd.concat(tables, axis=1)
+
+    fair, rates = ["attested", "random"], [25, 50]
+    return {
+        "clean": wide(["clean"], {"macro_f1": "macro-F1", "precision_hate": "hate precision",
+                                  "recall_hate": "hate recall", "pred_hate_pct": "% predicted hate"}, [0]),
+        "drops": wide(fair, {"f1_drop": "macro-F1 drop", "recall_drop": "hate recall drop"}, rates),
+        "precision_flips": wide(fair, {"precision_hate": "hate precision", "flip_rate": "flip %",
+                                       "flip_to_nonhate": "flip hate->non %", "flip_to_hate": "flip non->hate %"}, rates),
+        "rules_not_fair": wide(["rules"], {"f1_drop": "macro-F1 drop", "recall_drop": "hate recall drop"}, rates),
+    }
+
+
+def matched_threshold(p_val, target_rate):
+    """Threshold t on val probabilities such that the share of p > t equals target_rate
+    (as closely as the val set allows). Used to give an augmented model the same share of
+    'hate' predictions on val as its original model."""
+    k = int(round(target_rate * len(p_val)))
+    ordered = np.sort(np.asarray(p_val))[::-1]
+    return float(ordered[k]) if k < len(ordered) else 0.0
 
 
 def bootstrap_gain(y, by_set_orig, by_set_aug, names_orig, names_aug, noise, rate, noise_seeds, idx):
