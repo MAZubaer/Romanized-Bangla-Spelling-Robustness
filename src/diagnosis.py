@@ -122,3 +122,17 @@ def odd_reasons(word, new_word, seen_triples, rare="qx"):
     if any(t not in seen_triples for t in letter_triples([new_word])):
         reasons.append("unseen letter triple")
     return reasons
+
+
+def revert_comments(preds, pairs, model_cols):
+    """Copy of a prediction table where the given (set, id) comments get their clean predictions
+    back, i.e. they count as unchanged. Used in sensitivity checks to leave some changes out
+    without rebuilding any noisy set."""
+    out = preds.copy()
+    cols = [c for c in model_cols if c in out]
+    pairs = set(pairs)
+    mask = np.array([(s, i) in pairs for s, i in zip(out["set"], out["id"])])
+    if mask.any():
+        clean = out[out["set"] == "clean"].set_index("id")[cols]
+        out.loc[mask, cols] = clean.loc[out.loc[mask, "id"]].to_numpy()
+    return out

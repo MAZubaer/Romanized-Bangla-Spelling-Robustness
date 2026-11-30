@@ -14,6 +14,7 @@ results/noisy_probabilities.csv
 results/noisy_predictions_norm.csv
 results/noisy_predictions_multi.csv
 results/noisy_predictions_targeted.csv
+results/noisy_probabilities_targeted.csv
 *.tsv
 *.parquet
 *.jsonl

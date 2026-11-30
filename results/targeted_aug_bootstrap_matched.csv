@@ -1,0 +1,17 @@
+model,noise,rate,gain,ci_low,ci_high
+Word TF-IDF,targeted,50,0.0094,0.0041,0.0147
+Word TF-IDF,targeted,100,0.018,0.0094,0.0268
+Word TF-IDF,control,50,0.0023,-0.0003,0.0051
+Word TF-IDF,control,100,0.0038,-0.0001,0.0077
+Char TF-IDF,targeted,50,0.0008,-0.0022,0.0038
+Char TF-IDF,targeted,100,0.0019,-0.0034,0.0069
+Char TF-IDF,control,50,-0.0007,-0.0028,0.0013
+Char TF-IDF,control,100,-0.0007,-0.0039,0.0028
+BiLSTM + FastText,targeted,50,0.0003,-0.0025,0.0031
+BiLSTM + FastText,targeted,100,0.0039,-0.0008,0.0087
+BiLSTM + FastText,control,50,-0.001,-0.0024,0.0005
+BiLSTM + FastText,control,100,-0.0015,-0.0037,0.0008
+XLM-R,targeted,50,0.0052,0.002,0.0085
+XLM-R,targeted,100,0.009,0.0035,0.0147
+XLM-R,control,50,0.0012,-0.0002,0.0026
+XLM-R,control,100,0.0005,-0.0016,0.003

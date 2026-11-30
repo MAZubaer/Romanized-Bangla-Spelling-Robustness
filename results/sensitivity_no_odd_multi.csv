@@ -1,0 +1,5 @@
+model,rate,extra_drop_multi_vs_single,ci_low,ci_high
+Word TF-IDF,50,-0.0018,-0.0068,0.0037
+Char TF-IDF,50,0.0084,0.0029,0.0137
+BiLSTM + FastText,50,0.0081,0.0038,0.0123
+XLM-R,50,0.001,-0.0037,0.0059

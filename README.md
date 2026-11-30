@@ -17,9 +17,10 @@ measure how much their performance drops when words are spelled differently
 - **Spelling variation mostly costs hate recall (Section 8):** with 50% of words re-spelled,
   hate recall falls by 0.05-0.13 and 9-15% of predictions flip (macro-F1 -0.02 to -0.05).
   Word TF-IDF is the most fragile; character TF-IDF and the BiLSTM are the most robust.
-- **The most accurate model is not the most robust (Section 8):** at 50% noise XLM-R loses more
-  than the BiLSTM under both rules and random noise (paired bootstrap), and unseen spellings
-  raise XLM-R's flip rate while the BiLSTM (FastText subwords) is not affected.
+- **Which model is most robust depends on how realistic the noise is (Sections 8, 11, 12):**
+  XLM-R loses more than the BiLSTM only under gentle single-change noise; under realistic
+  multi-change noise and under key-word noise they tie. Character TF-IDF is the most robust
+  under key-word noise, and word TF-IDF is always the least robust.
 - **Improvement (Section 9):** training with re-spelled copies helps mainly on the noise it was
   generated from; on the fair tests the gains are small (at most 0.010 macro-F1 drop) and
   model-specific, and the BiLSTM and XLM-R shift toward predicting "hate" (lower precision).

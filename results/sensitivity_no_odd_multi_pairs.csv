@@ -1,0 +1,7 @@
+rate,model_a,model_b,drop_a,drop_b,gap,ci_low,ci_high,share_a_more_robust
+50,Char TF-IDF,XLM-R,0.0234,0.0235,-0.0001,-0.0071,0.007,0.516
+50,Char TF-IDF,Word TF-IDF,0.0234,0.0321,-0.0087,-0.0177,0.0005,0.971
+50,BiLSTM + FastText,Word TF-IDF,0.0232,0.0321,-0.0089,-0.0175,-0.0007,0.982
+50,XLM-R,BiLSTM + FastText,0.0235,0.0232,0.0003,-0.0065,0.0069,0.491
+50,Char TF-IDF,BiLSTM + FastText,0.0234,0.0232,0.0002,-0.0071,0.007,0.476
+50,XLM-R,Word TF-IDF,0.0235,0.0321,-0.0086,-0.0173,0.0003,0.971

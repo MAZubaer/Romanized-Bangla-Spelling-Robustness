@@ -2,10 +2,15 @@
 
 **Last updated:** 2026-12-01
 
-**Current DRAFT target message** (to be revised after step 6 review and the human tests):
-"Romanized Bangla classifiers look robust to average spelling variation, but they fail on
-unseen spellings and on misspelled key words. The most accurate model is not the most
-robust, and augmentation gives much less than it seems under fair evaluation."
+**Current DRAFT target message** (draft, to confirm after the human realism tests):
+"Romanized Bangla hate classifiers look robust to random spelling variation, but re-spelling
+just a few key hate words, as users do to evade filters, cuts hate recall by up to 0.15.
+Which model looks most robust depends on how realistic the noise is; a simple character
+n-gram model is never significantly worse than a large transformer. Augmentation reduces
+key-word failures for some models; lookup normalization does not help."
+(0.15 = largest 100% targeted hate recall drop that survives both sensitivity checks: 0.149
+with equal word counts, 0.145 without odd forms; 0.165 in the main analysis. Earlier drafts
+are in Section 3.)
 
 How to read this file: every number comes from a saved file in `results/` (named under
 *Source*). Notebooks: 01 = `01_model_building`, 02 = `02_spelling_robustness`,
@@ -13,7 +18,7 @@ How to read this file: every number comes from a saved file in `results/` (named
 Unless stated, values are mean over seeds (3 model seeds for BiLSTM and XLM-R, 3 perturbation
 seeds for noise) and intervals are 95% bootstrap CIs (1,000 resamples of the test set).
 Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
-**superseded** = replaced by newer evidence (see Section 4).
+**superseded** = replaced by newer evidence (see Section 3).
 
 ---
 
@@ -26,28 +31,35 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
 2. **Re-spelling key hate words is the most damaging noise.** Changing only key-word occurrences
    (4.2% of words) lowers hate recall by 0.093-0.165, vs at most 0.004 for a matched control that
    changes the same number of other words; extra macro-F1 drop (targeted - control) is significant
-   for every model, e.g. word TF-IDF +0.048 [0.037, 0.060], XLM-R +0.032 [0.024, 0.040].
-   *Source:* 04 §12.4, `targeted_runs.csv`, `targeted_vs_control_bootstrap.csv`. *Status:* draft.
+   for every model, e.g. word TF-IDF +0.048 [0.037, 0.060], XLM-R +0.032 [0.024, 0.040]. It holds
+   in both sensitivity checks (recall drop 0.089-0.149 with equal word counts, 0.084-0.145 without
+   odd forms; all extra drops significant). *Source:* 04 §12.4, 12.6, `targeted_runs.csv`,
+   `targeted_vs_control_bootstrap.csv`, `sensitivity_equal_counts.csv`, `sensitivity_no_odd_targeted.csv`.
+   *Status:* draft.
 3. **Average spelling noise mostly costs hate recall.** With about half of the words re-spelled
    (46%), hate recall falls 0.053-0.126 and 8.7-14.7% of predictions flip, while macro-F1 falls
    only 0.023-0.053. *Source:* 02 §8.4, `bias_summary.csv`.
 4. **Which model is "most robust" depends on how realistic the noise is.** Under single-change
    noise XLM-R drops more than the BiLSTM (random 50%: +0.010 [0.002, 0.018]); under realistic
    multi-change noise they tie (+0.002 [-0.006, +0.010]); under key-word noise char TF-IDF is
-   best (vs XLM-R -0.010 [-0.018, -0.002]). Word TF-IDF is the least robust in every setting
-   (e.g. multi-change 50%: char -0.015 [-0.027, -0.003] vs word).
-   *Source:* `bias_drop_bootstrap.csv`, `multi_model_bootstrap.csv`, `targeted_model_bootstrap.csv`.
+   best (vs XLM-R -0.010 [-0.018, -0.002]; without odd forms -0.008 [-0.015, -0.000]; weakened:
+   not significantly better than the BiLSTM at 50% with equal word counts, F12.3). Char
+   TF-IDF is never significantly worse than another model; word TF-IDF is the least robust in
+   every setting (e.g. multi-change 50%: char -0.015 [-0.027, -0.003] vs word; without odd forms
+   the word TF-IDF gap stays significant only against the BiLSTM, -0.009 [-0.018, -0.001]).
+   *Source:* `bias_drop_bootstrap.csv`, `multi_model_bootstrap.csv`, `targeted_model_bootstrap.csv`,
+   `sensitivity_no_odd_multi_pairs.csv`, `sensitivity_no_odd_targeted_pairs.csv`.
 5. **Our generated noise is gentler than real spelling variation.** Single-change rules alter
    1.10 letters per word on average, vs 1.61 for real BanTH same-word spellings and 2.26 for
    Dakshina; drops measured with single-change noise are lower bounds.
    *Source:* 04 §10.1, `edit_distance_comparison.csv`.
-6. **Augmentation helps little on fair noise but clearly on key-word noise; normalization does
-   not help.** On random/attested noise gains are small and model-specific (word TF-IDF random 25%
-   +0.008 [0.001, 0.015]; XLM-R attested 50% +0.007 [0.002, 0.011]); on targeted noise three models
-   gain (word TF-IDF +0.015 [0.007, 0.024], XLM-R +0.013 [0.008, 0.019], BiLSTM +0.010
-   [0.006, 0.015] at 100%), but the BiLSTM and XLM-R lose about 0.02 hate precision. Lookup
-   normalization: no fair-test gain has a CI above 0.
-   *Source:* `aug_bootstrap_gain.csv`, `targeted_aug_bootstrap.csv`, `norm_bootstrap_gain.csv`.
+6. **Standard defenses help only partly.** Augmentation: on random/attested noise gains are small
+   and model-specific (word TF-IDF random 25% +0.008 [0.001, 0.015]; XLM-R attested 50% +0.007
+   [0.002, 0.011]); on targeted noise, with val-matched thresholds, word TF-IDF (+0.018
+   [0.009, 0.027]) and XLM-R (+0.009 [0.004, 0.015]) gain at 100%, the BiLSTM does not (+0.004
+   [-0.001, +0.009]) and char TF-IDF does not. Lookup normalization: no fair-test gain has a CI
+   above 0. *Source:* `aug_bootstrap_gain.csv`, `targeted_aug_bootstrap_matched.csv`,
+   `norm_bootstrap_gain.csv`.
 
 ---
 
@@ -117,7 +129,7 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
   *Source:* 02 §8.7, `bias_drop_bootstrap.csv`. *Status:* confirmed (2026-11-30; still holds under multi-change, F11.4).
 - **F8.3 XLM-R drops more than the BiLSTM at 50% single-change noise:** rules +0.009 [0.001, 0.017],
   random +0.010 [0.002, 0.018]. *Source:* 02 §8.7, `bias_drop_bootstrap.csv`.
-  *Status:* superseded (2026-12-01): holds only for single-change noise (Section 4).
+  *Status:* superseded (2026-12-01): holds only for single-change noise (Section 3).
 - **F8.4 Real spellings hurt least on the same words:** matched sets at 25% (11.8% of words),
   macro-F1 drop attested 0.001-0.006 vs rules 0.004-0.013 and random 0.006-0.014.
   *Source:* 02 §8.6, `bias_matched_25.csv`. *Status:* confirmed (2026-11-30); caveat C1.
@@ -182,7 +194,9 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
 - **F11.4 Under realistic noise only word TF-IDF stays clearly less robust:** 50% gaps vs word:
   char -0.015 [-0.027, -0.003], BiLSTM -0.014 [-0.025, -0.002], XLM-R -0.012 [-0.024, +0.000];
   XLM-R vs BiLSTM +0.002 [-0.006, +0.010]; char vs XLM-R -0.003 [-0.013, +0.006].
-  *Source:* 04 §11.7, `multi_model_bootstrap.csv`. *Status:* draft.
+  *Source:* 04 §11.7, `multi_model_bootstrap.csv`. *Status:* draft. Sensitivity (F12.6): without
+  odd forms the three robust models tie even more closely (gaps -0.000 to +0.000) and word TF-IDF
+  is significantly less robust only than the BiLSTM.
 - **F11.5 Augmentation on multi-change noise (weaker test):** only word TF-IDF gains (25%: +0.011
   [0.004, 0.018]; 50%: +0.011 [0.001, 0.019]). *Source:* 04 §11.5, `multi_aug_bootstrap.csv`.
   *Status:* confirmed (2026-12-01).
@@ -197,13 +211,59 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
   flip 13.9-28.8% vs 3.8-5.7%; all 8 targeted - control gaps significant (e.g. BiLSTM +0.037
   [0.028, 0.045]). *Source:* 04 §12.4, `targeted_runs.csv`, `targeted_changed_comments.csv`,
   `targeted_vs_control_bootstrap.csv`. *Status:* draft.
-- **F12.3 Char TF-IDF is most robust to key-word noise:** 100% gaps: char vs XLM-R -0.010
-  [-0.018, -0.002], vs BiLSTM -0.012 [-0.021, -0.004], vs word -0.027 [-0.038, -0.016]; XLM-R vs
-  BiLSTM -0.002 [-0.011, +0.006]. *Source:* 04 §12.4, `targeted_model_bootstrap.csv`. *Status:* draft.
-- **F12.4 Augmentation helps on key-word noise:** gains at 100%: word +0.015 [0.007, 0.024], XLM-R
-  +0.013 [0.008, 0.019], BiLSTM +0.010 [0.006, 0.015], char +0.002 [-0.003, +0.007]; no gain on the
-  control; mostly fewer hate -> non-hate flips; BiLSTM and XLM-R precision still about 0.02 lower.
-  *Source:* 04 §12.5, `targeted_aug_bootstrap.csv`, `targeted_aug_comparison.csv`. *Status:* draft.
+- **F12.3 Char TF-IDF is most robust to key-word noise** (gap in macro-F1 drop, char minus the
+  other model; negative = char more robust):
+
+  | Char TF-IDF vs | Main 50% | Main 100% | Equal counts 50% | Equal counts 100% | No odd forms 100% |
+  |---|---|---|---|---|---|
+  | XLM-R | -0.006 [-0.011, -0.001] | -0.010 [-0.018, -0.002] | -0.005 [-0.010, -0.001] | -0.009 [-0.016, -0.001] | -0.008 [-0.015, -0.0002] |
+  | BiLSTM | -0.005 [-0.009, -0.0001] | -0.012 [-0.021, -0.004] | **-0.004 [-0.009, +0.0003]** | -0.011 [-0.020, -0.004] | -0.009 [-0.017, -0.002] |
+  | Word TF-IDF | -0.012 [-0.018, -0.006] | -0.027 [-0.038, -0.016] | -0.009 [-0.015, -0.004] | -0.021 [-0.031, -0.011] | -0.022 [-0.032, -0.012] |
+
+  XLM-R vs BiLSTM: no significant gap in any check (e.g. main 100% -0.002 [-0.011, +0.006]).
+  *Source:* 04 §12.4, 12.6, `targeted_model_bootstrap.csv`, `sensitivity_equal_counts_pairs.csv`,
+  `sensitivity_no_odd_targeted_pairs.csv`. *Status:* **weakened** (2026-12-01): char TF-IDF is
+  significantly more robust than word TF-IDF and XLM-R in every check, and than the BiLSTM at 100%
+  in every check, but **not than the BiLSTM at 50% with equal word counts** (CI includes 0). The
+  XLM-R margin without odd forms is thin (upper CI -0.0002); the no-odd-forms check was run at
+  100% only. With equal word counts the BiLSTM is no longer significantly more robust than word
+  TF-IDF (50%: -0.005 [-0.011, +0.0005]; 100%: -0.009 [-0.020, +0.001]).
+- **F12.4 Augmentation on key-word noise (default threshold):** gains at 100%: word +0.015
+  [0.007, 0.024], XLM-R +0.013 [0.008, 0.019], BiLSTM +0.010 [0.006, 0.015], char +0.002
+  [-0.003, +0.007]; no gain on the control; mostly fewer hate -> non-hate flips; BiLSTM and XLM-R
+  precision still about 0.02 lower. *Source:* 04 §12.5, `targeted_aug_bootstrap.csv`,
+  `targeted_aug_comparison.csv`. *Status:* draft; the BiLSTM part is superseded by F12.8.
+- **F12.5 Sensitivity (a), equal word counts:** treating the 354 comment-runs where the control
+  changed fewer words as unchanged, every targeted - control gap stays significant (100%: word
+  +0.041 [0.031, 0.052], BiLSTM +0.035 [0.027, 0.043], XLM-R +0.029 [0.022, 0.037], char +0.020
+  [0.013, 0.027]); hate recall drop at 100% 0.089-0.149. *Source:* 04 §12.6,
+  `sensitivity_equal_counts.csv`. *Status:* draft.
+- **F12.6 Sensitivity (b), without odd forms** (comments with an odd spelling count as unchanged:
+  5,416 of 19,111 multi-change and 477 targeted/control comment-runs):
+  - Multi-change still hurts char TF-IDF and the BiLSTM more than single rules (50%: +0.008
+    [0.003, 0.014] and +0.008 [0.004, 0.012]); XLM-R +0.001 [-0.004, +0.006], word -0.002.
+  - Multi-change 50% model gaps: char vs XLM-R -0.000 [-0.007, +0.007], XLM-R vs BiLSTM +0.000
+    [-0.007, +0.007]; vs word: BiLSTM -0.009 [-0.018, -0.001], char -0.009 [-0.018, +0.001],
+    XLM-R -0.009 [-0.017, +0.000].
+  - Targeted: all targeted - control gaps significant (100%: word +0.042 [0.032, 0.052], char
+    +0.020 [0.013, 0.027]); recall drop 0.084-0.145; char TF-IDF still most robust (vs XLM-R
+    -0.008 [-0.015, -0.000], vs BiLSTM -0.009 [-0.017, -0.002], vs word -0.022 [-0.032, -0.012]).
+  *Source:* 04 §12.6, `sensitivity_no_odd_multi.csv`, `sensitivity_no_odd_multi_pairs.csv`,
+  `sensitivity_no_odd_targeted.csv`, `sensitivity_no_odd_targeted_pairs.csv`. *Status:* draft.
+- **F12.7 Sensitivity (c), augmentation gain by spelling source:** keeping only comments whose
+  key-word re-spellings are all attested (2,036 comment-runs) or all multi-change (1,969):
+  - attested only, 100%: word +0.008 [0.003, 0.014], XLM-R +0.007 [0.003, 0.010], BiLSTM +0.005
+    [0.002, 0.009], char +0.002 [-0.001, +0.006];
+  - multi-change only, 100%: XLM-R +0.005 [0.002, 0.008]; word +0.003 [-0.002, +0.008], BiLSTM
+    +0.002 [-0.001, +0.005], char -0.001 [-0.004, +0.002].
+  Gains come mainly from real (attested) spellings, which the augmentation never used, so they
+  are not just memorized generator patterns. *Source:* 04 §12.6, `sensitivity_aug_gain_by_source.csv`.
+  *Status:* draft.
+- **F12.8 Sensitivity (d), threshold matching on targeted noise** (val thresholds from Section 9;
+  original at 0.5): gains at 100%: word +0.018 [0.009, 0.027], XLM-R +0.009 [0.004, 0.015],
+  BiLSTM +0.004 [-0.001, +0.009], char +0.002 [-0.003, +0.007]; no control gain. Clean precision
+  at matched thresholds: BiLSTM 0.646 -> 0.642, XLM-R 0.664 -> 0.656. *Source:* 04 §12.6,
+  `targeted_aug_bootstrap_matched.csv`, `targeted_aug_comparison_matched.csv`. *Status:* draft.
 
 ---
 
@@ -216,7 +276,10 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
 | BiLSTM test macro-F1 0.739 (first setting, one run, 2026-11-27; `bilstm_scores.csv`: 0.7386) | 0.7543 ± 0.0051 after val tuning and 3 seeds (`bilstm_seed_summary.csv`) | Mean+max pooling chosen on val; 3 seeds give a fairer estimate | 2026-11-30 |
 | XLM-R test macro-F1 0.773 (one 7-epoch run; `xlmr_scores.csv`: 0.7733) | 0.7702 ± 0.0036 over 3 seeds (`xlmr_seed_summary.csv`) | Single run refined by seed averaging (seed 42 reproduces 0.773) | 2026-11-30 |
 | "Augmentation improves the BiLSTM's hate recall drop" (Section 9 checkpoint A, 2026-12-01) | With val-matched thresholds none of the BiLSTM's gains is significant (`aug_bootstrap_gain.csv`, F9.4) | Part of the gain came from predicting more hate (lower precision), not robustness | 2026-12-01 |
-| Draft message "augmentation gives much less than it seems under fair evaluation" (2026-12-01) | Holds for random, attested and multi-change noise (F9.3, F11.5), but on key-word noise 3 of 4 models gain significantly (F12.4) | Key-word noise is a new fair-ish test; message to be revised after step 6 review | 2026-12-01 (under revision) |
+| Previous draft target message (2026-12-01): "Romanized Bangla classifiers look robust to average spelling variation, but they fail on unseen spellings and on misspelled key words. The most accurate model is not the most robust, and augmentation gives much less than it seems under fair evaluation." | Key-word noise is the strongest effect (F12.2, F12.5-F12.6); the ranking depends on noise realism, with only char TF-IDF consistently strong (F11.4, F12.3, F12.6); on key-word noise augmentation helps word TF-IDF and XLM-R even at matched thresholds (F12.8) | "Gives much less than it seems" is too strong after targeted noise; "unseen spellings" is weaker than the key-word effect; replaced by the current draft (header) | 2026-12-01 |
+| Second draft target message (2026-12-01): "...Which model looks most robust depends on how realistic the noise is: only character n-grams stay consistently strong. Standard defenses help only partly." | Char TF-IDF is never significantly worse than any model (headline 4), but it is not significantly better than XLM-R under multi-change noise (F11.4, F12.6); augmentation and normalization behave differently (F12.8 vs F9.5) | Wording made more precise: "never significantly worse than a large transformer" instead of "consistently strong", and the two defenses stated separately | 2026-12-01 |
+| "Char TF-IDF is significantly the most robust to key-word noise" (Section 12, 2026-12-01): significant vs XLM-R, BiLSTM and word TF-IDF at 50% and 100% | With equal word counts, char vs BiLSTM at 50%: -0.004 [-0.009, +0.0003]; all other char comparisons stay significant (`sensitivity_equal_counts_pairs.csv`, F12.3) | One of the sensitivity checks removes significance for one comparison; status changed to "weakened" | 2026-12-01 |
+| "Augmentation significantly helps the BiLSTM on key-word noise" (Section 12, 2026-12-01): +0.010 [0.006, 0.015] at 100% | With val-matched thresholds: +0.004 [-0.001, +0.009] (`targeted_aug_bootstrap_matched.csv`, F12.8) | As in Section 9, part of the BiLSTM's gain comes from predicting more hate; word TF-IDF and XLM-R gains survive matching | 2026-12-01 |
 | Rule order in `extract_rules()` and Section 7 realism counts (2026-11-30) | Tie-break fix: same 391 rules; realism per-type counts changed by up to 10, totals and percentages identical (42.9%) | Ties in rule counts were ordered by Python's set order; the saved noisy sets stay official | 2026-11-30 |
 
 ---
@@ -230,6 +293,8 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
 - **C3 Attested noise is not a fair test for lookup normalization** (the mapping uses the same pairs).
 - **C4 About 10% of multi-change outputs look odd** (10.41%: new q/x, doubled first letter or an
   unseen letter triple; `multi_odd_forms.csv`); they come from the Dakshina rules (single rules 6.26%).
+  Leaving them out (F12.6) keeps every main conclusion, but word TF-IDF's lower robustness under
+  multi-change noise is then significant only against the BiLSTM.
 - **C5 Only 31.3% of multi-change spellings already occur in BanTH train** (`multi_realism.csv`).
 - **C6 BanTH's Bangla column is machine-made:** alignment errors exist (e.g. unrelated words such
   as "hotta" or "bondo" listed among spellings of "good" in `spelling_variants_auto.csv`), so the
@@ -243,9 +308,14 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
   control (Section 12) addresses the first point.
 - **C10 Saved noisy sets predate the rule tie-break fix:** rebuilding the rules sets would change
   3-27 words per set (attested and random sets reproduce exactly).
-- **C11 Dakshina reflects Indian Bengali romanization**; BanTH is Bangladeshi (step 7 will compare).
-- **C12 Threshold matching is not yet done for multi-change and targeted noise**; augmented models
-  reuse the original hyperparameters (not re-tuned).
+- **C11 Dakshina vs BanTH:** Dakshina's romanizations come largely from Indian Bengali sources
+  and a more careful writing style; BanTH is Bangladeshi social-media text. Differences may
+  reflect region, style or both. Step 7 compares them.
+- **C12 Threshold matching is done for random, attested and targeted noise, not yet for
+  multi-change noise**; augmented models reuse the original hyperparameters (not re-tuned).
+- **C14 Sensitivity checks treat failing comments as unchanged** (clean predictions), which lowers
+  the amount of noise and the power of the tests (e.g. 28% of multi-change comment-runs contain an
+  odd form); they show the direction of each result, not exact effect sizes.
 - **C13 XLM-R fp16 predictions differ for a few borderline comments** depending on batch grouping
   (99.96-100% agreement); within each analysis every text is predicted once (cached).
 
@@ -256,14 +326,15 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
 - **Human checks (Phase 1, steps 1 and 3):** label check by helpers (Cohen's kappa, % meaning kept
   for rules vs attested); realism tests for rules and multi-change noise (files in `results/human/`,
   gitignored).
-- **Sensitivity checks:** key-word list size and minimum count; edit-distance target from Dakshina
-  instead of BanTH; threshold matching for multi-change and targeted noise; model-vs-model tests
-  for augmented models.
+- **Sensitivity checks still open:** key-word list size and minimum count; edit-distance target
+  from Dakshina instead of BanTH; threshold matching for multi-change noise; model-vs-model tests
+  for augmented models. (Done: equal word counts, odd forms, gain by spelling source, threshold
+  matching on targeted noise; F12.5-F12.8.)
 - **Step 7:** Indian (Dakshina) vs Bangladeshi (BanTH) romanization habits.
 - **Phase 2b:** robustness methods M0 (ensemble), M1 (phonetic key), M5 (subword regularization),
   M4 (consistency training), M10 (combined, if justified); shared evaluation in `src/method_eval.py`.
 - **Phase 3:** TB-OLID, cross-dataset test, Romanized-pretrained encoder, LLM check.
-- **Target message:** revise after step 6 review and the human tests.
+- **Target message:** the current draft (header) is to be confirmed after the human realism tests.
 
 ---
 
@@ -347,6 +418,12 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
 - `targeted_changed_comments.csv`: flip rate and recall drop on changed comments only.
 - `targeted_model_bootstrap.csv`: paired bootstrap between models on targeted noise.
 - `targeted_aug_comparison.csv`, `targeted_aug_bootstrap.csv`: original vs augmented on targeted and control noise.
+- `targeted_aug_comparison_matched.csv`, `targeted_aug_bootstrap_matched.csv`: the same at val-matched thresholds.
+- `sensitivity_equal_counts.csv`: targeted - control gaps with equal word counts.
+- `sensitivity_equal_counts_pairs.csv`: model-vs-model gaps on targeted noise with equal word counts.
+- `sensitivity_no_odd_multi.csv`, `sensitivity_no_odd_multi_pairs.csv`: multi vs single drops and model gaps without odd forms.
+- `sensitivity_no_odd_targeted.csv`, `sensitivity_no_odd_targeted_pairs.csv`: targeted - control gaps and model gaps without odd forms.
+- `sensitivity_aug_gain_by_source.csv`: augmentation gain on targeted noise, attested-only vs multi-change-only comments.
 
 **Figures (`results/figures/`)**
 - `class_balance.png`, `text_length_distribution.png`, `top30_words_per_class.png`: data exploration (01 §2).
@@ -360,4 +437,5 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
 
 Not tracked (gitignored): files with comment text (`bilstm_val_errors.csv`, `char_types_train.csv`,
 `label_check_sample.csv`, `results/human/`), prediction caches (`noisy_predictions*.csv`,
-`noisy_probabilities.csv`), and `tfidf_word_top_tokens.csv` (caught by the `*token*` secrets pattern).
+`noisy_probabilities.csv`, `noisy_probabilities_targeted.csv`), and `tfidf_word_top_tokens.csv`
+(caught by the `*token*` secrets pattern).
