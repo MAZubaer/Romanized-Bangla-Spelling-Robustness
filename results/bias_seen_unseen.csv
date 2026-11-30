@@ -1,0 +1,65 @@
+noise,rate,group,model,comments,hate_comments,mean_words_changed,flip_%,recall_drop,comments_used
+random,25,all seen,Word TF-IDF,948,261,1.186,10.865,0.057,all changed
+random,25,all seen,Char TF-IDF,948,261,1.186,6.962,0.046,all changed
+random,25,all seen,BiLSTM + FastText,948,261,1.186,6.188,0.032,all changed
+random,25,all seen,XLM-R,948,261,1.186,5.837,0.028,all changed
+random,25,has unseen,Word TF-IDF,7677,2172,2.77,10.447,0.075,all changed
+random,25,has unseen,Char TF-IDF,7677,2172,2.77,8.18,0.057,all changed
+random,25,has unseen,BiLSTM + FastText,7677,2172,2.77,7.329,0.053,all changed
+random,25,has unseen,XLM-R,7677,2172,2.77,8.119,0.074,all changed
+random,50,all seen,Word TF-IDF,647,173,1.334,14.065,0.139,all changed
+random,50,all seen,Char TF-IDF,647,173,1.334,8.037,0.064,all changed
+random,50,all seen,BiLSTM + FastText,647,173,1.334,7.676,0.058,all changed
+random,50,all seen,XLM-R,647,173,1.334,8.501,0.066,all changed
+random,50,has unseen,Word TF-IDF,9810,2818,4.486,15.841,0.134,all changed
+random,50,has unseen,Char TF-IDF,9810,2818,4.486,11.07,0.082,all changed
+random,50,has unseen,BiLSTM + FastText,9810,2818,4.486,10.741,0.084,all changed
+random,50,has unseen,XLM-R,9810,2818,4.486,11.957,0.117,all changed
+rules,25,all seen,Word TF-IDF,1930,516,1.399,11.658,0.027,all changed
+rules,25,all seen,Char TF-IDF,1930,516,1.399,6.062,0.027,all changed
+rules,25,all seen,BiLSTM + FastText,1930,516,1.399,6.442,0.043,all changed
+rules,25,all seen,XLM-R,1930,516,1.399,5.579,0.032,all changed
+rules,25,has unseen,Word TF-IDF,6714,1917,2.947,10.054,0.09,all changed
+rules,25,has unseen,Char TF-IDF,6714,1917,2.947,7.492,0.051,all changed
+rules,25,has unseen,BiLSTM + FastText,6714,1917,2.947,6.707,0.05,all changed
+rules,25,has unseen,XLM-R,6714,1917,2.947,7.308,0.055,all changed
+rules,50,all seen,Word TF-IDF,1361,390,1.674,15.65,0.046,all changed
+rules,50,all seen,Char TF-IDF,1361,390,1.674,7.421,0.038,all changed
+rules,50,all seen,BiLSTM + FastText,1361,390,1.674,7.984,0.021,all changed
+rules,50,all seen,XLM-R,1361,390,1.674,7.421,0.052,all changed
+rules,50,has unseen,Word TF-IDF,9106,2602,4.696,15.111,0.143,all changed
+rules,50,has unseen,Char TF-IDF,9106,2602,4.696,10.367,0.06,all changed
+rules,50,has unseen,BiLSTM + FastText,9106,2602,4.696,9.547,0.073,all changed
+rules,50,has unseen,XLM-R,9106,2602,4.696,11.007,0.09,all changed
+random,25,all seen,Word TF-IDF,794,218,1.0,10.076,0.06,one changed word
+random,25,all seen,Char TF-IDF,794,218,1.0,6.801,0.046,one changed word
+random,25,all seen,BiLSTM + FastText,794,218,1.0,5.835,0.031,one changed word
+random,25,all seen,XLM-R,794,218,1.0,5.5,0.026,one changed word
+random,25,has unseen,Word TF-IDF,2524,761,1.0,8.518,0.055,one changed word
+random,25,has unseen,Char TF-IDF,2524,761,1.0,7.845,0.055,one changed word
+random,25,has unseen,BiLSTM + FastText,2524,761,1.0,5.507,0.036,one changed word
+random,25,has unseen,XLM-R,2524,761,1.0,7.118,0.057,one changed word
+random,50,all seen,Word TF-IDF,475,134,1.0,12.421,0.134,one changed word
+random,50,all seen,Char TF-IDF,475,134,1.0,7.368,0.067,one changed word
+random,50,all seen,BiLSTM + FastText,475,134,1.0,7.088,0.057,one changed word
+random,50,all seen,XLM-R,475,134,1.0,7.088,0.06,one changed word
+random,50,has unseen,Word TF-IDF,1443,438,1.0,9.91,0.078,one changed word
+random,50,has unseen,Char TF-IDF,1443,438,1.0,7.138,0.053,one changed word
+random,50,has unseen,BiLSTM + FastText,1443,438,1.0,6.537,0.047,one changed word
+random,50,has unseen,XLM-R,1443,438,1.0,9.402,0.088,one changed word
+rules,25,all seen,Word TF-IDF,1349,358,1.0,11.416,0.042,one changed word
+rules,25,all seen,Char TF-IDF,1349,358,1.0,5.411,0.028,one changed word
+rules,25,all seen,BiLSTM + FastText,1349,358,1.0,5.757,0.032,one changed word
+rules,25,all seen,XLM-R,1349,358,1.0,4.794,0.02,one changed word
+rules,25,has unseen,Word TF-IDF,1966,614,1.0,7.426,0.07,one changed word
+rules,25,has unseen,Char TF-IDF,1966,614,1.0,5.951,0.044,one changed word
+rules,25,has unseen,BiLSTM + FastText,1966,614,1.0,4.832,0.02,one changed word
+rules,25,has unseen,XLM-R,1966,614,1.0,6.087,0.038,one changed word
+rules,50,all seen,Word TF-IDF,766,220,1.0,13.969,0.095,one changed word
+rules,50,all seen,Char TF-IDF,766,220,1.0,5.483,0.014,one changed word
+rules,50,all seen,BiLSTM + FastText,766,220,1.0,6.745,0.021,one changed word
+rules,50,all seen,XLM-R,766,220,1.0,6.44,0.042,one changed word
+rules,50,has unseen,Word TF-IDF,1145,349,1.0,7.773,0.083,one changed word
+rules,50,has unseen,Char TF-IDF,1145,349,1.0,5.153,0.054,one changed word
+rules,50,has unseen,BiLSTM + FastText,1145,349,1.0,5.269,0.029,one changed word
+rules,50,has unseen,XLM-R,1145,349,1.0,7.54,0.053,one changed word

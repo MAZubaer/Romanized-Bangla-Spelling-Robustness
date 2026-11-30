@@ -1,0 +1,13 @@
+keyword,comments,hate_%,model,flip_with,flip_without
+hasina,117,27.4,Word TF-IDF,7.4,9.9
+hasina,117,27.4,Char TF-IDF,9.1,6.8
+hasina,117,27.4,BiLSTM + FastText,5.7,6.4
+hasina,117,27.4,XLM-R,5.5,6.5
+police,202,26.7,Word TF-IDF,10.0,9.8
+police,202,26.7,Char TF-IDF,5.2,7.0
+police,202,26.7,BiLSTM + FastText,5.6,6.4
+police,202,26.7,XLM-R,7.0,6.5
+meye,20,75.0,Word TF-IDF,20.3,9.7
+meye,20,75.0,Char TF-IDF,15.0,6.8
+meye,20,75.0,BiLSTM + FastText,17.9,6.3
+meye,20,75.0,XLM-R,16.1,6.4

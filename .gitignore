@@ -6,6 +6,8 @@ data/
 results/bilstm_val_errors.csv
 results/char_types_train.csv
 results/label_check_sample.csv
+# large prediction tables that can be regenerated stay local
+results/noisy_predictions.csv
 *.tsv
 *.parquet
 *.jsonl
