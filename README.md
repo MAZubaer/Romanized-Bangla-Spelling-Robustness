@@ -10,6 +10,22 @@ measure how much their performance drops when words are spelled differently
   XLM-RoBERTa base (reference).
 - **Main metric:** macro-F1.
 
+## Main results
+
+- **Clean test (Section 6):** character TF-IDF and XLM-R tie for best macro-F1 (0.770, 95% CI
+  about 0.756-0.783); our BiLSTM + FastText reaches 0.754 ± 0.005 and word TF-IDF 0.746.
+- **Spelling variation mostly costs hate recall (Section 8):** with 50% of words re-spelled,
+  hate recall falls by 0.05-0.13 and 9-15% of predictions flip (macro-F1 -0.02 to -0.05).
+  Word TF-IDF is the most fragile; character TF-IDF and the BiLSTM are the most robust.
+- **The most accurate model is not the most robust (Section 8):** at 50% noise XLM-R loses more
+  than the BiLSTM under both rules and random noise (paired bootstrap), and unseen spellings
+  raise XLM-R's flip rate while the BiLSTM (FastText subwords) is not affected.
+- **Improvement (Section 9):** training with re-spelled copies helps mainly on the noise it was
+  generated from; on the fair tests the gains are small (at most 0.010 macro-F1 drop) and
+  model-specific, and the BiLSTM and XLM-R shift toward predicting "hate" (lower precision).
+  Test-time normalization to common spellings leaves clean scores unchanged but gives no
+  significant gain on random or rules noise, because it only fixes spellings seen in training.
+
 ## Run order
 
 1. `notebooks/01_model_building.ipynb`: Sections 1-6 (data, cleaning, the four models,
@@ -18,8 +34,9 @@ measure how much their performance drops when words are spelled differently
 2. `notebooks/02_spelling_robustness.ipynb`: Sections 7-8 (spelling rules, noisy test
    sets, robustness measurement). It reads everything it needs from disk.
 3. `notebooks/03_improvement.ipynb`: Section 9 (training with re-spelled copies of the
-   train comments, then the same robustness measurement). It reads everything it needs
-   from disk and saves its new models as `models/aug_*`.
+   train comments, and test-time spelling normalization, each followed by the same
+   robustness measurement). It reads everything it needs from disk and saves its new
+   models as `models/aug_*`.
 
 Run them in the order 01 -> 02 -> 03. Saved models and noisy test sets are loaded if they
 exist, so re-running is fast and nothing is retrained. `notebooks/projectntb1.ipynb` is our
@@ -38,7 +55,7 @@ sandbox for trying new work.
 data/raw/         original downloads, never modified
 data/processed/   cleaned splits; noisy test sets in data/processed/noisy/
 notebooks/        01_model_building, 02_spelling_robustness, 03_improvement, projectntb1 (sandbox)
-src/              shared code: config, preprocessing, perturb, robustness, augment, metrics, bilstm, xlmr
+src/              shared code: config, preprocessing, perturb, robustness, augment, normalize, metrics, bilstm, xlmr
 results/          result tables (CSV) and figures (PNG)
 models/           saved model weights
 ```

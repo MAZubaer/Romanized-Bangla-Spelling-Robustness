@@ -10,6 +10,7 @@ results/label_check_sample.csv
 results/noisy_predictions.csv
 results/noisy_predictions_aug.csv
 results/noisy_probabilities.csv
+results/noisy_predictions_norm.csv
 *.tsv
 *.parquet
 *.jsonl
@@ -17,6 +18,7 @@ results/noisy_probabilities.csv
 # ---- Claude Code files (kept local only) ----
 CLAUDE.md
 CLAUDE.local.md
+PLAN.md
 .claude/
 
 # ---- Secrets and tokens ----

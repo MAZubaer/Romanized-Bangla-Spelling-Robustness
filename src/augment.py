@@ -58,11 +58,12 @@ def score_runs(preds, set_info, model_groups):
     return runs
 
 
-def compare_versions(runs_orig, runs_aug, rates=(25, 50)):
-    """Long table: model x version (original / augmented) x noise x rate, mean and std over the
-    model seeds and perturbation seeds. Only models that have an augmented version are kept.
-    Rules noise is flagged fair_test = False (the augmentation used the same generator)."""
-    both = pd.concat([runs_orig.assign(version="original"), runs_aug.assign(version="augmented")])
+def compare_versions(runs_orig, runs_aug, rates=(25, 50), labels=("original", "augmented"), unfair=("rules",)):
+    """Long table: model x version (labels[0] / labels[1]) x noise x rate, mean and std over the
+    model seeds and perturbation seeds. Only models that appear in runs_aug are kept.
+    Noise types in `unfair` are flagged fair_test = False: rules for augmentation (same generator),
+    attested for normalization (same pairs as the mapping)."""
+    both = pd.concat([runs_orig.assign(version=labels[0]), runs_aug.assign(version=labels[1])])
     both = both[both["model"].isin(runs_aug["model"].unique()) & ~both["matched"]]
     both = both[(both["noise"] == "clean") | both["rate"].isin(rates)]
     metrics = ["macro_f1", "f1_drop", "recall_hate", "recall_drop", "precision_hate", "pred_hate_pct",
@@ -70,16 +71,18 @@ def compare_versions(runs_orig, runs_aug, rates=(25, 50)):
     table = (both.groupby(["model", "version", "noise", "rate"])
              .agg(runs=("macro_f1", "size"), **{f"{m}_{s}": (m, s) for m in metrics for s in ["mean", "std"]})
              .reset_index())
-    table["fair_test"] = table["noise"] != "rules"
+    table["fair_test"] = ~table["noise"].isin(unfair)
     return table
 
 
-def comparison_tables(comparison, names, digits=3):
-    """'mean ± std' tables from compare_versions(): clean scores, drops on the fair tests
-    (attested, random), precision and flips on the fair tests, and rules noise (not a fair test)."""
+def comparison_tables(comparison, names, digits=3, fair=("attested", "random"), noise_names=None):
+    """'mean ± std' tables from compare_versions(): clean scores, drops on the noise types in `fair`,
+    precision and flips on the same noise types, and rules noise alone. noise_names renames noise
+    types in the column headers (e.g. to mark which ones are fair tests)."""
     def wide(noises, metrics, rates):
         part = comparison[comparison["noise"].isin(noises) & comparison["rate"].isin(rates)].copy()
         part["model"] = part["model"].map(names)
+        part["noise"] = part["noise"].replace(noise_names or {})
         tables = {}
         for metric, label in metrics.items():
             fmt = f"{{:.{1 if 'flip' in metric or 'pct' in metric else digits}f}}".format
@@ -87,7 +90,7 @@ def comparison_tables(comparison, names, digits=3):
             tables[label] = part.pivot(index=["model", "version"], columns=["noise", "rate"], values="value")
         return pd.concat(tables, axis=1)
 
-    fair, rates = ["attested", "random"], [25, 50]
+    fair, rates = list(fair), [25, 50]
     return {
         "clean": wide(["clean"], {"macro_f1": "macro-F1", "precision_hate": "hate precision",
                                   "recall_hate": "hate recall", "pred_hate_pct": "% predicted hate"}, [0]),
