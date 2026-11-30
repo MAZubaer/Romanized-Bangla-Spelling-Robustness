@@ -1,0 +1,10 @@
+type,n_rules,pairs,mean_prob
+vowel swap,55,199254,0.056
+vowel length,22,99722,0.189
+vowel drop,67,67757,0.095
+vowel add,68,66638,0.009
+consonant swap,57,61833,0.124
+consonant drop/add,83,37192,0.061
+h add,9,36136,0.039
+h drop,8,35886,0.159
+other,22,11260,0.04

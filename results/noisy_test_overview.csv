@@ -1,0 +1,10 @@
+noise,rate,pct_words_mean,pct_words_std,pct_comments_mean,pct_comments_std
+attested,0.1,4.75,0.13,30.36,0.8
+attested,0.25,11.82,0.2,55.43,0.42
+attested,0.5,23.56,0.13,76.1,0.91
+random,0.1,9.29,0.02,48.38,0.03
+random,0.25,23.03,0.3,76.97,0.44
+random,0.5,46.16,0.08,93.32,0.47
+rules,0.1,9.34,0.03,48.52,0.13
+rules,0.25,23.13,0.29,77.14,0.37
+rules,0.5,46.33,0.06,93.41,0.44

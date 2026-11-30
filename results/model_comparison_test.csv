@@ -1,0 +1,6 @@
+model,accuracy,macro_f1,f1_non_hate,f1_hate,precision_hate,recall_hate
+majority class,0.7157,0.4171,0.8343,0.0,0.0,0.0
+tfidf_word,0.7888,0.746,0.8502,0.6419,0.6196,0.6657
+tfidf_char,0.8043,0.7702,0.8587,0.6818,0.634,0.7373
+bilstm_fasttext,0.785,0.7386,0.8487,0.6284,0.6178,0.6394
+xlmr_base,0.8134,0.7733,0.8686,0.6781,0.6655,0.6911

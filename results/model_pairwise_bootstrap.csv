@@ -1,0 +1,7 @@
+model_a,model_b,mean_diff,ci_low,ci_high,share_a_better
+tfidf_char,xlmr_base,0.0001,-0.0103,0.011,0.495
+tfidf_char,bilstm_fasttext,0.016,0.0038,0.0278,0.992
+tfidf_char,tfidf_word,0.024,0.0102,0.0369,0.999
+xlmr_base,bilstm_fasttext,0.0159,0.0056,0.0273,0.997
+xlmr_base,tfidf_word,0.024,0.0112,0.0375,0.999
+bilstm_fasttext,tfidf_word,0.008,-0.005,0.0209,0.893

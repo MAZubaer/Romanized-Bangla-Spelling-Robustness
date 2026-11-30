@@ -1,0 +1,10 @@
+,mean_prob,rules_fitting_a_word,expected_share_pct
+vowel swap,0.056,8.361,38.541
+vowel add,0.009,14.103,16.816
+vowel drop,0.095,1.298,12.258
+vowel length,0.189,1.739,10.314
+consonant swap,0.124,2.509,8.637
+consonant drop/add,0.061,11.908,5.428
+h add,0.039,2.135,4.418
+h drop,0.159,0.154,2.298
+other,0.04,3.261,1.289

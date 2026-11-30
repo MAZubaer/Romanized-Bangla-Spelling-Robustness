@@ -1,0 +1,5 @@
+model,n_seeds,val_macro_f1_mean,val_macro_f1_std,test_macro_f1_mean,test_macro_f1_std,test_ci_low,test_ci_high
+tfidf_char,1,0.7686,,0.7702,,0.7552,0.7844
+xlmr_base,3,0.7712,0.0074,0.7702,0.0036,0.756,0.7828
+bilstm_fasttext,3,0.7654,0.0015,0.7543,0.0051,0.7406,0.7683
+tfidf_word,1,0.7498,,0.746,,0.7317,0.7616

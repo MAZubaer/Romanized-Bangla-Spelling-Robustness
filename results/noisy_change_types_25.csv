@@ -1,0 +1,14 @@
+type,attested,random,rules
+consonant drop/add,207,0,391
+consonant swap,343,0,639
+h add,366,0,316
+h drop,364,0,174
+other,0,0,103
+random delete,0,1846,0
+random insert,0,1887,0
+random substitute,0,1823,0
+random swap,0,1808,0
+vowel add,594,0,1250
+vowel drop,469,0,866
+vowel length,94,0,752
+vowel swap,1352,0,2905

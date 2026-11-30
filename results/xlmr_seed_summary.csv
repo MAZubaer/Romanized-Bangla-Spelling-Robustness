@@ -1,0 +1,5 @@
+,accuracy,accuracy,macro_f1,macro_f1,f1_non_hate,f1_non_hate,f1_hate,f1_hate,precision_hate,precision_hate,recall_hate,recall_hate
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+split,,,,,,,,,,,,
+test,0.8115,0.003,0.7702,0.0036,0.8676,0.0023,0.6729,0.0053,0.6643,0.0062,0.6817,0.0082
+val,0.8125,0.0053,0.7712,0.0074,0.8685,0.0035,0.6739,0.0115,0.6666,0.0078,0.6814,0.0171

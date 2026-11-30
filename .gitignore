@@ -1,6 +1,11 @@
 # ---- Data (never upload datasets) ----
 data/
 *.csv
+!results/*.csv
+# result tables that contain comment text stay local (add every new one here by name)
+results/bilstm_val_errors.csv
+results/char_types_train.csv
+results/label_check_sample.csv
 *.tsv
 *.parquet
 *.jsonl

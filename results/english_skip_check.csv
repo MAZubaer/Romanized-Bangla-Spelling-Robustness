@@ -1,0 +1,10 @@
+noise,skip,words_changed,english_changed
+attested,none,3975,186
+attested,brown,3800,11
+attested,brown + modern,3789,0
+rules,none,8019,623
+rules,brown,7417,21
+rules,brown + modern,7396,0
+random,none,7987,620
+random,brown,7385,21
+random,brown + modern,7364,0
