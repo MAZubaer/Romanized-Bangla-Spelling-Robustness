@@ -3,12 +3,12 @@ random,random delete,15329,57.2
 random,random insert,15142,5.0
 random,random substitute,14968,15.3
 random,random swap,14816,17.4
-rules,vowel swap,23618,53.3
-rules,vowel add,10212,24.3
+rules,vowel swap,23623,53.3
+rules,vowel add,10211,24.3
 rules,vowel drop,7404,63.2
-rules,vowel length,6159,21.7
+rules,vowel length,6158,21.7
 rules,consonant swap,5053,30.2
-rules,consonant drop/add,3091,28.5
-rules,h add,2691,39.1
+rules,consonant drop/add,3087,28.5
+rules,h add,2692,39.1
 rules,h drop,1463,86.5
 rules,other,792,16.9

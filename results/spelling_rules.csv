@@ -59,10 +59,10 @@ ph,f,middle,1721,7247,0.2375,consonant swap
 n,ng,middle,1711,152013,0.0113,consonant drop/add
 ra,r,middle,1658,41375,0.0401,vowel drop
 r,ra,middle,1616,188166,0.0086,vowel add
-k,c,start,1566,27041,0.0579,consonant swap
 c,k,start,1566,25414,0.0616,consonant swap
-q,k,start,1543,3201,0.482,consonant swap
+k,c,start,1566,27041,0.0579,consonant swap
 k,q,start,1543,27041,0.0571,consonant swap
+q,k,start,1543,3201,0.482,consonant swap
 u,a,middle,1483,65677,0.0226,vowel swap
 a,u,middle,1462,300677,0.0049,vowel swap
 z,j,start,1460,2949,0.4951,consonant swap
@@ -72,8 +72,8 @@ hh,h,middle,1444,9073,0.1592,h drop
 v,bh,start,1368,4509,0.3034,consonant swap
 ho,a,middle,1363,38118,0.0358,other
 a,ho,middle,1358,300677,0.0045,other
-i,iy,middle,1346,195839,0.0069,vowel add
 bh,v,start,1346,4553,0.2956,consonant swap
+i,iy,middle,1346,195839,0.0069,vowel add
 iy,i,middle,1329,4541,0.2927,vowel drop
 f,ph,start,1328,4825,0.2752,consonant swap
 k,s,middle,1326,93063,0.0142,consonant swap
@@ -154,21 +154,21 @@ d,da,start,560,28599,0.0196,vowel add
 ha,,end,557,8207,0.0679,other
 c,s,middle,553,34940,0.0158,consonant swap
 da,d,start,550,5810,0.0947,vowel drop
-ss,s,middle,548,4712,0.1163,consonant drop/add
 a,h,end,548,80852,0.0068,consonant drop/add
+ss,s,middle,548,4712,0.1163,consonant drop/add
 ma,m,start,547,9223,0.0593,vowel drop
 shh,s,middle,543,2368,0.2293,consonant drop/add
-t,ta,start,541,17357,0.0312,vowel add
 g,,end,541,5016,0.1079,consonant drop/add
-s,shh,middle,540,147056,0.0037,consonant drop/add
+t,ta,start,541,17357,0.0312,vowel add
 a,ai,middle,540,300677,0.0018,vowel add
+s,shh,middle,540,147056,0.0037,consonant drop/add
 h,a,end,538,9959,0.054,consonant drop/add
 ta,t,start,537,4287,0.1253,vowel drop
 ,ha,end,536,443809,0.0012,other
 b,by,start,535,44223,0.0121,vowel add
 ,g,end,534,443809,0.0012,consonant drop/add
-no,n,middle,531,9853,0.0539,vowel drop
 by,b,start,531,2940,0.1806,vowel drop
+no,n,middle,531,9853,0.0539,vowel drop
 l,,end,530,12284,0.0431,consonant drop/add
 ai,a,middle,524,18167,0.0288,vowel drop
 b,ba,start,523,44223,0.0118,vowel add
@@ -185,8 +185,8 @@ m,ma,middle,490,61564,0.008,vowel add
 e,ey,middle,486,169318,0.0029,vowel add
 ey,e,middle,483,1239,0.3898,vowel drop
 th,t,middle,480,21096,0.0228,h drop
-n,nn,middle,466,152013,0.0031,consonant drop/add
 m,ng,end,466,6228,0.0748,consonant swap
+n,nn,middle,466,152013,0.0031,consonant drop/add
 t,ti,start,463,17357,0.0267,vowel add
 a,y,middle,460,300677,0.0015,vowel swap
 y,a,middle,459,50571,0.0091,vowel swap
@@ -196,15 +196,15 @@ s,ss,start,454,66359,0.0068,consonant drop/add
 ti,t,start,454,1933,0.2349,vowel drop
 e,ea,middle,453,169318,0.0027,vowel add
 ss,s,start,453,865,0.5237,consonant drop/add
-p,po,middle,447,61800,0.0072,vowel add
 ba,b,middle,447,22265,0.0201,vowel drop
+p,po,middle,447,61800,0.0072,vowel add
 ee,hi,middle,446,39390,0.0113,other
 a,au,middle,445,300677,0.0015,vowel add
 c,q,middle,444,34940,0.0127,consonant swap
 hi,ee,middle,443,38314,0.0116,other
 au,a,middle,440,3930,0.112,vowel drop
-j,g,start,438,17277,0.0254,consonant swap
 da,d,middle,438,9011,0.0486,vowel drop
+j,g,start,438,17277,0.0254,consonant swap
 g,j,start,437,18321,0.0239,consonant swap
 po,p,middle,437,15474,0.0282,vowel drop
 q,c,middle,435,5984,0.0727,consonant swap
@@ -223,42 +223,42 @@ al,a,middle,399,26692,0.0149,consonant drop/add
 s,is,start,398,66359,0.006,vowel add
 y,g,middle,398,50571,0.0079,consonant drop/add
 l,la,start,397,8801,0.0451,vowel add
-kk,k,start,395,521,0.7582,consonant drop/add
 k,kk,start,395,27041,0.0146,consonant drop/add
-t,th,middle,394,176942,0.0022,h add
-re,r,middle,394,22073,0.0178,vowel drop
-q,c,start,394,3201,0.1231,consonant swap
+kk,k,start,395,521,0.7582,consonant drop/add
 c,q,start,394,25414,0.0155,consonant swap
 la,l,start,394,3506,0.1124,vowel drop
+q,c,start,394,3201,0.1231,consonant swap
+re,r,middle,394,22073,0.0178,vowel drop
+t,th,middle,394,176942,0.0022,h add
 is,s,start,391,1518,0.2576,vowel drop
 g,y,middle,390,49710,0.0078,consonant drop/add
-his,h,middle,389,7933,0.049,other
 ea,e,middle,389,1933,0.2012,vowel drop
+his,h,middle,389,7933,0.049,other
 pa,p,middle,384,12753,0.0301,vowel drop
 s,sha,start,383,66359,0.0058,other
 ,l,end,381,443809,0.0009,consonant drop/add
 d,de,start,381,28599,0.0133,vowel add
 k,kk,middle,381,93063,0.0041,consonant drop/add
 h,his,middle,379,204410,0.0019,other
-sha,s,start,378,6008,0.0629,other
 r,rr,middle,378,188166,0.002,consonant drop/add
+sha,s,start,378,6008,0.0629,other
 de,d,start,377,8666,0.0435,vowel drop
 j,z,end,376,2547,0.1476,consonant swap
 kk,k,middle,376,7494,0.0502,consonant drop/add
-z,j,end,375,800,0.4688,consonant swap
 rr,r,middle,375,1622,0.2312,consonant drop/add
+z,j,end,375,800,0.4688,consonant swap
 w,t,middle,371,11260,0.0329,consonant swap
 t,te,middle,369,176942,0.0021,vowel add
 d,da,middle,366,62610,0.0058,vowel add
 t,w,middle,366,176942,0.0021,consonant swap
-t,to,middle,357,176942,0.002,vowel add
 e,h,middle,357,169318,0.0021,consonant drop/add
+t,to,middle,357,176942,0.002,vowel add
 h,e,middle,355,204410,0.0017,consonant drop/add
 p,pa,middle,355,61800,0.0057,vowel add
 ko,k,middle,354,7596,0.0466,vowel drop
 a,ar,middle,350,300677,0.0012,consonant drop/add
-to,t,middle,348,15911,0.0219,vowel drop
 i,ie,middle,348,195839,0.0018,vowel add
+to,t,middle,348,15911,0.0219,vowel drop
 ya,o,middle,347,25540,0.0136,vowel swap
 b,bb,start,346,44223,0.0078,consonant drop/add
 bb,b,start,346,412,0.8398,consonant drop/add
@@ -268,8 +268,8 @@ e,o,middle,340,169318,0.002,vowel swap
 o,e,middle,336,202725,0.0017,vowel swap
 le,l,middle,335,11842,0.0283,vowel drop
 ay,e,end,334,917,0.3642,vowel swap
-k,ko,middle,333,93063,0.0036,vowel add
 hee,i,middle,333,6710,0.0496,other
+k,ko,middle,333,93063,0.0036,vowel add
 oo,u,end,333,1937,0.1719,vowel length
 u,oo,end,332,2609,0.1273,vowel length
 i,hee,middle,329,195839,0.0017,other
@@ -280,10 +280,10 @@ s,sha,middle,320,147056,0.0022,other
 d,dd,middle,319,62610,0.0051,consonant drop/add
 v,w,start,318,4509,0.0705,consonant swap
 w,v,start,318,1418,0.2243,consonant swap
-sha,s,middle,317,12830,0.0247,other
 dd,d,middle,317,4885,0.0649,consonant drop/add
-p,pa,start,315,37439,0.0084,vowel add
+sha,s,middle,317,12830,0.0247,other
 l,le,middle,315,80385,0.0039,vowel add
+p,pa,start,315,37439,0.0084,vowel add
 pa,p,start,312,7529,0.0414,vowel drop
 ya,y,middle,310,25540,0.0121,vowel drop
 e,ay,end,309,57613,0.0054,vowel swap
@@ -299,29 +299,29 @@ i,a,middle,290,195839,0.0015,vowel swap
 j,ja,start,288,17277,0.0167,vowel add
 ja,j,start,287,5982,0.048,vowel drop
 mo,m,middle,287,9581,0.03,vowel drop
-i,ic,middle,286,195839,0.0015,consonant drop/add
 h,he,middle,286,204410,0.0014,vowel add
+i,ic,middle,286,195839,0.0015,consonant drop/add
 ic,i,middle,285,7409,0.0385,consonant drop/add
-ya,e,middle,279,25540,0.0109,vowel swap
-m,mo,middle,279,61564,0.0045,vowel add
 abh,ov,start,279,2691,0.1037,other
+m,mo,middle,279,61564,0.0045,vowel add
+ya,e,middle,279,25540,0.0109,vowel swap
 atio,a,middle,278,1354,0.2053,other
 ov,abh,start,278,1485,0.1872,other
 e,ya,middle,275,169318,0.0016,vowel swap
 he,h,middle,275,21988,0.0125,vowel drop
 at,a,middle,274,36678,0.0075,consonant drop/add
-g,gg,middle,273,49710,0.0055,consonant drop/add
 ar,a,middle,273,59546,0.0046,consonant drop/add
+g,gg,middle,273,49710,0.0055,consonant drop/add
 gg,g,middle,270,2188,0.1234,consonant drop/add
 t,tya,middle,270,176942,0.0015,vowel add
 tya,t,middle,269,6672,0.0403,vowel drop
-ii,ee,end,267,3003,0.0889,vowel swap
 ee,ii,end,267,9403,0.0284,vowel swap
+ii,ee,end,267,3003,0.0889,vowel swap
 a,at,middle,260,300677,0.0009,consonant drop/add
-aya,a,start,260,611,0.4255,vowel drop
 a,aya,start,260,36937,0.007,vowel add
-t,,end,256,11961,0.0214,consonant drop/add
+aya,a,start,260,611,0.4255,vowel drop
 ,u,end,256,443809,0.0006,vowel add
+t,,end,256,11961,0.0214,consonant drop/add
 u,,end,253,2609,0.097,vowel drop
 de,d,middle,251,12458,0.0201,vowel drop
 s,shh,start,251,66359,0.0038,consonant drop/add
@@ -330,22 +330,22 @@ me,m,middle,249,6366,0.0391,vowel drop
 shh,s,start,248,917,0.2704,consonant drop/add
 k,ks,middle,247,93063,0.0027,consonant drop/add
 a,atio,middle,246,300677,0.0008,other
-r,re,start,244,11599,0.021,vowel add
 ks,k,middle,244,6732,0.0362,consonant drop/add
+r,re,start,244,11599,0.021,vowel add
 re,r,start,243,3293,0.0738,vowel drop
-ly,l,middle,242,1383,0.175,vowel drop
 d,de,middle,242,62610,0.0039,vowel add
-ne,n,middle,240,15041,0.016,vowel drop
+ly,l,middle,242,1383,0.175,vowel drop
 d,y,middle,240,62610,0.0038,consonant drop/add
+ne,n,middle,240,15041,0.016,vowel drop
 l,ly,middle,239,80385,0.003,vowel add
 mm,m,middle,238,2956,0.0805,consonant drop/add
-y,d,middle,236,50571,0.0047,consonant drop/add
-w,,end,236,782,0.3018,consonant drop/add
 o,oa,middle,236,202725,0.0012,vowel add
+w,,end,236,782,0.3018,consonant drop/add
+y,d,middle,236,50571,0.0047,consonant drop/add
 ay,a,middle,234,2758,0.0848,vowel drop
 i,e,end,233,44548,0.0052,vowel swap
-e,i,end,232,57613,0.004,vowel swap
 ,w,end,232,443809,0.0005,consonant drop/add
+e,i,end,232,57613,0.004,vowel swap
 bo,b,middle,231,15189,0.0152,vowel drop
 b,bo,middle,230,74088,0.0031,vowel add
 h,o,middle,229,204410,0.0011,consonant drop/add
@@ -356,11 +356,11 @@ n,ny,middle,227,152013,0.0015,vowel add
 n,ne,middle,226,152013,0.0015,vowel add
 a,ab,middle,225,300677,0.0007,consonant drop/add
 ch,k,middle,224,18973,0.0118,consonant swap
-u,aa,middle,223,65677,0.0034,vowel swap
 k,ch,middle,223,93063,0.0024,consonant swap
+u,aa,middle,223,65677,0.0034,vowel swap
 a,ay,middle,222,300677,0.0007,vowel add
-y,ee,end,222,17834,0.0124,vowel swap
 o,h,middle,222,202725,0.0011,consonant drop/add
+y,ee,end,222,17834,0.0124,vowel swap
 d,dh,middle,221,62610,0.0035,h add
 s,,end,221,9679,0.0228,consonant drop/add
 ny,n,middle,219,2850,0.0768,vowel drop
@@ -369,18 +369,18 @@ aa,u,middle,215,33671,0.0064,vowel swap
 h,hw,middle,214,204410,0.001,consonant drop/add
 h,y,middle,213,204410,0.001,consonant drop/add
 y,h,middle,211,50571,0.0042,consonant drop/add
-oa,o,middle,209,845,0.2473,vowel drop
 i,h,middle,209,195839,0.0011,consonant drop/add
-t,te,start,208,17357,0.012,vowel add
+oa,o,middle,209,845,0.2473,vowel drop
 ais,o,middle,208,7198,0.0289,other
+t,te,start,208,17357,0.012,vowel add
 o,ais,middle,207,202725,0.001,other
+ga,g,middle,206,7260,0.0284,vowel drop
 r,ri,middle,206,188166,0.0011,vowel add
 te,t,start,206,3609,0.0571,vowel drop
-ga,g,middle,206,7260,0.0284,vowel drop
+c,ka,middle,205,34940,0.0059,consonant drop/add
 m,me,middle,205,61564,0.0033,vowel add
 u,oo,start,205,6439,0.0318,vowel length
 w,h,middle,205,11260,0.0182,consonant swap
-c,ka,middle,205,34940,0.0059,consonant drop/add
 h,w,middle,204,204410,0.001,consonant swap
 g,ga,middle,203,49710,0.0041,vowel add
 m,maa,start,203,23203,0.0087,vowel add

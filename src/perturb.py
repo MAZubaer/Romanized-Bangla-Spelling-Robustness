@@ -98,7 +98,9 @@ def extract_rules(lexicon, min_count=200, min_similarity=0.6):
     rules["chance"] = [weights[has_spot(words, o, p)].sum() for o, p in zip(rules["old"], rules["position"])]
     rules["prob"] = (rules["count"] / rules["chance"]).round(4)
     rules["type"] = [rule_type(o, n) for o, n in zip(rules["old"], rules["new"])]
-    return rules.sort_values("count", ascending=False).reset_index(drop=True)
+    # ties in count are broken by the rule itself, so the order (and perturb()) is the same in every run
+    return rules.sort_values(["count", "old", "new", "position"],
+                             ascending=[False, True, True, True]).reset_index(drop=True)
 
 
 # ---------- applying rules ----------
