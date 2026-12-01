@@ -136,3 +136,75 @@ def revert_comments(preds, pairs, model_cols):
         clean = out[out["set"] == "clean"].set_index("id")[cols]
         out.loc[mask, cols] = clean.loc[out.loc[mask, "id"]].to_numpy()
     return out
+
+
+# ---------- step 7: romanization habits (Dakshina vs BanTH) ----------
+
+MERGED_TYPES = {"vowel drop": "vowel drop/add", "vowel add": "vowel drop/add", "h drop": "h drop/add", "h add": "h drop/add"}
+
+
+def same_word_filter(pairs, min_similarity=0.6):
+    """Keep the pairs that pass both filters used in this project: letter similarity (difflib ratio,
+    as in extract_rules) and the sound-based same-word checks of attested_variants (any change).
+    Applied to both sources so that their pairs are chosen the same way."""
+    from src.perturb import same_word_shape
+    keep = [SequenceMatcher(None, a, b, autojunk=False).ratio() >= min_similarity
+            and same_word_shape(a, b, min_similarity, one_type=False)
+            for a, b in zip(pairs["word"], pairs["variant"])]
+    return pairs[keep].reset_index(drop=True)
+
+
+def habit_type(key):
+    """Rule type of an alternation (x, y, position), with add/drop merged because direction is ignored."""
+    from src.perturb import rule_type
+    kind = rule_type(key[0], key[1])
+    return MERGED_TYPES.get(kind, kind)
+
+
+def pair_alternations(a, b):
+    """Spelling alternations between two spellings of one word, without direction: bh <-> v at the
+    start is the same habit whichever spelling comes first. Returns a set of (x, y, position), x < y."""
+    from src.perturb import word_edits
+    return {(min(old, new), max(old, new), position) for old, new, position in word_edits(a, b)}
+
+
+def alternation_counts(pairs):
+    """Number of pairs that show each alternation (a pair counts once per alternation)."""
+    counts = Counter()
+    for a, b in zip(pairs["word"], pairs["variant"]):
+        counts.update(pair_alternations(a, b))
+    return counts
+
+
+def bh_fdr(pvalues):
+    """Benjamini-Hochberg adjusted p-values (q-values) for many tests at once."""
+    p = np.asarray(pvalues, dtype=float)
+    n = len(p)
+    q = np.empty(n)
+    smallest = 1.0
+    for rank, i in reversed(list(enumerate(np.argsort(p), 1))):
+        smallest = min(smallest, p[i] * n / rank)
+        q[i] = smallest
+    return q
+
+
+def compare_alternations(counts_a, n_a, counts_b, n_b, names=("dakshina", "banth"), min_pairs=10):
+    """Fisher exact test per alternation: is the share of pairs showing it different between the
+    two sources? Only alternations seen in at least min_pairs pairs in one source are tested.
+    log2_ratio > 0: more common in the second source. q = Benjamini-Hochberg adjusted p."""
+    from scipy.stats import fisher_exact
+    rows = []
+    for key in set(counts_a) | set(counts_b):
+        ca, cb = counts_a[key], counts_b[key]
+        if max(ca, cb) < min_pairs:
+            continue
+        x, y, position = key
+        rows.append({"alternation": f"{x} <-> {y}", "position": position,
+                     "type": habit_type(key),
+                     f"{names[0]}_pairs": ca, f"{names[1]}_pairs": cb,
+                     f"{names[0]}_per_1000": 1000 * ca / n_a, f"{names[1]}_per_1000": 1000 * cb / n_b,
+                     "log2_ratio": np.log2(((cb + 0.5) / n_b) / ((ca + 0.5) / n_a)),
+                     "p": fisher_exact([[ca, n_a - ca], [cb, n_b - cb]])[1]})
+    table = pd.DataFrame(rows)
+    table["q"] = bh_fdr(table["p"])
+    return table.sort_values(["q", "alternation"]).reset_index(drop=True)

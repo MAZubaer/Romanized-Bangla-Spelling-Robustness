@@ -1,0 +1,1604 @@
+alternation,position,type,dakshina_pairs,banth_pairs,dakshina_per_1000,banth_per_1000,log2_ratio,p,q
+a <-> o,middle,vowel swap,54630,95,259.2011,32.1816,-3.0022,0.0,0.0
+ee <-> i,middle,vowel length,14185,4,67.3031,1.355,-5.4644,0.0,0.0
+ch <-> s,middle,consonant swap,24,49,0.1139,16.5989,7.1724,0.0,0.0
+o <-> u,middle,vowel swap,636,107,3.0176,36.2466,3.592,0.0,0.0
+k <-> kh,middle,h drop/add,169,69,0.8018,23.374,4.8716,0.0,0.0
+a <-> e,end,vowel swap,967,99,4.5881,33.5366,2.8763,0.0,0.0
+k <-> ko,start,vowel drop/add,141,50,0.669,16.9377,4.6713,0.0,0.0
+s <-> sh,middle,h drop/add,20310,84,96.3642,28.4553,-1.7513,0.0,0.0
+oo <-> u,middle,vowel length,7544,2,35.7938,0.6775,-5.4015,0.0,0.0
+a <-> o,end,vowel swap,9574,14,45.4254,4.7425,-3.2092,0.0,0.0
+c <-> ch,middle,h drop/add,1100,91,5.2191,30.8266,2.5695,0.0,0.0
+a <-> aa,middle,vowel length,11201,30,53.145,10.1626,-2.3629,0.0,0.0
+o <-> oi,middle,vowel drop/add,8,22,0.038,7.4526,7.5622,0.0,0.0
+a <-> e,start,vowel swap,783,73,3.7151,24.729,2.7437,0.0,0.0
+ <-> a,end,vowel drop/add,16711,79,79.2881,26.7615,-1.5579,0.0,0.0
+o <-> u,end,vowel swap,71,31,0.3369,10.5014,4.9752,0.0,0.0
+e <-> y,end,vowel swap,127,35,0.6026,11.8564,4.3132,0.0,0.0
+c <-> s,middle,consonant swap,515,53,2.4435,17.9539,2.8894,0.0,0.0
+e <-> ee,middle,vowel length,4074,1,19.3298,0.3388,-5.2497,0.0,0.0
+k <-> kh,start,h drop/add,0,12,0.0,4.065,10.8016,0.0,0.0
+ee <-> i,end,vowel length,3688,0,17.4983,0.0,-6.691,0.0,0.0
+a <-> o,start,vowel swap,5622,12,26.6745,4.065,-2.6554,0.0,0.0
+j <-> jh,middle,h drop/add,37,18,0.1756,6.0976,5.1384,0.0,0.0
+bh <-> v,middle,consonant swap,3914,3,18.5706,1.0163,-3.9695,0.0,0.0
+p <-> po,middle,vowel drop/add,422,40,2.0022,13.5501,2.7748,0.0,0.0
+t <-> th,start,h drop/add,61,20,0.2894,6.7751,4.5728,0.0,0.0
+o <-> oy,middle,vowel drop/add,143,25,0.6785,8.4688,3.6653,0.0,0.0
+a <-> ai,start,vowel drop/add,13,13,0.0617,4.4038,6.1578,0.0,0.0
+a <-> y,end,vowel swap,35,16,0.1661,5.4201,5.0524,0.0,0.0
+a <-> i,end,vowel swap,7,11,0.0332,3.7263,6.7745,0.0,0.0
+t <-> th,middle,h drop/add,419,36,1.988,12.1951,2.6351,0.0,0.0
+a <-> he,end,other,19,13,0.0901,4.4038,5.6273,0.0,0.0
+t <-> ty,middle,vowel drop/add,2413,0,11.4489,0.0,-6.0791,0.0,0.0
+e <-> i,end,vowel swap,220,25,1.0438,8.4688,3.0456,0.0,0.0
+k <-> q,middle,consonant swap,2392,1,11.3492,0.3388,-4.4816,0.0,0.0
+a <-> ey,end,vowel swap,20,11,0.0949,3.7263,5.3238,0.0,0.0
+ay <-> e,end,vowel swap,303,27,1.4376,9.1463,2.6936,0.0,0.0
+d <-> dh,middle,h drop/add,216,23,1.0248,7.7913,2.9542,0.0,0.0
+h <-> ho,start,vowel drop/add,100,17,0.4745,5.7588,3.636,0.0,0.0
+a <-> e,middle,vowel swap,6417,161,30.4465,54.5393,0.8454,0.0,0.0
+e <-> ei,middle,vowel drop/add,73,14,0.3464,4.7425,3.8161,0.0,0.0
+a <-> u,start,vowel swap,91,15,0.4318,5.0813,3.5963,0.0,0.0
+o <-> w,end,consonant drop/add,16,9,0.0759,3.0488,5.3613,0.0,0.0
+f <-> ph,middle,consonant swap,1696,0,8.047,0.0,-5.5706,0.0,0.0
+a <-> ea,start,vowel drop/add,12,8,0.0569,2.71,5.6014,0.0,0.0
+o <-> w,middle,consonant drop/add,47,11,0.223,3.7263,4.1115,0.0,0.0
+ <-> i,end,vowel drop/add,2004,67,9.5083,22.6965,1.2656,0.0,0.0
+o <-> oo,middle,vowel length,1897,2,9.0006,0.6775,-3.4102,0.0,0.0
+j <-> jo,start,vowel drop/add,59,11,0.2799,3.7263,3.7865,0.0,0.0
+n <-> ng,middle,consonant drop/add,1632,1,7.7433,0.3388,-3.9301,0.0,0.0
+t <-> to,start,vowel drop/add,67,11,0.3179,3.7263,3.6045,0.0,0.0
+ <-> s,end,consonant drop/add,180,16,0.854,5.4201,2.7063,0.0,0.0
+d <-> dh,start,h drop/add,71,11,0.3369,3.7263,3.5215,0.0,0.0
+k <-> q,start,consonant swap,1529,1,7.2546,0.3388,-3.8361,0.0,0.0
+j <-> z,middle,consonant swap,2870,10,13.6172,3.3875,-1.937,0.0,0.0
+u <-> w,end,consonant drop/add,18,7,0.0854,2.3713,4.8552,0.0,0.0
+ <-> e,end,vowel drop/add,3151,85,14.9504,28.794,0.9538,0.0,0.0
+k <-> s,middle,consonant swap,1253,0,5.9451,0.0,-5.134,0.0,0.0
+a <-> oo,middle,vowel swap,1220,0,5.7885,0.0,-5.0955,0.0,0.0
+e <-> o,end,vowel swap,85,11,0.4033,3.7263,3.2635,0.0,0.0
+p <-> pu,middle,vowel drop/add,12,6,0.0569,2.0325,5.2144,0.0,0.0
+i <-> o,end,vowel swap,23,7,0.1091,2.3713,4.5101,0.0,0.0
+i <-> ii,middle,vowel length,1101,0,5.2239,0.0,-4.9475,0.0,0.0
+f <-> p,middle,consonant swap,16,6,0.0759,2.0325,4.8138,0.0,0.0
+e <-> ha,end,other,28,7,0.1329,2.3713,4.2318,0.0,0.0
+f <-> ph,start,consonant swap,1305,1,6.1918,0.3388,-3.6076,0.0,0.0
+h <-> hy,middle,vowel drop/add,1062,0,5.0388,0.0,-4.8955,0.0,0.0
+a <-> ay,start,vowel drop/add,48,8,0.2277,2.71,3.6453,0.0,0.0
+c <-> k,middle,consonant swap,1678,4,7.9615,1.355,-2.3852,0.0,0.0
+h <-> o,middle,consonant drop/add,198,14,0.9394,4.7425,2.3828,0.0,0.0
+c <-> cc,middle,consonant drop/add,36,7,0.1708,2.3713,3.8749,0.0,0.0
+o <-> os,middle,consonant drop/add,96,10,0.4555,3.3875,2.9576,0.0,0.0001
+g <-> h,middle,consonant swap,24,6,0.1139,2.0325,4.2435,0.0,0.0001
+oy <-> w,middle,consonant drop/add,28,6,0.1329,2.0325,4.0253,0.0,0.0001
+r <-> rt,middle,consonant drop/add,29,6,0.1376,2.0325,3.9756,0.0,0.0002
+j <-> y,middle,consonant drop/add,901,0,4.2749,0.0,-4.6584,0.0,0.0002
+ <-> ta,end,other,30,6,0.1423,2.0325,3.9275,0.0,0.0002
+c <-> ch,start,h drop/add,889,31,4.218,10.5014,1.3382,0.0,0.0002
+e <-> ha,middle,other,68,8,0.3226,2.71,3.1472,0.0,0.0002
+w <-> y,middle,consonant drop/add,49,7,0.2325,2.3713,3.4353,0.0,0.0002
+n <-> ne,middle,vowel drop/add,204,13,0.9679,4.4038,2.2367,0.0,0.0003
+m <-> ma,middle,vowel drop/add,466,20,2.211,6.7751,1.6496,0.0,0.0004
+e <-> ey,start,vowel drop/add,20,5,0.0949,1.6938,4.2597,0.0,0.0004
+k <-> ke,start,vowel drop/add,55,7,0.261,2.3713,3.2703,0.0,0.0005
+d <-> h,middle,consonant swap,37,6,0.1756,2.0325,3.6294,0.0,0.0005
+a <-> he,middle,other,57,7,0.2704,2.3713,3.2192,0.0,0.0006
+a <-> ak,start,consonant drop/add,23,5,0.1091,1.6938,4.0626,0.0,0.0007
+v <-> va,start,vowel drop/add,23,5,0.1091,1.6938,4.0626,0.0,0.0007
+t <-> y,middle,consonant drop/add,955,1,4.5312,0.3388,-3.1574,0.0,0.0007
+v <-> w,middle,consonant swap,790,0,3.7483,0.0,-4.4688,0.0,0.0007
+h <-> hs,middle,consonant drop/add,61,7,0.2894,2.3713,3.1222,0.0,0.0008
+c <-> h,middle,consonant swap,112,9,0.5314,3.0488,2.5919,0.0001,0.0009
+a <-> ae,start,vowel drop/add,27,5,0.1281,1.6938,3.8359,0.0001,0.0013
+g <-> gh,middle,h drop/add,123,9,0.5836,3.0488,2.4573,0.0001,0.0017
+a <-> d,middle,consonant drop/add,30,5,0.1423,1.6938,3.6865,0.0001,0.0019
+h <-> ho,middle,vowel drop/add,619,22,2.9369,7.4526,1.3747,0.0001,0.002
+s <-> sc,middle,consonant drop/add,31,5,0.1471,1.6938,3.6399,0.0001,0.0022
+t <-> ta,middle,vowel drop/add,848,1,4.0235,0.3388,-2.986,0.0002,0.0028
+k <-> ka,middle,vowel drop/add,856,1,4.0614,0.3388,-2.9996,0.0002,0.0028
+c <-> k,end,consonant swap,638,0,3.0271,0.0,-4.1608,0.0002,0.004
+y <-> ye,middle,vowel drop/add,83,7,0.3938,2.3713,2.681,0.0003,0.0042
+g <-> j,middle,consonant swap,653,0,3.0983,0.0,-4.1943,0.0003,0.0042
+ <-> u,end,vowel drop/add,245,12,1.1624,4.065,1.8621,0.0003,0.0044
+c <-> k,start,consonant swap,1486,6,7.0506,2.0325,-1.6795,0.0003,0.0048
+ae <-> e,start,vowel drop/add,21,4,0.0996,1.355,3.9014,0.0004,0.0055
+b <-> be,middle,vowel drop/add,21,4,0.0996,1.355,3.9014,0.0004,0.0055
+e <-> i,start,vowel swap,1103,3,5.2334,1.0163,-2.1427,0.0004,0.0057
+ha <-> o,middle,other,1064,3,5.0483,1.0163,-2.0908,0.0005,0.0076
+h <-> s,middle,consonant swap,927,2,4.3983,0.6775,-2.3775,0.0006,0.0082
+g <-> ge,middle,vowel drop/add,24,4,0.1139,1.355,3.713,0.0006,0.0083
+ai <-> e,middle,vowel swap,885,2,4.199,0.6775,-2.3106,0.0008,0.0109
+s <-> sa,middle,vowel drop/add,707,1,3.3545,0.3388,-2.7238,0.001,0.0148
+b <-> by,start,vowel drop/add,524,0,2.4862,0.0,-3.877,0.0011,0.016
+o <-> ow,middle,consonant drop/add,108,7,0.5124,2.3713,2.3031,0.0011,0.016
+s <-> shh,middle,consonant drop/add,521,0,2.472,0.0,-3.8687,0.0011,0.016
+a <-> ee,middle,vowel swap,537,0,2.5479,0.0,-3.9123,0.0012,0.0164
+ce <-> sa,end,other,31,4,0.1471,1.355,3.3504,0.0014,0.0184
+d <-> do,start,vowel drop/add,31,4,0.1471,1.355,3.3504,0.0014,0.0184
+ <-> m,end,consonant drop/add,112,7,0.5314,2.3713,2.2509,0.0014,0.0188
+ <-> g,end,consonant drop/add,510,0,2.4198,0.0,-3.838,0.0017,0.0233
+a <-> ao,start,vowel drop/add,15,3,0.0712,1.0163,4.0109,0.0018,0.0244
+h <-> ha,start,vowel drop/add,154,8,0.7307,2.71,1.9738,0.002,0.0262
+l <-> la,middle,vowel drop/add,791,2,3.753,0.6775,-2.1487,0.0021,0.0268
+e <-> eo,middle,vowel drop/add,16,3,0.0759,1.0163,3.9207,0.0022,0.0279
+ <-> h,end,h drop/add,2600,56,12.3361,18.9702,0.6334,0.0025,0.0316
+k <-> kt,middle,consonant drop/add,17,3,0.0807,1.0163,3.8359,0.0025,0.032
+m <-> mo,middle,vowel drop/add,280,11,1.3285,3.7263,1.5495,0.0027,0.0341
+ai <-> e,start,vowel swap,39,4,0.185,1.355,3.0239,0.0029,0.0366
+ <-> k,end,consonant drop/add,165,8,0.7829,2.71,1.8746,0.003,0.0371
+a <-> ano,middle,other,19,3,0.0901,1.0163,3.6797,0.0033,0.0408
+r <-> ra,middle,vowel drop/add,1468,8,6.9652,2.71,-1.2749,0.0033,0.0408
+a <-> au,middle,vowel drop/add,441,0,2.0924,0.0,-3.6285,0.0036,0.0436
+s <-> ss,start,consonant drop/add,440,0,2.0877,0.0,-3.6252,0.0036,0.0436
+i <-> y,end,vowel swap,2375,51,11.2686,17.2764,0.6303,0.0038,0.0449
+c <-> q,middle,consonant swap,411,0,1.9501,0.0,-3.527,0.0053,0.0622
+m <-> ng,end,consonant swap,411,0,1.9501,0.0,-3.527,0.0053,0.0622
+n <-> y,middle,consonant drop/add,413,0,1.9595,0.0,-3.534,0.0053,0.0622
+a <-> ah,middle,h drop/add,183,8,0.8683,2.71,1.7256,0.0054,0.0628
+ <-> ha,end,other,426,0,2.0212,0.0,-3.5786,0.0055,0.0631
+a <-> ay,middle,vowel drop/add,224,9,1.0628,3.0488,1.5951,0.0055,0.0632
+t <-> tt,middle,consonant drop/add,927,4,4.3983,1.355,-1.5295,0.0071,0.0807
+b <-> o,middle,consonant drop/add,26,3,0.1234,1.0163,3.2372,0.0074,0.0831
+c <-> q,start,consonant swap,385,0,1.8267,0.0,-3.4328,0.0078,0.0867
+g <-> y,middle,consonant drop/add,389,0,1.8457,0.0,-3.4477,0.0078,0.0867
+h <-> his,middle,other,388,0,1.8409,0.0,-3.444,0.0078,0.0867
+au <-> o,middle,vowel swap,399,0,1.8931,0.0,-3.4843,0.0081,0.0882
+e <-> ea,start,vowel drop/add,27,3,0.1281,1.0163,3.1838,0.0081,0.0882
+b <-> bh,start,h drop/add,85,5,0.4033,1.6938,2.1994,0.0084,0.0906
+a <-> an,middle,consonant drop/add,802,3,3.8052,1.0163,-1.6832,0.0091,0.0981
+r <-> ro,middle,vowel drop/add,647,2,3.0698,0.6775,-1.859,0.0109,0.1161
+a <-> aya,middle,vowel drop/add,10,2,0.0474,0.6775,4.0874,0.0115,0.1205
+aa <-> o,end,vowel swap,10,2,0.0474,0.6775,4.0874,0.0115,0.1205
+j <-> z,start,consonant swap,1405,9,6.6663,3.0488,-1.0512,0.0116,0.1205
+t <-> w,middle,consonant swap,363,0,1.7223,0.0,-3.348,0.0116,0.1205
+l <-> la,start,vowel drop/add,367,0,1.7413,0.0,-3.3638,0.0117,0.1208
+k <-> kk,middle,consonant drop/add,375,0,1.7792,0.0,-3.3949,0.0121,0.1239
+a <-> ho,middle,other,1300,8,6.1681,2.71,-1.0996,0.0121,0.124
+a <-> h,end,consonant drop/add,505,1,2.3961,0.3388,-2.2388,0.0123,0.1248
+ee <-> ii,middle,vowel swap,381,0,1.8077,0.0,-3.4178,0.0125,0.1257
+k <-> kk,start,consonant drop/add,382,0,1.8125,0.0,-3.4215,0.0125,0.1257
+a <-> ar,middle,consonant drop/add,376,12,1.784,4.065,1.2451,0.0131,0.1303
+ <-> z,end,consonant drop/add,11,2,0.0522,0.6775,3.9562,0.0134,0.1331
+i <-> o,middle,vowel swap,99,5,0.4697,1.6938,1.9806,0.015,0.1472
+n <-> ni,middle,vowel drop/add,65,4,0.3084,1.355,2.2943,0.0154,0.1501
+n <-> ni,start,vowel drop/add,35,3,0.1661,1.0163,2.8154,0.0155,0.1501
+n <-> nne,middle,other,12,2,0.0569,0.6775,3.8359,0.0155,0.1501
+a <-> an,start,consonant drop/add,36,3,0.1708,1.0163,2.7753,0.0166,0.1596
+b <-> bb,start,consonant drop/add,339,0,1.6084,0.0,-3.2495,0.0172,0.1641
+h <-> n,middle,consonant swap,37,3,0.1756,1.0163,2.7363,0.0178,0.1659
+t <-> to,middle,vowel drop/add,348,0,1.6511,0.0,-3.2872,0.0178,0.1659
+u <-> y,middle,vowel swap,13,2,0.0617,0.6775,3.7248,0.0178,0.1659
+y <-> yo,start,vowel drop/add,13,2,0.0617,0.6775,3.7248,0.0178,0.1659
+h <-> ha,middle,vowel drop/add,1761,13,8.3554,4.4038,-0.8699,0.0181,0.1673
+l <-> lo,middle,vowel drop/add,498,1,2.3628,0.3388,-2.2187,0.0184,0.1696
+ <-> f,end,consonant drop/add,38,3,0.1803,1.0163,2.6984,0.019,0.174
+a <-> ai,middle,vowel drop/add,502,14,2.3818,4.7425,1.0428,0.0202,0.1831
+b <-> bi,start,vowel drop/add,14,2,0.0664,0.6775,3.6217,0.0201,0.1831
+ai <-> y,end,vowel swap,15,2,0.0712,0.6775,3.5255,0.0226,0.2036
+ <-> te,end,other,42,3,0.1993,1.0163,2.5557,0.0243,0.2175
+e <-> o,middle,vowel swap,305,0,1.4471,0.0,-3.0972,0.0251,0.2213
+hee <-> i,middle,other,307,0,1.4566,0.0,-3.1067,0.0251,0.2213
+t <-> ti,start,vowel drop/add,455,1,2.1588,0.3388,-2.0886,0.025,0.2213
+oo <-> u,end,vowel length,321,0,1.523,0.0,-3.1709,0.0263,0.2306
+o <-> ya,middle,vowel swap,326,0,1.5468,0.0,-3.1932,0.0271,0.2358
+a <-> hu,middle,other,18,2,0.0854,0.6775,3.2703,0.0307,0.2663
+f <-> p,start,consonant swap,19,2,0.0901,0.6775,3.1943,0.0337,0.2901
+a <-> al,middle,consonant drop/add,419,1,1.988,0.3388,-1.9698,0.0351,0.3009
+ee <-> hi,middle,other,432,1,2.0497,0.3388,-2.0138,0.0358,0.3055
+abh <-> ov,start,other,277,0,1.3143,0.0,-2.9586,0.037,0.3139
+y <-> ya,middle,vowel drop/add,295,0,1.3997,0.0,-3.0492,0.0392,0.3307
+h <-> hch,middle,consonant drop/add,21,2,0.0996,0.6775,3.0534,0.0398,0.3308
+s <-> ssh,middle,consonant drop/add,21,2,0.0996,0.6775,3.0534,0.0398,0.3308
+u <-> ur,middle,consonant drop/add,21,2,0.0996,0.6775,3.0534,0.0398,0.3308
+l <-> ll,middle,consonant drop/add,549,2,2.6048,0.6775,-1.6223,0.0409,0.3383
+a <-> ade,middle,other,22,2,0.1044,0.6775,2.9879,0.0431,0.354
+e <-> ea,middle,vowel drop/add,312,9,1.4803,3.0488,1.118,0.0475,0.3888
+h <-> hh,middle,h drop/add,1395,11,6.6188,3.7263,-0.7652,0.051,0.4147
+k <-> ks,middle,consonant drop/add,245,0,1.1624,0.0,-2.7818,0.0547,0.4408
+s <-> shh,start,consonant drop/add,248,0,1.1767,0.0,-2.7993,0.0547,0.4408
+e <-> ya,middle,vowel swap,253,0,1.2004,0.0,-2.8281,0.0551,0.4416
+c <-> ka,end,consonant drop/add,257,0,1.2194,0.0,-2.8506,0.0556,0.4436
+d <-> da,start,vowel drop/add,521,2,2.472,0.6775,-1.5468,0.0564,0.4476
+e <-> h,end,consonant drop/add,60,3,0.2847,1.0163,2.0463,0.0568,0.4482
+ee <-> ii,end,vowel swap,266,0,1.2621,0.0,-2.9002,0.0576,0.4503
+i <-> ic,middle,consonant drop/add,266,0,1.2621,0.0,-2.9002,0.0576,0.4503
+t <-> tya,middle,vowel drop/add,270,0,1.2811,0.0,-2.9217,0.0588,0.4574
+e <-> y,middle,vowel swap,150,5,0.7117,1.6938,1.3836,0.0649,0.5008
+s <-> so,start,vowel drop/add,105,4,0.4982,1.355,1.6066,0.065,0.5008
+a <-> i,middle,vowel swap,281,8,1.3333,2.71,1.1083,0.0672,0.5155
+s <-> sha,start,other,370,1,1.7555,0.3388,-1.7906,0.0708,0.5407
+n <-> na,start,vowel drop/add,491,2,2.3296,0.6775,-1.4613,0.0771,0.5854
+e <-> ee,start,vowel length,219,0,1.0391,0.0,-2.6203,0.0811,0.6133
+h <-> hw,middle,consonant drop/add,229,0,1.0865,0.0,-2.6846,0.0825,0.6206
+d <-> y,middle,consonant drop/add,236,0,1.1197,0.0,-2.7279,0.0845,0.633
+l <-> ly,middle,vowel drop/add,238,0,1.1292,0.0,-2.7401,0.0852,0.6356
+a <-> atio,middle,other,241,0,1.1435,0.0,-2.7581,0.0865,0.6418
+s <-> sh,start,h drop/add,7407,121,35.1437,40.9892,0.2278,0.0874,0.6459
+oy <-> u,middle,vowel swap,34,2,0.1613,0.6775,2.3712,0.0883,0.6492
+u <-> w,middle,consonant drop/add,313,8,1.4851,2.71,0.9529,0.0911,0.6671
+m <-> me,start,vowel drop/add,172,5,0.8161,1.6938,1.1868,0.1001,0.7293
+n <-> na,middle,vowel drop/add,980,20,4.6498,6.7751,0.578,0.1011,0.7302
+s <-> sho,middle,other,37,2,0.1756,0.6775,2.2509,0.1011,0.7302
+b <-> w,middle,consonant swap,179,5,0.8493,1.6938,1.1294,0.113,0.812
+j <-> ja,start,vowel drop/add,272,7,1.2905,2.3713,0.9746,0.115,0.823
+a <-> au,start,vowel drop/add,192,0,0.911,0.0,-2.4309,0.1208,0.8535
+g <-> go,middle,vowel drop/add,193,0,0.9157,0.0,-2.4384,0.1209,0.8535
+t <-> te,start,vowel drop/add,189,0,0.8967,0.0,-2.4083,0.1206,0.8535
+a <-> am,middle,consonant drop/add,202,0,0.9584,0.0,-2.504,0.123,0.8549
+a <-> aya,start,vowel drop/add,200,0,0.9489,0.0,-2.4897,0.1223,0.8549
+ch <-> k,middle,consonant swap,203,0,0.9632,0.0,-2.5111,0.1233,0.8549
+h <-> w,middle,consonant swap,204,0,0.9679,0.0,-2.5182,0.1237,0.8549
+oo <-> u,start,vowel length,200,0,0.9489,0.0,-2.4897,0.1223,0.8549
+ais <-> o,middle,other,207,0,0.9821,0.0,-2.5392,0.125,0.8603
+h <-> y,middle,consonant drop/add,209,0,0.9916,0.0,-2.553,0.126,0.8634
+n <-> ny,middle,vowel drop/add,213,0,1.0106,0.0,-2.5803,0.1283,0.8753
+ee <-> y,end,vowel swap,215,0,1.0201,0.0,-2.5938,0.1296,0.8802
+u <-> ui,middle,vowel drop/add,44,2,0.2088,0.6775,2.004,0.1328,0.8983
+m <-> ma,start,vowel drop/add,540,3,2.5621,1.0163,-1.113,0.1353,0.9112
+ <-> ce,end,other,10,1,0.0474,0.3388,3.3504,0.1419,0.917
+ <-> l,end,consonant drop/add,420,2,1.9928,0.6775,-1.2362,0.1396,0.917
+b <-> bh,middle,h drop/add,91,3,0.4318,1.0163,1.4494,0.1414,0.917
+b <-> v,start,consonant swap,674,14,3.1979,4.7425,0.6181,0.1392,0.917
+d <-> th,middle,consonant swap,10,1,0.0474,0.3388,3.3504,0.1419,0.917
+k <-> q,end,consonant swap,416,2,1.9738,0.6775,-1.2225,0.139,0.917
+l <-> lt,middle,consonant drop/add,10,1,0.0474,0.3388,3.3504,0.1419,0.917
+o <-> oda,middle,other,10,1,0.0474,0.3388,3.3504,0.1419,0.917
+p <-> pa,start,vowel drop/add,308,1,1.4614,0.3388,-1.5264,0.1395,0.917
+y <-> yc,middle,consonant drop/add,10,1,0.0474,0.3388,3.3504,0.1419,0.917
+b <-> bu,start,vowel drop/add,11,1,0.0522,0.3388,3.2192,0.1537,0.9818
+hy <-> t,middle,consonant drop/add,11,1,0.0522,0.3388,3.2192,0.1537,0.9818
+r <-> riy,middle,vowel drop/add,11,1,0.0522,0.3388,3.2192,0.1537,0.9818
+p <-> pa,middle,vowel drop/add,337,8,1.599,2.71,0.8465,0.1563,0.9945
+ <-> at,end,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+ <-> bha,end,other,27,0,0.1281,0.0,0.3764,1.0,1.0
+ <-> bi,end,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+ <-> c,end,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+ <-> d,end,consonant drop/add,50,2,0.2372,0.6775,1.8215,0.1615,1.0
+ <-> da,end,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+ <-> de,end,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+ <-> der,end,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+ <-> ee,end,vowel drop/add,136,0,0.6453,0.0,-1.935,0.271,1.0
+ <-> er,end,other,76,2,0.3606,0.6775,1.2223,0.2929,1.0
+ <-> ete,end,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+ <-> ey,end,vowel drop/add,22,0,0.1044,0.0,0.6659,1.0,1.0
+ <-> ge,end,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+ <-> gh,end,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+ <-> he,end,other,40,0,0.1898,0.0,-0.1821,1.0,1.0
+ <-> hh,end,consonant drop/add,88,0,0.4175,0.0,-1.3098,0.6375,1.0
+ <-> hha,end,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+ <-> ho,end,other,53,0,0.2515,0.0,-0.5837,1.0,1.0
+ <-> hsh,end,consonant drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+ <-> in,end,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+ <-> j,end,consonant drop/add,69,0,0.3274,0.0,-0.9612,1.0,1.0
+ <-> ja,end,other,18,0,0.0854,0.0,0.9483,1.0,1.0
+ <-> ka,end,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+ <-> ke,end,other,23,1,0.1091,0.3388,2.1882,0.2838,1.0
+ <-> la,end,other,27,0,0.1281,0.0,0.3764,1.0,1.0
+ <-> me,end,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+ <-> n,end,consonant drop/add,233,3,1.1055,1.0163,0.0979,1.0,1.0
+ <-> na,end,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+ <-> o,end,vowel drop/add,2075,23,9.8452,7.7913,-0.3069,0.3006,1.0
+ <-> ota,end,other,18,0,0.0854,0.0,0.9483,1.0,1.0
+ <-> p,end,consonant drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+ <-> q,end,consonant drop/add,20,0,0.0949,0.0,0.8002,1.0,1.0
+ <-> r,end,consonant drop/add,581,7,2.7567,2.3713,-0.119,0.8594,1.0
+ <-> sa,end,other,27,0,0.1281,0.0,0.3764,1.0,1.0
+ <-> sh,end,consonant drop/add,48,0,0.2277,0.0,-0.4421,1.0,1.0
+ <-> t,end,consonant drop/add,162,3,0.7686,1.0163,0.6208,0.4996,1.0
+ <-> ti,end,other,18,0,0.0854,0.0,0.9483,1.0,1.0
+ <-> to,end,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+ <-> ty,end,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+ <-> ue,end,vowel drop/add,24,1,0.1139,0.3388,2.128,0.2937,1.0
+ <-> v,end,consonant drop/add,34,0,0.1613,0.0,0.0493,1.0,1.0
+ <-> w,end,consonant drop/add,212,3,1.0059,1.0163,0.2338,0.7731,1.0
+ <-> y,end,vowel drop/add,7536,101,35.7558,34.2141,-0.0566,0.6897,1.0
+ <-> ya,end,vowel drop/add,15,0,0.0712,0.0,1.2036,1.0,1.0
+ <-> yi,end,vowel drop/add,28,0,0.1329,0.0,0.3249,1.0,1.0
+ <-> yo,end,vowel drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+a <-> aa,start,vowel length,2004,25,9.5083,8.4688,-0.1388,0.6329,1.0
+a <-> aac,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+a <-> aam,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+a <-> aan,start,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+a <-> aan,middle,other,122,0,0.5788,0.0,-1.7789,0.4214,1.0
+a <-> aash,middle,other,18,0,0.0854,0.0,0.9483,1.0,1.0
+a <-> aat,middle,other,22,0,0.1044,0.0,0.6659,1.0,1.0
+a <-> aay,middle,vowel drop/add,24,1,0.1139,0.3388,2.128,0.2937,1.0
+a <-> ab,start,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+a <-> ab,middle,consonant drop/add,180,4,0.854,1.355,0.8319,0.3279,1.0
+a <-> abo,middle,other,115,0,0.5456,0.0,-1.694,0.4148,1.0
+a <-> ac,middle,consonant drop/add,173,2,0.8208,0.6775,0.0409,1.0,1.0
+a <-> acu,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+a <-> ad,start,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+a <-> ad,middle,consonant drop/add,133,1,0.631,0.3388,-0.3179,1.0,1.0
+a <-> ado,middle,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+a <-> ae,middle,vowel drop/add,92,0,0.4365,0.0,-1.3736,0.6415,1.0
+a <-> aee,middle,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+a <-> af,middle,consonant drop/add,20,0,0.0949,0.0,0.8002,1.0,1.0
+a <-> ag,start,consonant drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+a <-> ag,middle,consonant drop/add,35,0,0.1661,0.0,0.008,1.0,1.0
+a <-> ago,middle,other,32,0,0.1518,0.0,0.1354,1.0,1.0
+a <-> aho,middle,other,47,0,0.223,0.0,-0.4121,1.0,1.0
+a <-> aibo,middle,other,66,0,0.3131,0.0,-0.8975,1.0,1.0
+a <-> aik,middle,other,35,0,0.1661,0.0,0.008,1.0,1.0
+a <-> aiq,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+a <-> aj,middle,consonant drop/add,36,0,0.1708,0.0,-0.032,1.0,1.0
+a <-> ajo,middle,other,35,0,0.1661,0.0,0.008,1.0,1.0
+a <-> ak,middle,consonant drop/add,139,0,0.6595,0.0,-1.9663,0.2719,1.0
+a <-> ako,middle,other,55,0,0.261,0.0,-0.6366,1.0,1.0
+a <-> al,start,consonant drop/add,24,0,0.1139,0.0,0.5431,1.0,1.0
+a <-> ale,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+a <-> alo,middle,other,35,0,0.1661,0.0,0.008,1.0,1.0
+a <-> am,start,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+a <-> amo,start,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+a <-> amo,middle,other,32,0,0.1518,0.0,0.1354,1.0,1.0
+a <-> ana,start,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+a <-> ane,middle,other,31,0,0.1471,0.0,0.1805,1.0,1.0
+a <-> ao,middle,vowel drop/add,55,2,0.261,0.6775,1.6853,0.1861,1.0
+a <-> ap,start,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+a <-> ap,middle,consonant drop/add,97,0,0.4602,0.0,-1.4495,0.6475,1.0
+a <-> apajo,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+a <-> ape,start,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+a <-> apo,middle,other,145,0,0.688,0.0,-2.0271,0.2751,1.0
+a <-> aq,middle,consonant drop/add,23,0,0.1091,0.0,0.6032,1.0,1.0
+a <-> ar,start,consonant drop/add,44,0,0.2088,0.0,-0.3179,1.0,1.0
+a <-> are,middle,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+a <-> aro,middle,other,71,0,0.3369,0.0,-1.0021,1.0,1.0
+a <-> as,start,consonant drop/add,33,0,0.1566,0.0,0.0917,1.0,1.0
+a <-> as,middle,consonant drop/add,167,0,0.7924,0.0,-2.2302,0.181,1.0
+a <-> ash,middle,consonant drop/add,32,0,0.1518,0.0,0.1354,1.0,1.0
+a <-> asho,middle,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+a <-> aso,middle,other,47,0,0.223,0.0,-0.4121,1.0,1.0
+a <-> at,start,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+a <-> at,middle,consonant drop/add,272,1,1.2905,0.3388,-1.3474,0.1947,1.0
+a <-> ate,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+a <-> atioo,middle,other,47,0,0.223,0.0,-0.4121,1.0,1.0
+a <-> ato,middle,other,46,0,0.2183,0.0,-0.3814,1.0,1.0
+a <-> atu,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+a <-> av,start,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+a <-> av,middle,consonant drop/add,72,0,0.3416,0.0,-1.0221,0.6295,1.0
+a <-> ava,middle,other,22,0,0.1044,0.0,0.6659,1.0,1.0
+a <-> ave,middle,other,18,0,0.0854,0.0,0.9483,1.0,1.0
+a <-> avyo,start,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+a <-> aw,start,consonant drop/add,56,0,0.2657,0.0,-0.6624,1.0,1.0
+a <-> aw,middle,consonant drop/add,182,0,0.8635,0.0,-2.354,0.1887,1.0
+a <-> awe,start,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+a <-> aye,start,vowel drop/add,15,0,0.0712,0.0,1.2036,1.0,1.0
+a <-> aye,middle,vowel drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+a <-> az,middle,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+a <-> b,middle,consonant drop/add,37,0,0.1756,0.0,-0.071,1.0,1.0
+a <-> bo,middle,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+a <-> c,middle,consonant drop/add,48,1,0.2277,0.3388,1.1428,0.4942,1.0
+a <-> ee,end,vowel swap,51,1,0.242,0.3388,1.0562,0.5149,1.0
+a <-> ee,start,vowel swap,34,0,0.1613,0.0,0.0493,1.0,1.0
+a <-> ei,middle,vowel swap,15,0,0.0712,0.0,1.2036,1.0,1.0
+a <-> eka,start,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+a <-> ema,start,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+a <-> er,middle,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+a <-> er,end,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+a <-> ey,middle,vowel swap,23,0,0.1091,0.0,0.6032,1.0,1.0
+a <-> fe,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+a <-> go,end,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+a <-> h,middle,consonant drop/add,707,10,3.3545,3.3875,0.0835,0.8728,1.0
+a <-> hh,end,consonant drop/add,34,0,0.1613,0.0,0.0493,1.0,1.0
+a <-> hio,middle,other,27,0,0.1281,0.0,0.3764,1.0,1.0
+a <-> ho,end,other,46,0,0.2183,0.0,-0.3814,1.0,1.0
+a <-> hsh,end,consonant drop/add,20,0,0.0949,0.0,0.8002,1.0,1.0
+a <-> hsho,middle,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+a <-> i,start,vowel swap,74,0,0.3511,0.0,-1.0614,0.6296,1.0
+a <-> io,middle,vowel swap,96,0,0.4555,0.0,-1.4347,0.6462,1.0
+a <-> j,middle,consonant drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+a <-> k,middle,consonant drop/add,48,1,0.2277,0.3388,1.1428,0.4942,1.0
+a <-> ko,middle,other,30,0,0.1423,0.0,0.227,1.0,1.0
+a <-> l,middle,consonant drop/add,104,0,0.4934,0.0,-1.5496,0.4097,1.0
+a <-> l,end,consonant drop/add,127,0,0.6026,0.0,-1.8366,0.4275,1.0
+a <-> le,middle,other,53,0,0.2515,0.0,-0.5837,1.0,1.0
+a <-> lo,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+a <-> lu,middle,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+a <-> m,middle,consonant drop/add,63,1,0.2989,0.3388,0.7541,0.5895,1.0
+a <-> m,end,consonant drop/add,16,1,0.0759,0.3388,2.6984,0.2106,1.0
+a <-> me,middle,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+a <-> me,end,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+a <-> mo,middle,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+a <-> n,end,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+a <-> n,middle,consonant drop/add,110,3,0.5219,1.0163,1.1772,0.2058,1.0
+a <-> ne,middle,other,15,1,0.0712,0.3388,2.7886,0.1995,1.0
+a <-> no,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+a <-> oa,start,vowel drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+a <-> ob,start,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+a <-> ob,middle,other,29,0,0.1376,0.0,0.2751,1.0,1.0
+a <-> oc,middle,other,51,0,0.242,0.0,-0.5287,1.0,1.0
+a <-> od,middle,other,63,0,0.2989,0.0,-0.8309,1.0,1.0
+a <-> og,middle,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+a <-> oh,end,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+a <-> oh,middle,other,64,0,0.3037,0.0,-0.8534,1.0,1.0
+a <-> oho,end,other,28,0,0.1329,0.0,0.3249,1.0,1.0
+a <-> ois,middle,other,168,0,0.7971,0.0,-2.2388,0.1813,1.0
+a <-> ok,middle,other,84,0,0.3986,0.0,-1.2431,0.6342,1.0
+a <-> ol,middle,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+a <-> ola,start,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+a <-> om,middle,other,74,0,0.3511,0.0,-1.0614,0.6296,1.0
+a <-> oma,start,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+a <-> on,start,other,42,1,0.1993,0.3388,1.3334,0.4502,1.0
+a <-> on,middle,other,58,0,0.2752,0.0,-0.7126,1.0,1.0
+a <-> oo,start,vowel swap,50,0,0.2372,0.0,-0.5004,1.0,1.0
+a <-> oo,end,vowel swap,121,0,0.5741,0.0,-1.767,0.4203,1.0
+a <-> op,start,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+a <-> op,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+a <-> or,start,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+a <-> or,middle,other,56,1,0.2657,0.3388,0.9226,0.5475,1.0
+a <-> os,middle,other,27,0,0.1281,0.0,0.3764,1.0,1.0
+a <-> ot,middle,other,89,1,0.4223,0.3388,0.2589,1.0,1.0
+a <-> ou,middle,vowel swap,40,0,0.1898,0.0,-0.1821,1.0,1.0
+a <-> ovva,start,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+a <-> ow,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+a <-> oy,middle,vowel swap,22,0,0.1044,0.0,0.6659,1.0,1.0
+a <-> p,middle,consonant drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+a <-> pe,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+a <-> po,middle,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+a <-> r,middle,consonant drop/add,37,0,0.1756,0.0,-0.071,1.0,1.0
+a <-> r,end,consonant drop/add,24,0,0.1139,0.0,0.5431,1.0,1.0
+a <-> s,middle,consonant drop/add,83,0,0.3938,0.0,-1.2259,0.6335,1.0
+a <-> s,end,consonant drop/add,97,0,0.4602,0.0,-1.4495,0.6475,1.0
+a <-> sh,middle,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+a <-> sh,end,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+a <-> shio,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+a <-> sho,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+a <-> sio,middle,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+a <-> so,middle,other,108,0,0.5124,0.0,-1.6038,0.4107,1.0
+a <-> soo,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+a <-> t,middle,consonant drop/add,30,1,0.1423,0.3388,1.812,0.3503,1.0
+a <-> t,end,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+a <-> te,middle,other,40,0,0.1898,0.0,-0.1821,1.0,1.0
+a <-> to,middle,other,28,0,0.1329,0.0,0.3249,1.0,1.0
+a <-> u,middle,vowel swap,1360,14,6.4527,4.7425,-0.3942,0.2957,1.0
+a <-> uc,middle,other,43,0,0.204,0.0,-0.2852,1.0,1.0
+a <-> ue,end,vowel swap,20,0,0.0949,0.0,0.8002,1.0,1.0
+a <-> un,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+a <-> v,middle,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+a <-> w,middle,consonant drop/add,106,0,0.5029,0.0,-1.5769,0.4101,1.0
+a <-> we,middle,other,13,1,0.0617,0.3388,2.9879,0.1769,1.0
+a <-> wo,middle,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+a <-> y,middle,vowel swap,455,3,2.1588,1.0163,-0.8662,0.2289,1.0
+a <-> ye,middle,vowel swap,60,0,0.2847,0.0,-0.7611,1.0,1.0
+a <-> yo,end,vowel swap,87,0,0.4128,0.0,-1.2934,0.6366,1.0
+a <-> yo,middle,vowel swap,147,0,0.6975,0.0,-2.0468,0.2765,1.0
+a <-> z,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+aa <-> e,middle,vowel swap,182,0,0.8635,0.0,-2.354,0.1887,1.0
+aa <-> i,middle,vowel swap,20,0,0.0949,0.0,0.8002,1.0,1.0
+aa <-> o,middle,vowel swap,86,0,0.408,0.0,-1.2768,0.6358,1.0
+aa <-> o,start,vowel swap,14,0,0.0664,0.0,1.2998,1.0,1.0
+aa <-> oo,middle,vowel swap,65,0,0.3084,0.0,-0.8756,1.0,1.0
+aa <-> u,middle,vowel swap,208,2,0.9869,0.6775,-0.2242,1.0,1.0
+aa <-> u,start,vowel swap,16,0,0.0759,0.0,1.1134,1.0,1.0
+aa <-> uc,middle,other,31,0,0.1471,0.0,0.1805,1.0,1.0
+aaee <-> i,start,vowel swap,11,0,0.0522,0.0,1.6342,1.0,1.0
+aai <-> e,middle,vowel swap,38,0,0.1803,0.0,-0.109,1.0,1.0
+aai <-> i,start,vowel drop/add,62,0,0.2942,0.0,-0.808,1.0,1.0
+ab <-> o,start,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+ab <-> ov,middle,other,12,1,0.0569,0.3388,3.0989,0.1654,1.0
+ab <-> v,middle,consonant drop/add,25,0,0.1186,0.0,0.4854,1.0,1.0
+abh <-> ov,middle,other,183,0,0.8683,0.0,-2.3619,0.1894,1.0
+abh <-> v,middle,consonant drop/add,80,0,0.3796,0.0,-1.1731,0.6317,1.0
+abha <-> v,middle,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+abhbh <-> ovy,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+ac <-> e,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+ac <-> ek,start,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+ac <-> es,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+ac <-> ok,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+ae <-> i,start,vowel swap,21,0,0.0996,0.0,0.7315,1.0,1.0
+ae <-> i,middle,vowel swap,61,0,0.2894,0.0,-0.7847,1.0,1.0
+ae <-> oi,middle,vowel swap,19,0,0.0901,0.0,0.8724,1.0,1.0
+aee <-> i,middle,vowel swap,42,0,0.1993,0.0,-0.2516,1.0,1.0
+aee <-> oi,middle,vowel swap,25,0,0.1186,0.0,0.4854,1.0,1.0
+aek <-> ic,middle,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+af <-> oph,middle,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+af <-> ph,middle,consonant drop/add,57,0,0.2704,0.0,-0.6877,1.0,1.0
+afee <-> phi,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+ag <-> o,start,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+ag <-> oj,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+ah <-> o,middle,other,61,0,0.2894,0.0,-0.7847,1.0,1.0
+ai <-> e,end,vowel swap,56,0,0.2657,0.0,-0.6624,1.0,1.0
+ai <-> ee,middle,vowel swap,41,0,0.1945,0.0,-0.2173,1.0,1.0
+ai <-> i,start,vowel drop/add,165,0,0.7829,0.0,-2.2129,0.1805,1.0
+ai <-> o,middle,vowel swap,10,0,0.0474,0.0,1.7655,1.0,1.0
+ai <-> oe,middle,vowel swap,19,0,0.0901,0.0,0.8724,1.0,1.0
+ai <-> oee,middle,vowel swap,33,0,0.1566,0.0,0.0917,1.0,1.0
+ai <-> y,middle,vowel swap,159,0,0.7544,0.0,-2.1596,0.2882,1.0
+ai <-> ye,middle,vowel swap,14,0,0.0664,0.0,1.2998,1.0,1.0
+aii <-> e,end,vowel swap,20,0,0.0949,0.0,0.8002,1.0,1.0
+aiq <-> ek,middle,other,24,0,0.1139,0.0,0.5431,1.0,1.0
+aj <-> og,middle,other,24,0,0.1139,0.0,0.5431,1.0,1.0
+aj <-> oz,middle,other,127,0,0.6026,0.0,-1.8366,0.4275,1.0
+aj <-> z,middle,consonant drop/add,93,0,0.4413,0.0,-1.3891,0.6426,1.0
+aj <-> z,end,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+aja <-> ozo,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+aja <-> z,middle,consonant drop/add,15,0,0.0712,0.0,1.2036,1.0,1.0
+aji <-> ogy,end,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+ak <-> c,middle,consonant drop/add,32,0,0.1518,0.0,0.1354,1.0,1.0
+ak <-> o,middle,other,34,0,0.1613,0.0,0.0493,1.0,1.0
+ak <-> oc,middle,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+ak <-> oq,middle,other,24,0,0.1139,0.0,0.5431,1.0,1.0
+ak <-> q,middle,consonant drop/add,52,0,0.2467,0.0,-0.5565,1.0,1.0
+aka <-> co,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+al <-> e,middle,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+al <-> o,middle,other,42,0,0.1993,0.0,-0.2516,1.0,1.0
+am <-> o,middle,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+an <-> o,middle,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+aoy <-> w,middle,consonant drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+aph <-> f,middle,consonant drop/add,85,0,0.4033,0.0,-1.2601,0.6349,1.0
+aph <-> of,middle,other,35,0,0.1661,0.0,0.008,1.0,1.0
+aq <-> c,middle,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+aq <-> k,middle,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+ar <-> e,middle,other,13,1,0.0617,0.3388,2.9879,0.1769,1.0
+as <-> et,middle,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+as <-> o,middle,other,18,0,0.0854,0.0,0.9483,1.0,1.0
+as <-> oc,middle,other,53,0,0.2515,0.0,-0.5837,1.0,1.0
+as <-> ooc,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+ash <-> et,middle,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+ash <-> oc,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+ash <-> t,middle,consonant drop/add,22,0,0.1044,0.0,0.6659,1.0,1.0
+at <-> e,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+at <-> o,middle,other,54,0,0.2562,0.0,-0.6104,1.0,1.0
+ata <-> o,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+ati <-> eesh,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+ati <-> es,middle,other,64,0,0.3037,0.0,-0.8534,1.0,1.0
+ati <-> esh,middle,other,70,0,0.3321,0.0,-0.9818,1.0,1.0
+ati <-> eshh,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+au <-> o,start,vowel swap,57,0,0.2704,0.0,-0.6877,1.0,1.0
+au <-> oo,middle,vowel swap,19,0,0.0901,0.0,0.8724,1.0,1.0
+au <-> ow,middle,other,84,0,0.3986,0.0,-1.2431,0.6342,1.0
+av <-> b,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+av <-> bh,middle,consonant drop/add,28,0,0.1329,0.0,0.3249,1.0,1.0
+av <-> o,middle,other,26,0,0.1234,0.0,0.4299,1.0,1.0
+av <-> ob,middle,other,42,0,0.1993,0.0,-0.2516,1.0,1.0
+av <-> obh,start,other,181,0,0.8588,0.0,-2.346,0.1879,1.0
+av <-> obh,middle,other,150,0,0.7117,0.0,-2.0758,0.2789,1.0
+av <-> ow,middle,other,29,0,0.1376,0.0,0.2751,1.0,1.0
+ava <-> obo,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+aw <-> o,start,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+aw <-> o,middle,other,117,0,0.5551,0.0,-1.7187,0.4164,1.0
+aw <-> ou,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+aw <-> ov,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+ay <-> e,middle,vowel swap,118,0,0.5599,0.0,-1.731,0.4173,1.0
+ay <-> ee,middle,vowel swap,17,0,0.0807,0.0,1.0285,1.0,1.0
+ay <-> i,middle,vowel swap,54,0,0.2562,0.0,-0.6104,1.0,1.0
+ay <-> oj,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+ay <-> r,end,consonant drop/add,22,0,0.1044,0.0,0.6659,1.0,1.0
+ay <-> u,middle,vowel swap,11,0,0.0522,0.0,1.6342,1.0,1.0
+aya <-> i,middle,vowel swap,21,0,0.0996,0.0,0.7315,1.0,1.0
+az <-> j,middle,consonant drop/add,70,0,0.3321,0.0,-0.9818,1.0,1.0
+az <-> oj,middle,other,60,0,0.2847,0.0,-0.7611,1.0,1.0
+b <-> ba,start,vowel drop/add,514,6,2.4388,2.0325,-0.1488,0.8502,1.0
+b <-> ba,middle,vowel drop/add,402,7,1.9074,2.3713,0.4118,0.5203,1.0
+b <-> bb,middle,consonant drop/add,144,0,0.6832,0.0,-2.0171,0.2744,1.0
+b <-> be,start,vowel drop/add,54,0,0.2562,0.0,-0.6104,1.0,1.0
+b <-> ber,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+b <-> bhav,middle,other,35,0,0.1661,0.0,0.008,1.0,1.0
+b <-> bhe,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+b <-> bi,middle,vowel drop/add,81,0,0.3843,0.0,-1.1909,0.6322,1.0
+b <-> bo,middle,vowel drop/add,221,5,1.0486,1.6938,0.8261,0.2475,1.0
+b <-> bo,start,vowel drop/add,55,1,0.261,0.3388,0.9483,0.5411,1.0
+b <-> bon,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+b <-> br,middle,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+b <-> by,middle,vowel drop/add,122,0,0.5788,0.0,-1.7789,0.4214,1.0
+b <-> bya,start,vowel drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+b <-> byab,start,other,66,0,0.3131,0.0,-0.8975,1.0,1.0
+b <-> h,middle,consonant swap,12,0,0.0569,0.0,1.5139,1.0,1.0
+b <-> n,middle,consonant swap,25,0,0.1186,0.0,0.4854,1.0,1.0
+b <-> t,middle,consonant swap,43,0,0.204,0.0,-0.2852,1.0,1.0
+b <-> v,end,consonant swap,59,2,0.2799,0.6775,1.5849,0.2062,1.0
+b <-> v,middle,consonant swap,1146,16,5.4374,5.4201,0.0392,1.0,1.0
+b <-> vi,middle,consonant drop/add,27,0,0.1281,0.0,0.3764,1.0,1.0
+b <-> vob,start,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+b <-> y,middle,consonant drop/add,115,1,0.5456,0.3388,-0.109,1.0,1.0
+ba <-> to,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+ba <-> v,middle,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+ba <-> ve,start,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+ba <-> vo,middle,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+ba <-> w,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+bbh <-> vy,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+bee <-> vi,middle,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+bee <-> vi,start,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+bee <-> vii,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+bh <-> iv,middle,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+bh <-> ov,middle,consonant drop/add,46,0,0.2183,0.0,-0.3814,1.0,1.0
+bh <-> v,start,consonant swap,1290,12,6.1206,4.065,-0.5321,0.1883,1.0
+bh <-> v,end,consonant swap,79,0,0.3748,0.0,-1.1551,0.6312,1.0
+bh <-> va,start,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+bh <-> va,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+bh <-> ve,start,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+bh <-> ve,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+bh <-> vv,start,consonant swap,10,0,0.0474,0.0,1.7655,1.0,1.0
+bh <-> w,middle,consonant swap,110,0,0.5219,0.0,-1.6301,0.4116,1.0
+bh <-> y,middle,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+bha <-> v,end,consonant drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+bha <-> v,start,consonant drop/add,102,0,0.484,0.0,-1.5217,0.4096,1.0
+bha <-> v,middle,consonant drop/add,152,0,0.7212,0.0,-2.0949,0.2807,1.0
+bha <-> ve,middle,other,51,0,0.242,0.0,-0.5287,1.0,1.0
+bha <-> ve,end,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+bha <-> vo,end,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+bha <-> vo,start,other,67,0,0.3179,0.0,-0.919,1.0,1.0
+bha <-> vo,middle,other,51,0,0.242,0.0,-0.5287,1.0,1.0
+bhe <-> v,start,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+bhe <-> v,middle,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+bhee <-> vi,middle,other,31,0,0.1471,0.0,0.1805,1.0,1.0
+bho <-> va,end,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+bho <-> va,start,other,28,0,0.1329,0.0,0.3249,1.0,1.0
+bho <-> va,middle,other,34,0,0.1613,0.0,0.0493,1.0,1.0
+bho <-> ve,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+bhoo <-> vu,middle,other,56,0,0.2657,0.0,-0.6624,1.0,1.0
+bhu <-> voo,middle,other,33,0,0.1566,0.0,0.0917,1.0,1.0
+bhy <-> v,middle,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+bi <-> ee,middle,other,52,0,0.2467,0.0,-0.5565,1.0,1.0
+bi <-> v,middle,consonant drop/add,28,0,0.1329,0.0,0.3249,1.0,1.0
+bi <-> vee,middle,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+bii <-> vee,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+bo <-> va,start,other,35,0,0.1661,0.0,0.008,1.0,1.0
+bo <-> va,middle,other,108,0,0.5124,0.0,-1.6038,0.4107,1.0
+bo <-> wa,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+bo <-> ya,middle,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+bo <-> ya,end,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+c <-> ce,start,vowel drop/add,30,0,0.1423,0.0,0.227,1.0,1.0
+c <-> ce,middle,vowel drop/add,38,1,0.1803,0.3388,1.476,0.4187,1.0
+c <-> cha,start,other,44,0,0.2088,0.0,-0.3179,1.0,1.0
+c <-> chh,start,consonant drop/add,30,1,0.1423,0.3388,1.812,0.3503,1.0
+c <-> ck,middle,consonant drop/add,75,0,0.3558,0.0,-1.0806,0.6298,1.0
+c <-> co,start,vowel drop/add,58,0,0.2752,0.0,-0.7126,1.0,1.0
+c <-> co,middle,vowel drop/add,28,0,0.1329,0.0,0.3249,1.0,1.0
+c <-> cq,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+c <-> cr,middle,consonant drop/add,31,0,0.1471,0.0,0.1805,1.0,1.0
+c <-> czec,start,other,24,0,0.1139,0.0,0.5431,1.0,1.0
+c <-> ek,middle,consonant drop/add,44,0,0.2088,0.0,-0.3179,1.0,1.0
+c <-> hk,middle,consonant swap,51,0,0.242,0.0,-0.5287,1.0,1.0
+c <-> j,middle,consonant swap,16,0,0.0759,0.0,1.1134,1.0,1.0
+c <-> ka,middle,consonant drop/add,182,0,0.8635,0.0,-2.354,0.1887,1.0
+c <-> ka,start,consonant drop/add,15,0,0.0712,0.0,1.2036,1.0,1.0
+c <-> ke,middle,consonant drop/add,21,0,0.0996,0.0,0.7315,1.0,1.0
+c <-> ki,start,consonant drop/add,24,0,0.1139,0.0,0.5431,1.0,1.0
+c <-> kk,start,consonant swap,39,0,0.185,0.0,-0.146,1.0,1.0
+c <-> ko,start,consonant drop/add,41,0,0.1945,0.0,-0.2173,1.0,1.0
+c <-> kr,middle,consonant swap,21,0,0.0996,0.0,0.7315,1.0,1.0
+c <-> ky,start,consonant drop/add,141,0,0.669,0.0,-1.9869,0.2728,1.0
+c <-> ky,middle,consonant drop/add,48,0,0.2277,0.0,-0.4421,1.0,1.0
+c <-> ok,middle,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+c <-> os,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+c <-> q,end,consonant swap,144,0,0.6832,0.0,-2.0171,0.2744,1.0
+c <-> qa,middle,consonant drop/add,46,0,0.2183,0.0,-0.3814,1.0,1.0
+c <-> qa,end,consonant drop/add,103,0,0.4887,0.0,-1.5357,0.4096,1.0
+c <-> que,end,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+c <-> qy,start,consonant drop/add,57,0,0.2704,0.0,-0.6877,1.0,1.0
+c <-> qy,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+c <-> s,start,consonant swap,171,4,0.8113,1.355,0.9056,0.3116,1.0
+c <-> sa,middle,consonant drop/add,42,0,0.1993,0.0,-0.2516,1.0,1.0
+c <-> se,start,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+c <-> se,middle,consonant drop/add,31,1,0.1471,0.3388,1.7655,0.3593,1.0
+c <-> sh,start,consonant swap,61,0,0.2894,0.0,-0.7847,1.0,1.0
+c <-> sh,middle,consonant swap,189,2,0.8967,0.6775,-0.0863,1.0,1.0
+c <-> sha,middle,consonant drop/add,23,0,0.1091,0.0,0.6032,1.0,1.0
+c <-> shh,middle,consonant swap,17,0,0.0807,0.0,1.0285,1.0,1.0
+c <-> z,middle,consonant swap,13,0,0.0617,0.0,1.4029,1.0,1.0
+ca <-> ke,start,other,39,0,0.185,0.0,-0.146,1.0,1.0
+ca <-> ke,middle,other,81,0,0.3843,0.0,-1.1909,0.6322,1.0
+ca <-> ko,start,other,46,0,0.2183,0.0,-0.3814,1.0,1.0
+ca <-> ko,middle,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+ca <-> kre,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+ca <-> qe,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+ca <-> qo,start,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+ca <-> qo,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+cc <-> k,middle,consonant swap,18,0,0.0854,0.0,0.9483,1.0,1.0
+ce <-> s,middle,consonant drop/add,34,1,0.1613,0.3388,1.6342,0.3854,1.0
+ce <-> s,end,consonant drop/add,72,1,0.3416,0.3388,0.5628,1.0,1.0
+ce <-> sa,start,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+ce <-> sh,end,consonant drop/add,23,1,0.1091,0.3388,2.1882,0.2838,1.0
+ce <-> sh,middle,consonant drop/add,52,0,0.2467,0.0,-0.5565,1.0,1.0
+ce <-> sha,end,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+ce <-> si,start,other,16,1,0.0759,0.3388,2.6984,0.2106,1.0
+ch <-> k,start,consonant swap,185,0,0.8778,0.0,-2.3775,0.1911,1.0
+ch <-> k,end,consonant swap,10,0,0.0474,0.0,1.7655,1.0,1.0
+ch <-> ka,middle,consonant drop/add,26,0,0.1234,0.0,0.4299,1.0,1.0
+ch <-> q,start,consonant swap,37,0,0.1756,0.0,-0.071,1.0,1.0
+ch <-> q,middle,consonant swap,42,0,0.1993,0.0,-0.2516,1.0,1.0
+ch <-> qa,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+ch <-> t,middle,consonant swap,46,1,0.2183,0.3388,1.2036,0.4799,1.0
+ch <-> y,middle,consonant drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+cha <-> ko,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+cho <-> ka,start,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+cho <-> ka,middle,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+ck <-> q,middle,consonant swap,58,0,0.2752,0.0,-0.7126,1.0,1.0
+ck <-> q,end,consonant swap,15,0,0.0712,0.0,1.2036,1.0,1.0
+ck <-> qa,end,consonant drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+cl <-> k,middle,consonant swap,15,0,0.0712,0.0,1.2036,1.0,1.0
+co <-> k,start,consonant drop/add,27,0,0.1281,0.0,0.3764,1.0,1.0
+co <-> k,middle,consonant drop/add,15,0,0.0712,0.0,1.2036,1.0,1.0
+co <-> ka,start,other,103,0,0.4887,0.0,-1.5357,0.4096,1.0
+co <-> ka,middle,other,41,0,0.1945,0.0,-0.2173,1.0,1.0
+co <-> ke,middle,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+co <-> q,start,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+co <-> qa,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+co <-> qa,start,other,37,0,0.1756,0.0,-0.071,1.0,1.0
+cq <-> k,middle,consonant swap,23,0,0.1091,0.0,0.6032,1.0,1.0
+cu <-> ka,start,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+cu <-> ka,middle,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+cy <-> shi,end,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+cy <-> si,end,other,22,0,0.1044,0.0,0.6659,1.0,1.0
+cy <-> si,start,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+d <-> da,middle,vowel drop/add,289,1,1.3712,0.3388,-1.4347,0.1992,1.0
+d <-> daa,start,vowel drop/add,21,0,0.0996,0.0,0.7315,1.0,1.0
+d <-> dd,start,consonant drop/add,89,0,0.4223,0.0,-1.326,0.6385,1.0
+d <-> dd,middle,consonant drop/add,315,4,1.4946,1.355,0.0262,1.0,1.0
+d <-> ddr,middle,consonant drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+d <-> de,start,vowel drop/add,336,2,1.5942,0.6775,-0.9147,0.3431,1.0
+d <-> de,middle,vowel drop/add,231,2,1.096,0.6775,-0.3752,0.7761,1.0
+d <-> dec,start,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+d <-> dee,middle,vowel drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+d <-> def,start,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+d <-> di,start,vowel drop/add,55,1,0.261,0.3388,0.9483,0.5411,1.0
+d <-> di,middle,vowel drop/add,66,1,0.3131,0.3388,0.6875,0.6063,1.0
+d <-> die,start,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+d <-> dn,start,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+d <-> do,middle,vowel drop/add,91,0,0.4318,0.0,-1.3579,0.6405,1.0
+d <-> dr,middle,consonant drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+d <-> du,middle,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+d <-> dw,start,consonant drop/add,72,0,0.3416,0.0,-1.0221,0.6295,1.0
+d <-> dw,middle,consonant drop/add,51,0,0.242,0.0,-0.5287,1.0,1.0
+d <-> dy,start,vowel drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+d <-> dy,middle,vowel drop/add,66,0,0.3131,0.0,-0.8975,1.0,1.0
+d <-> j,middle,consonant swap,15,0,0.0712,0.0,1.2036,1.0,1.0
+d <-> m,middle,consonant swap,48,0,0.2277,0.0,-0.4421,1.0,1.0
+d <-> o,middle,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+d <-> r,middle,consonant swap,27,1,0.1281,0.3388,1.9614,0.3226,1.0
+d <-> r,end,consonant swap,18,0,0.0854,0.0,0.9483,1.0,1.0
+d <-> s,middle,consonant swap,12,0,0.0569,0.0,1.5139,1.0,1.0
+d <-> w,middle,consonant swap,21,0,0.0996,0.0,0.7315,1.0,1.0
+da <-> y,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+da <-> yo,end,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+dg <-> j,middle,consonant swap,22,0,0.1044,0.0,0.6659,1.0,1.0
+dh <-> y,middle,consonant drop/add,54,0,0.2562,0.0,-0.6104,1.0,1.0
+dha <-> yo,end,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+di <-> ee,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+do <-> ma,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+do <-> ya,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+do <-> ya,end,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+e <-> ec,middle,consonant drop/add,138,3,0.6548,1.0163,0.8514,0.4496,1.0
+e <-> ed,middle,consonant drop/add,41,1,0.1945,0.3388,1.3677,0.4425,1.0
+e <-> eea,middle,vowel drop/add,53,0,0.2515,0.0,-0.5837,1.0,1.0
+e <-> eeki,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+e <-> eel,middle,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+e <-> een,middle,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+e <-> ees,middle,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+e <-> eet,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+e <-> eey,middle,vowel drop/add,20,0,0.0949,0.0,0.8002,1.0,1.0
+e <-> eh,middle,h drop/add,15,0,0.0712,0.0,1.2036,1.0,1.0
+e <-> ej,middle,consonant drop/add,34,0,0.1613,0.0,0.0493,1.0,1.0
+e <-> ek,start,consonant drop/add,33,0,0.1566,0.0,0.0917,1.0,1.0
+e <-> ek,middle,consonant drop/add,75,0,0.3558,0.0,-1.0806,0.6298,1.0
+e <-> el,start,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+e <-> el,middle,consonant drop/add,82,0,0.3891,0.0,-1.2085,0.6328,1.0
+e <-> ela,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+e <-> em,middle,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+e <-> ema,middle,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+e <-> en,start,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+e <-> en,middle,consonant drop/add,187,0,0.8873,0.0,-2.393,0.1928,1.0
+e <-> eni,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+e <-> eq,middle,consonant drop/add,19,0,0.0901,0.0,0.8724,1.0,1.0
+e <-> er,middle,consonant drop/add,47,0,0.223,0.0,-0.4121,1.0,1.0
+e <-> es,middle,consonant drop/add,81,0,0.3843,0.0,-1.1909,0.6322,1.0
+e <-> esh,middle,consonant drop/add,25,0,0.1186,0.0,0.4854,1.0,1.0
+e <-> et,middle,consonant drop/add,130,0,0.6168,0.0,-1.8701,0.4317,1.0
+e <-> eta,middle,other,14,1,0.0664,0.3388,2.8848,0.1883,1.0
+e <-> ev,middle,consonant drop/add,22,0,0.1044,0.0,0.6659,1.0,1.0
+e <-> ey,middle,vowel drop/add,483,3,2.2917,1.0163,-0.9522,0.1739,1.0
+e <-> eya,middle,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+e <-> eye,middle,vowel drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+e <-> h,middle,consonant drop/add,334,2,1.5847,0.6775,-0.9061,0.3422,1.0
+e <-> hai,middle,other,32,0,0.1518,0.0,0.1354,1.0,1.0
+e <-> hi,middle,other,17,1,0.0807,0.3388,2.6135,0.2215,1.0
+e <-> i,middle,vowel swap,2425,37,11.5058,12.5339,0.1425,0.6015,1.0
+e <-> id,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+e <-> ii,end,vowel swap,10,0,0.0474,0.0,1.7655,1.0,1.0
+e <-> ii,middle,vowel swap,43,0,0.204,0.0,-0.2852,1.0,1.0
+e <-> ime,start,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+e <-> ish,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+e <-> iy,middle,vowel swap,41,1,0.1945,0.3388,1.3677,0.4425,1.0
+e <-> k,middle,consonant drop/add,13,1,0.0617,0.3388,2.9879,0.1769,1.0
+e <-> l,middle,consonant drop/add,36,0,0.1708,0.0,-0.032,1.0,1.0
+e <-> la,middle,other,13,1,0.0617,0.3388,2.9879,0.1769,1.0
+e <-> ma,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+e <-> n,middle,consonant drop/add,36,0,0.1708,0.0,-0.032,1.0,1.0
+e <-> r,middle,consonant drop/add,35,1,0.1661,0.3388,1.593,0.3939,1.0
+e <-> ra,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+e <-> s,middle,consonant drop/add,22,0,0.1044,0.0,0.6659,1.0,1.0
+e <-> t,middle,consonant drop/add,33,0,0.1566,0.0,0.0917,1.0,1.0
+e <-> ta,middle,other,12,1,0.0569,0.3388,3.0989,0.1654,1.0
+e <-> u,middle,vowel swap,58,0,0.2752,0.0,-0.7126,1.0,1.0
+e <-> y,start,vowel swap,24,1,0.1139,0.3388,2.128,0.2937,1.0
+e <-> ye,start,vowel drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+e <-> yi,end,vowel swap,37,0,0.1756,0.0,-0.071,1.0,1.0
+ea <-> i,start,vowel swap,16,0,0.0759,0.0,1.1134,1.0,1.0
+ea <-> i,middle,vowel swap,165,3,0.7829,1.0163,0.5945,0.5066,1.0
+ea <-> ii,middle,vowel swap,10,0,0.0474,0.0,1.7655,1.0,1.0
+ebh <-> v,middle,consonant drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+ec <-> ik,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+ec <-> is,middle,other,35,0,0.1661,0.0,0.008,1.0,1.0
+ec <-> k,middle,consonant drop/add,32,0,0.1518,0.0,0.1354,1.0,1.0
+ec <-> q,middle,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+ece <-> is,end,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+ech <-> k,middle,consonant drop/add,15,0,0.0712,0.0,1.2036,1.0,1.0
+ee <-> h,end,consonant drop/add,23,0,0.1091,0.0,0.6032,1.0,1.0
+ee <-> hi,end,other,47,0,0.223,0.0,-0.4121,1.0,1.0
+ee <-> hii,middle,other,22,0,0.1044,0.0,0.6659,1.0,1.0
+ee <-> i,start,vowel length,167,0,0.7924,0.0,-2.2302,0.181,1.0
+ee <-> ic,middle,other,44,0,0.2088,0.0,-0.3179,1.0,1.0
+ee <-> il,middle,other,29,0,0.1376,0.0,0.2751,1.0,1.0
+ee <-> in,middle,other,18,0,0.0854,0.0,0.9483,1.0,1.0
+ee <-> ir,middle,other,55,0,0.261,0.0,-0.6366,1.0,1.0
+ee <-> is,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+ee <-> it,middle,other,65,0,0.3084,0.0,-0.8756,1.0,1.0
+ee <-> iy,middle,vowel swap,18,0,0.0854,0.0,0.9483,1.0,1.0
+ee <-> ji,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+ee <-> li,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+ee <-> ni,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+ee <-> o,middle,vowel swap,22,0,0.1044,0.0,0.6659,1.0,1.0
+ee <-> oi,middle,vowel swap,12,0,0.0569,0.0,1.5139,1.0,1.0
+ee <-> ri,middle,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+ee <-> si,middle,other,33,0,0.1566,0.0,0.0917,1.0,1.0
+ee <-> ti,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+ee <-> wi,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+ee <-> y,middle,vowel swap,94,0,0.446,0.0,-1.4045,0.6438,1.0
+ee <-> yi,middle,vowel swap,16,0,0.0759,0.0,1.1134,1.0,1.0
+ee <-> yi,end,vowel swap,16,0,0.0759,0.0,1.1134,1.0,1.0
+eeb <-> iv,middle,other,36,0,0.1708,0.0,-0.032,1.0,1.0
+eebh <-> iv,middle,other,24,0,0.1139,0.0,0.5431,1.0,1.0
+eec <-> i,middle,other,29,0,0.1376,0.0,0.2751,1.0,1.0
+eec <-> ik,end,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+eed <-> i,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+eef <-> iph,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+eeg <-> i,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+eej <-> iy,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+eej <-> iz,middle,other,43,0,0.204,0.0,-0.2852,1.0,1.0
+eek <-> ic,end,other,36,0,0.1708,0.0,-0.032,1.0,1.0
+eek <-> ic,middle,other,18,0,0.0854,0.0,0.9483,1.0,1.0
+eek <-> iq,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+eer <-> i,end,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+eet <-> i,middle,other,117,0,0.5551,0.0,-1.7187,0.4164,1.0
+eev <-> ib,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+eev <-> ibh,middle,other,27,0,0.1281,0.0,0.3764,1.0,1.0
+eez <-> ij,middle,other,31,0,0.1471,0.0,0.1805,1.0,1.0
+ef <-> iph,middle,other,29,0,0.1376,0.0,0.2751,1.0,1.0
+ef <-> ph,middle,consonant drop/add,22,0,0.1044,0.0,0.6659,1.0,1.0
+eg <-> j,middle,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+egu <-> oo,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+ej <-> z,middle,consonant drop/add,35,0,0.1661,0.0,0.008,1.0,1.0
+ek <-> ic,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+ek <-> q,middle,consonant drop/add,116,0,0.5504,0.0,-1.7064,0.4156,1.0
+eke <-> q,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+engi <-> i,start,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+eph <-> f,middle,consonant drop/add,20,0,0.0949,0.0,0.8002,1.0,1.0
+eph <-> if,middle,other,28,0,0.1329,0.0,0.3249,1.0,1.0
+eq <-> ik,start,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+er <-> o,end,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+es <-> j,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+esha <-> tio,middle,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+eu <-> u,start,vowel drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+ev <-> ibh,middle,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+ev <-> u,end,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+ev <-> w,middle,consonant drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+ew <-> iu,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+ew <-> iv,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+ew <-> u,middle,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+ew <-> u,end,other,26,0,0.1234,0.0,0.4299,1.0,1.0
+ey <-> i,middle,vowel swap,19,0,0.0901,0.0,0.8724,1.0,1.0
+ey <-> i,end,vowel swap,83,2,0.3938,0.6775,1.096,0.3284,1.0
+ey <-> o,end,vowel swap,17,1,0.0807,0.3388,2.6135,0.2215,1.0
+f <-> fa,start,vowel drop/add,23,0,0.1091,0.0,0.6032,1.0,1.0
+f <-> fa,middle,vowel drop/add,55,0,0.261,0.0,-0.6366,1.0,1.0
+f <-> fe,start,vowel drop/add,23,0,0.1091,0.0,0.6032,1.0,1.0
+f <-> fe,middle,vowel drop/add,31,0,0.1471,0.0,0.1805,1.0,1.0
+f <-> ff,middle,consonant drop/add,53,0,0.2515,0.0,-0.5837,1.0,1.0
+f <-> fi,middle,vowel drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+f <-> fl,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+f <-> fo,start,vowel drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+f <-> fy,start,vowel drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+f <-> hph,middle,consonant swap,28,0,0.1329,0.0,0.3249,1.0,1.0
+f <-> oph,middle,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+f <-> ph,end,consonant swap,67,0,0.3179,0.0,-0.919,1.0,1.0
+f <-> pha,middle,consonant drop/add,38,0,0.1803,0.0,-0.109,1.0,1.0
+f <-> pha,end,consonant drop/add,26,0,0.1234,0.0,0.4299,1.0,1.0
+f <-> phe,start,consonant drop/add,25,0,0.1186,0.0,0.4854,1.0,1.0
+f <-> phe,middle,consonant drop/add,33,0,0.1566,0.0,0.0917,1.0,1.0
+f <-> pho,start,consonant drop/add,20,0,0.0949,0.0,0.8002,1.0,1.0
+f <-> sph,middle,consonant swap,17,0,0.0807,0.0,1.0285,1.0,1.0
+fa <-> ph,middle,consonant drop/add,23,0,0.1091,0.0,0.6032,1.0,1.0
+fa <-> phe,middle,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+fa <-> pho,start,other,24,0,0.1139,0.0,0.5431,1.0,1.0
+fa <-> pho,middle,other,47,0,0.223,0.0,-0.4121,1.0,1.0
+fe <-> ph,start,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+fe <-> ph,middle,consonant drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+fe <-> pha,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+fee <-> phi,middle,other,27,0,0.1281,0.0,0.3764,1.0,1.0
+ff <-> ph,middle,consonant swap,25,0,0.1186,0.0,0.4854,1.0,1.0
+ff <-> pha,end,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+ff <-> phph,middle,consonant swap,20,0,0.0949,0.0,0.8002,1.0,1.0
+fi <-> phee,middle,other,18,0,0.0854,0.0,0.9483,1.0,1.0
+fi <-> phy,end,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+fo <-> ph,start,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+fo <-> pha,start,other,31,0,0.1471,0.0,0.1805,1.0,1.0
+fo <-> pha,middle,other,49,0,0.2325,0.0,-0.4716,1.0,1.0
+fy <-> phi,end,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+g <-> ga,start,vowel drop/add,155,0,0.7354,0.0,-2.123,0.2837,1.0
+g <-> ga,middle,vowel drop/add,197,2,0.9347,0.6775,-0.146,1.0,1.0
+g <-> ge,start,vowel drop/add,33,0,0.1566,0.0,0.0917,1.0,1.0
+g <-> gg,middle,consonant drop/add,260,5,1.2336,1.6938,0.5921,0.4226,1.0
+g <-> ggi,middle,other,30,0,0.1423,0.0,0.227,1.0,1.0
+g <-> gh,start,h drop/add,25,1,0.1186,0.3388,2.0703,0.3035,1.0
+g <-> gi,start,vowel drop/add,54,1,0.2562,0.3388,0.9746,0.5347,1.0
+g <-> gi,middle,vowel drop/add,27,1,0.1281,0.3388,1.9614,0.3226,1.0
+g <-> go,start,vowel drop/add,50,0,0.2372,0.0,-0.5004,1.0,1.0
+g <-> gr,start,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+g <-> gr,middle,consonant drop/add,40,0,0.1898,0.0,-0.1821,1.0,1.0
+g <-> gu,start,vowel drop/add,51,0,0.242,0.0,-0.5287,1.0,1.0
+g <-> gu,middle,vowel drop/add,24,0,0.1139,0.0,0.5431,1.0,1.0
+g <-> gy,start,vowel drop/add,144,0,0.6832,0.0,-2.0171,0.2744,1.0
+g <-> gy,middle,vowel drop/add,78,0,0.3701,0.0,-1.1368,0.6308,1.0
+g <-> j,end,consonant swap,116,1,0.5504,0.3388,-0.1214,1.0,1.0
+g <-> jj,middle,consonant swap,16,0,0.0759,0.0,1.1134,1.0,1.0
+g <-> k,middle,consonant swap,42,0,0.1993,0.0,-0.2516,1.0,1.0
+g <-> n,middle,consonant swap,21,0,0.0996,0.0,0.7315,1.0,1.0
+g <-> na,middle,consonant drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+g <-> ya,middle,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+g <-> z,middle,consonant swap,187,0,0.8873,0.0,-2.393,0.1928,1.0
+g <-> z,end,consonant swap,27,1,0.1281,0.3388,1.9614,0.3226,1.0
+ga <-> o,end,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+ga <-> o,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+ga <-> yo,end,other,30,0,0.1423,0.0,0.227,1.0,1.0
+ge <-> j,end,consonant drop/add,40,0,0.1898,0.0,-0.1821,1.0,1.0
+ge <-> j,middle,consonant drop/add,49,0,0.2325,0.0,-0.4716,1.0,1.0
+ge <-> ja,middle,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+ge <-> ja,end,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+ge <-> z,middle,consonant drop/add,29,0,0.1376,0.0,0.2751,1.0,1.0
+ge <-> z,end,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+ge <-> za,end,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+gg <-> jn,middle,consonant swap,36,0,0.1708,0.0,-0.032,1.0,1.0
+gg <-> nj,middle,consonant swap,12,0,0.0569,0.0,1.5139,1.0,1.0
+gi <-> jy,end,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+go <-> ya,middle,other,29,0,0.1376,0.0,0.2751,1.0,1.0
+go <-> ya,end,other,101,0,0.4792,0.0,-1.5076,0.6528,1.0
+gy <-> ji,end,other,36,0,0.1708,0.0,-0.032,1.0,1.0
+gy <-> jn,middle,consonant drop/add,24,0,0.1139,0.0,0.5431,1.0,1.0
+gy <-> nj,middle,consonant drop/add,20,0,0.0949,0.0,0.8002,1.0,1.0
+h <-> hak,middle,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+h <-> has,middle,other,24,0,0.1139,0.0,0.5431,1.0,1.0
+h <-> hb,middle,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+h <-> hc,middle,consonant drop/add,107,2,0.5077,0.6775,0.7315,0.6647,1.0
+h <-> hd,middle,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+h <-> he,start,vowel drop/add,100,0,0.4745,0.0,-1.4933,0.6514,1.0
+h <-> he,middle,vowel drop/add,262,3,1.2431,1.0163,-0.071,1.0,1.0
+h <-> heek,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+h <-> hek,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+h <-> hey,middle,vowel drop/add,19,0,0.0901,0.0,0.8724,1.0,1.0
+h <-> hf,middle,consonant drop/add,39,0,0.185,0.0,-0.146,1.0,1.0
+h <-> hha,middle,other,139,0,0.6595,0.0,-1.9663,0.2719,1.0
+h <-> hhy,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+h <-> hi,middle,vowel drop/add,115,0,0.5456,0.0,-1.694,0.4148,1.0
+h <-> hi,start,vowel drop/add,19,0,0.0901,0.0,0.8724,1.0,1.0
+h <-> hin,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+h <-> hj,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+h <-> hk,middle,consonant drop/add,21,1,0.0996,0.3388,2.3165,0.2636,1.0
+h <-> hl,middle,consonant drop/add,22,0,0.1044,0.0,0.6659,1.0,1.0
+h <-> hm,middle,consonant drop/add,175,0,0.8303,0.0,-2.2975,0.1841,1.0
+h <-> hn,middle,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+h <-> hok,middle,other,50,0,0.2372,0.0,-0.5004,1.0,1.0
+h <-> hom,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+h <-> hon,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+h <-> hoo,middle,vowel drop/add,45,0,0.2135,0.0,-0.35,1.0,1.0
+h <-> hos,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+h <-> hot,middle,other,27,1,0.1281,0.3388,1.9614,0.3226,1.0
+h <-> hov,middle,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+h <-> hp,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+h <-> hph,middle,consonant drop/add,15,0,0.0712,0.0,1.2036,1.0,1.0
+h <-> hr,middle,consonant drop/add,50,0,0.2372,0.0,-0.5004,1.0,1.0
+h <-> hsh,middle,consonant drop/add,33,0,0.1566,0.0,0.0917,1.0,1.0
+h <-> hshf,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+h <-> ht,middle,consonant drop/add,52,0,0.2467,0.0,-0.5565,1.0,1.0
+h <-> hu,middle,vowel drop/add,50,2,0.2372,0.6775,1.8215,0.1615,1.0
+h <-> hut,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+h <-> hv,middle,consonant drop/add,25,0,0.1186,0.0,0.4854,1.0,1.0
+h <-> hwa,middle,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+h <-> hy,start,vowel drop/add,125,0,0.5931,0.0,-1.8138,0.425,1.0
+h <-> hya,middle,vowel drop/add,39,0,0.185,0.0,-0.146,1.0,1.0
+h <-> i,middle,consonant drop/add,183,0,0.8683,0.0,-2.3619,0.1894,1.0
+h <-> k,middle,consonant swap,105,0,0.4982,0.0,-1.5633,0.4099,1.0
+h <-> l,middle,consonant swap,20,0,0.0949,0.0,0.8002,1.0,1.0
+h <-> m,middle,consonant swap,59,0,0.2799,0.0,-0.737,1.0,1.0
+h <-> o,end,consonant drop/add,15,1,0.0712,0.3388,2.7886,0.1995,1.0
+h <-> ong,middle,consonant drop/add,15,0,0.0712,0.0,1.2036,1.0,1.0
+h <-> p,middle,consonant swap,21,0,0.0996,0.0,0.7315,1.0,1.0
+h <-> r,middle,consonant swap,18,0,0.0854,0.0,0.9483,1.0,1.0
+h <-> s,end,consonant swap,57,1,0.2704,0.3388,0.8973,0.5537,1.0
+h <-> si,middle,consonant drop/add,36,0,0.1708,0.0,-0.032,1.0,1.0
+h <-> t,middle,consonant swap,105,0,0.4982,0.0,-1.5633,0.4099,1.0
+h <-> v,middle,consonant swap,12,0,0.0569,0.0,1.5139,1.0,1.0
+ha <-> i,middle,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+ha <-> io,middle,other,69,0,0.3274,0.0,-0.9612,1.0,1.0
+ha <-> m,middle,consonant drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+ha <-> mo,middle,other,26,0,0.1234,0.0,0.4299,1.0,1.0
+ha <-> o,end,other,62,0,0.2942,0.0,-0.808,1.0,1.0
+ha <-> s,middle,consonant drop/add,38,0,0.1803,0.0,-0.109,1.0,1.0
+ha <-> s,end,consonant drop/add,38,0,0.1803,0.0,-0.109,1.0,1.0
+ha <-> sio,middle,other,30,0,0.1423,0.0,0.227,1.0,1.0
+ha <-> so,middle,other,60,0,0.2847,0.0,-0.7611,1.0,1.0
+ha <-> tu,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+ha <-> u,middle,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+ha <-> w,middle,consonant drop/add,69,0,0.3274,0.0,-0.9612,1.0,1.0
+ha <-> yo,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+haba <-> o,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+hau <-> o,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+hbh <-> v,middle,consonant swap,11,0,0.0522,0.0,1.6342,1.0,1.0
+hc <-> k,middle,consonant swap,51,0,0.242,0.0,-0.5287,1.0,1.0
+hc <-> q,middle,consonant swap,16,0,0.0759,0.0,1.1134,1.0,1.0
+hch <-> k,middle,consonant swap,26,0,0.1234,0.0,0.4299,1.0,1.0
+hch <-> q,middle,consonant swap,13,0,0.0617,0.0,1.4029,1.0,1.0
+hcho <-> ka,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+he <-> i,middle,other,27,0,0.1281,0.0,0.3764,1.0,1.0
+hee <-> i,end,other,63,0,0.2989,0.0,-0.8309,1.0,1.0
+hee <-> ii,middle,other,29,0,0.1376,0.0,0.2751,1.0,1.0
+hh <-> i,middle,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+hh <-> s,middle,consonant swap,70,0,0.3321,0.0,-0.9818,1.0,1.0
+hh <-> si,middle,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+hh <-> y,middle,consonant drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+hha <-> io,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+hha <-> o,middle,other,41,0,0.1945,0.0,-0.2173,1.0,1.0
+hha <-> sio,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+hi <-> y,middle,other,42,0,0.1993,0.0,-0.2516,1.0,1.0
+hk <-> q,middle,consonant swap,80,0,0.3796,0.0,-1.1731,0.6317,1.0
+hm <-> s,middle,consonant swap,21,0,0.0996,0.0,0.7315,1.0,1.0
+ho <-> ma,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+ho <-> sa,middle,other,66,0,0.3131,0.0,-0.8975,1.0,1.0
+ho <-> wa,middle,other,41,0,0.1945,0.0,-0.2173,1.0,1.0
+ho <-> ya,middle,other,39,0,0.185,0.0,-0.146,1.0,1.0
+hoo <-> u,middle,other,140,0,0.6643,0.0,-1.9766,0.2723,1.0
+hs <-> w,middle,consonant swap,16,0,0.0759,0.0,1.1134,1.0,1.0
+hsh <-> w,middle,consonant swap,64,0,0.3037,0.0,-0.8534,1.0,1.0
+hsh <-> y,middle,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+hsha <-> w,middle,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+hu <-> oo,middle,other,168,0,0.7971,0.0,-2.2388,0.1813,1.0
+huu <-> oo,middle,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+hv <-> w,middle,consonant swap,25,0,0.1186,0.0,0.4854,1.0,1.0
+hw <-> s,middle,consonant swap,62,0,0.2942,0.0,-0.808,1.0,1.0
+hw <-> v,middle,consonant swap,10,0,0.0474,0.0,1.7655,1.0,1.0
+hwa <-> so,middle,other,22,0,0.1044,0.0,0.6659,1.0,1.0
+hy <-> i,middle,other,33,0,0.1566,0.0,0.0917,1.0,1.0
+hy <-> j,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+hy <-> s,middle,consonant drop/add,97,0,0.4602,0.0,-1.4495,0.6475,1.0
+hya <-> so,middle,other,44,0,0.2088,0.0,-0.3179,1.0,1.0
+hz <-> j,middle,consonant swap,35,0,0.1661,0.0,0.008,1.0,1.0
+i <-> ia,middle,vowel drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+i <-> id,middle,consonant drop/add,34,1,0.1613,0.3388,1.6342,0.3854,1.0
+i <-> ie,middle,vowel drop/add,340,2,1.6132,0.6775,-0.9318,0.3451,1.0
+i <-> iee,middle,vowel drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+i <-> ig,middle,consonant drop/add,40,0,0.1898,0.0,-0.1821,1.0,1.0
+i <-> igh,middle,consonant drop/add,99,1,0.4697,0.3388,0.1061,1.0,1.0
+i <-> ih,middle,h drop/add,51,0,0.242,0.0,-0.5287,1.0,1.0
+i <-> ii,start,vowel length,66,0,0.3131,0.0,-0.8975,1.0,1.0
+i <-> ij,middle,consonant drop/add,27,0,0.1281,0.0,0.3764,1.0,1.0
+i <-> ijj,middle,consonant drop/add,19,0,0.0901,0.0,0.8724,1.0,1.0
+i <-> ik,middle,consonant drop/add,41,1,0.1945,0.3388,1.3677,0.4425,1.0
+i <-> il,start,consonant drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+i <-> il,middle,consonant drop/add,110,0,0.5219,0.0,-1.6301,0.4116,1.0
+i <-> in,start,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+i <-> in,middle,consonant drop/add,103,2,0.4887,0.6775,0.7862,0.6586,1.0
+i <-> io,middle,vowel drop/add,22,0,0.1044,0.0,0.6659,1.0,1.0
+i <-> ip,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+i <-> ir,middle,consonant drop/add,68,1,0.3226,0.3388,0.6447,0.6171,1.0
+i <-> is,middle,consonant drop/add,88,0,0.4175,0.0,-1.3098,0.6375,1.0
+i <-> is,start,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+i <-> ish,middle,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+i <-> it,middle,consonant drop/add,196,1,0.93,0.3388,-0.8756,0.5327,1.0
+i <-> iu,middle,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+i <-> iy,middle,vowel drop/add,1276,21,6.0542,7.1138,0.2661,0.472,1.0
+i <-> iye,middle,vowel drop/add,22,0,0.1044,0.0,0.6659,1.0,1.0
+i <-> l,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+i <-> ly,end,other,29,0,0.1376,0.0,0.2751,1.0,1.0
+i <-> m,middle,consonant drop/add,19,0,0.0901,0.0,0.8724,1.0,1.0
+i <-> my,end,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+i <-> ry,end,other,48,0,0.2277,0.0,-0.4421,1.0,1.0
+i <-> s,middle,consonant drop/add,12,1,0.0569,0.3388,3.0989,0.1654,1.0
+i <-> ty,end,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+i <-> u,middle,vowel swap,51,1,0.242,0.3388,1.0562,0.5149,1.0
+i <-> w,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+i <-> we,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+i <-> wee,middle,other,28,0,0.1329,0.0,0.3249,1.0,1.0
+i <-> y,middle,vowel swap,1214,17,5.76,5.7588,0.0409,1.0,1.0
+i <-> y,start,vowel swap,17,0,0.0807,0.0,1.0285,1.0,1.0
+i <-> ya,middle,vowel swap,19,0,0.0901,0.0,0.8724,1.0,1.0
+i <-> ye,middle,vowel swap,51,2,0.242,0.6775,1.7932,0.1664,1.0
+i <-> yee,middle,vowel swap,10,0,0.0474,0.0,1.7655,1.0,1.0
+ie <-> y,end,vowel swap,30,0,0.1423,0.0,0.227,1.0,1.0
+ii <-> y,middle,vowel swap,12,0,0.0569,0.0,1.5139,1.0,1.0
+ii <-> y,end,vowel swap,126,0,0.5978,0.0,-1.8252,0.4262,1.0
+ik <-> q,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+ik <-> yc,middle,other,26,0,0.1234,0.0,0.4299,1.0,1.0
+ir <-> y,end,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+iu <-> u,start,vowel drop/add,54,0,0.2562,0.0,-0.6104,1.0,1.0
+iy <-> y,start,vowel drop/add,25,0,0.1186,0.0,0.4854,1.0,1.0
+j <-> ja,middle,vowel drop/add,120,0,0.5694,0.0,-1.7551,0.4193,1.0
+j <-> je,start,vowel drop/add,81,1,0.3843,0.3388,0.394,1.0,1.0
+j <-> je,middle,vowel drop/add,25,0,0.1186,0.0,0.4854,1.0,1.0
+j <-> ji,middle,vowel drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+j <-> jib,middle,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+j <-> jj,middle,consonant drop/add,149,0,0.707,0.0,-2.0662,0.278,1.0
+j <-> jo,middle,vowel drop/add,50,0,0.2372,0.0,-0.5004,1.0,1.0
+j <-> jw,start,consonant drop/add,23,0,0.1091,0.0,0.6032,1.0,1.0
+j <-> jw,middle,consonant drop/add,24,0,0.1139,0.0,0.5431,1.0,1.0
+j <-> jy,start,vowel drop/add,187,0,0.8873,0.0,-2.393,0.1928,1.0
+j <-> jy,middle,vowel drop/add,54,0,0.2562,0.0,-0.6104,1.0,1.0
+j <-> jya,start,vowel drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+j <-> o,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+j <-> og,middle,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+j <-> oz,middle,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+j <-> p,middle,consonant swap,16,0,0.0759,0.0,1.1134,1.0,1.0
+j <-> rz,middle,consonant swap,13,0,0.0617,0.0,1.4029,1.0,1.0
+j <-> s,end,consonant swap,10,0,0.0474,0.0,1.7655,1.0,1.0
+j <-> s,middle,consonant swap,82,0,0.3891,0.0,-1.2085,0.6328,1.0
+j <-> sh,middle,consonant swap,15,0,0.0712,0.0,1.2036,1.0,1.0
+j <-> w,middle,consonant swap,13,0,0.0617,0.0,1.4029,1.0,1.0
+j <-> z,end,consonant swap,361,4,1.7128,1.355,-0.1701,0.8232,1.0
+j <-> za,middle,consonant drop/add,34,0,0.1613,0.0,0.0493,1.0,1.0
+j <-> za,end,consonant drop/add,21,0,0.0996,0.0,0.7315,1.0,1.0
+j <-> za,start,consonant drop/add,35,0,0.1661,0.0,0.008,1.0,1.0
+j <-> ze,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+j <-> zi,middle,consonant drop/add,20,0,0.0949,0.0,0.8002,1.0,1.0
+j <-> zo,start,consonant drop/add,17,1,0.0807,0.3388,2.6135,0.2215,1.0
+j <-> zo,middle,consonant drop/add,20,0,0.0949,0.0,0.8002,1.0,1.0
+j <-> zz,start,consonant swap,38,0,0.1803,0.0,-0.109,1.0,1.0
+j <-> zz,middle,consonant swap,26,0,0.1234,0.0,0.4299,1.0,1.0
+ja <-> y,middle,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+ja <-> yo,middle,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+ja <-> yo,end,other,38,0,0.1803,0.0,-0.109,1.0,1.0
+ja <-> z,end,consonant drop/add,33,0,0.1566,0.0,0.0917,1.0,1.0
+ja <-> z,start,consonant drop/add,28,0,0.1329,0.0,0.3249,1.0,1.0
+ja <-> z,middle,consonant drop/add,82,0,0.3891,0.0,-1.2085,0.6328,1.0
+ja <-> ze,middle,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+ja <-> ze,start,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+ja <-> zo,start,other,80,1,0.3796,0.3388,0.4118,1.0,1.0
+ja <-> zo,middle,other,129,0,0.6121,0.0,-1.859,0.4303,1.0
+je <-> z,middle,consonant drop/add,35,0,0.1661,0.0,0.008,1.0,1.0
+je <-> z,end,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+je <-> z,start,consonant drop/add,42,0,0.1993,0.0,-0.2516,1.0,1.0
+je <-> za,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+je <-> zi,start,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+jee <-> zi,middle,other,48,0,0.2277,0.0,-0.4421,1.0,1.0
+ji <-> z,middle,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+ji <-> ze,start,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+ji <-> zee,start,other,39,0,0.185,0.0,-0.146,1.0,1.0
+ji <-> zee,middle,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+jj <-> z,middle,consonant swap,40,0,0.1898,0.0,-0.1821,1.0,1.0
+jj <-> zz,middle,consonant swap,58,1,0.2752,0.3388,0.8724,0.5599,1.0
+jo <-> ya,middle,other,35,0,0.1661,0.0,0.008,1.0,1.0
+jo <-> ya,end,other,45,0,0.2135,0.0,-0.35,1.0,1.0
+jo <-> z,start,consonant drop/add,29,0,0.1376,0.0,0.2751,1.0,1.0
+jo <-> z,middle,consonant drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+jo <-> za,start,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+jo <-> za,middle,other,31,0,0.1471,0.0,0.1805,1.0,1.0
+joo <-> zu,start,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+joo <-> zu,middle,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+ju <-> zoo,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+k <-> ka,start,vowel drop/add,770,9,3.6534,3.0488,-0.1839,0.7572,1.0
+k <-> ke,middle,vowel drop/add,111,2,0.5267,0.6775,0.6788,0.6713,1.0
+k <-> ki,start,vowel drop/add,54,0,0.2562,0.0,-0.6104,1.0,1.0
+k <-> ki,middle,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+k <-> kis,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+k <-> kko,middle,other,36,0,0.1708,0.0,-0.032,1.0,1.0
+k <-> ko,middle,vowel drop/add,335,5,1.5895,1.6938,0.227,0.8139,1.0
+k <-> kod,middle,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+k <-> kr,middle,consonant drop/add,13,1,0.0617,0.3388,2.9879,0.1769,1.0
+k <-> ku,middle,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+k <-> ky,start,vowel drop/add,40,0,0.1898,0.0,-0.1821,1.0,1.0
+k <-> ky,middle,vowel drop/add,76,0,0.3606,0.0,-1.0996,0.6301,1.0
+k <-> kya,middle,vowel drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+k <-> o,middle,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+k <-> oc,middle,consonant drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+k <-> qa,middle,consonant drop/add,68,0,0.3226,0.0,-0.9402,1.0,1.0
+k <-> qa,end,consonant drop/add,108,0,0.5124,0.0,-1.6038,0.4107,1.0
+k <-> qu,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+k <-> que,end,consonant drop/add,22,0,0.1044,0.0,0.6659,1.0,1.0
+k <-> qy,start,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+k <-> t,middle,consonant swap,38,1,0.1803,0.3388,1.476,0.4187,1.0
+k <-> y,middle,consonant drop/add,64,1,0.3037,0.3388,0.7315,0.5951,1.0
+ka <-> q,end,consonant drop/add,58,0,0.2752,0.0,-0.7126,1.0,1.0
+ka <-> q,start,consonant drop/add,41,0,0.1945,0.0,-0.2173,1.0,1.0
+ka <-> q,middle,consonant drop/add,61,0,0.2894,0.0,-0.7847,1.0,1.0
+ka <-> qe,middle,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+ka <-> qo,start,other,56,0,0.2657,0.0,-0.6624,1.0,1.0
+ka <-> qo,middle,other,40,0,0.1898,0.0,-0.1821,1.0,1.0
+ka <-> que,end,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+ke <-> q,start,consonant drop/add,36,0,0.1708,0.0,-0.032,1.0,1.0
+ke <-> q,middle,consonant drop/add,81,0,0.3843,0.0,-1.1909,0.6322,1.0
+ke <-> qa,middle,other,22,0,0.1044,0.0,0.6659,1.0,1.0
+ke <-> qa,start,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+kh <-> q,middle,consonant swap,11,0,0.0522,0.0,1.6342,1.0,1.0
+kh <-> s,middle,consonant swap,167,0,0.7924,0.0,-2.2302,0.181,1.0
+kh <-> sm,middle,consonant swap,10,0,0.0474,0.0,1.7655,1.0,1.0
+kha <-> so,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+kho <-> sa,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+ki <-> q,start,consonant drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+kk <-> q,start,consonant swap,12,0,0.0569,0.0,1.5139,1.0,1.0
+kk <-> qq,middle,consonant swap,12,0,0.0569,0.0,1.5139,1.0,1.0
+ko <-> q,middle,consonant drop/add,25,0,0.1186,0.0,0.4854,1.0,1.0
+ko <-> q,start,consonant drop/add,68,0,0.3226,0.0,-0.9402,1.0,1.0
+ko <-> qa,start,other,49,0,0.2325,0.0,-0.4716,1.0,1.0
+ko <-> qa,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+ks <-> x,middle,consonant swap,139,0,0.6595,0.0,-1.9663,0.2719,1.0
+ks <-> x,end,consonant swap,36,0,0.1708,0.0,-0.032,1.0,1.0
+ksa <-> x,end,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+ksa <-> x,middle,consonant drop/add,53,0,0.2515,0.0,-0.5837,1.0,1.0
+ksh <-> x,middle,consonant swap,35,0,0.1661,0.0,0.008,1.0,1.0
+ksha <-> x,middle,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+ku <-> oo,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+ky <-> q,start,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+l <-> laa,start,vowel drop/add,60,0,0.2847,0.0,-0.7611,1.0,1.0
+l <-> laa,middle,vowel drop/add,34,0,0.1613,0.0,0.0493,1.0,1.0
+l <-> lac,middle,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+l <-> las,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+l <-> lay,middle,vowel drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+l <-> lbo,middle,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+l <-> ld,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+l <-> le,start,vowel drop/add,82,0,0.3891,0.0,-1.2085,0.6328,1.0
+l <-> le,middle,vowel drop/add,294,2,1.3949,0.6775,-0.7224,0.4509,1.0
+l <-> les,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+l <-> ley,middle,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+l <-> lh,middle,h drop/add,12,1,0.0569,0.3388,3.0989,0.1654,1.0
+l <-> li,start,vowel drop/add,20,0,0.0949,0.0,0.8002,1.0,1.0
+l <-> li,middle,vowel drop/add,62,1,0.2942,0.3388,0.777,0.5837,1.0
+l <-> liy,middle,vowel drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+l <-> lle,middle,other,18,0,0.0854,0.0,0.9483,1.0,1.0
+l <-> lo,start,vowel drop/add,46,0,0.2183,0.0,-0.3814,1.0,1.0
+l <-> lob,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+l <-> lon,middle,other,26,0,0.1234,0.0,0.4299,1.0,1.0
+l <-> ly,start,vowel drop/add,109,0,0.5172,0.0,-1.617,0.4111,1.0
+l <-> lya,middle,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+l <-> lya,start,vowel drop/add,28,0,0.1329,0.0,0.3249,1.0,1.0
+l <-> o,middle,consonant drop/add,20,0,0.0949,0.0,0.8002,1.0,1.0
+l <-> y,middle,consonant drop/add,107,0,0.5077,0.0,-1.5904,0.4104,1.0
+la <-> o,middle,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+lo <-> ya,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+lo <-> ya,end,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+m <-> maa,start,vowel drop/add,179,0,0.8493,0.0,-2.3301,0.1865,1.0
+m <-> mb,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+m <-> me,middle,vowel drop/add,195,3,0.9252,1.0163,0.3541,0.7563,1.0
+m <-> mh,middle,h drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+m <-> mi,start,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+m <-> mi,middle,vowel drop/add,53,0,0.2515,0.0,-0.5837,1.0,1.0
+m <-> micr,start,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+m <-> mm,middle,consonant drop/add,240,2,1.1387,0.6775,-0.4302,0.7786,1.0
+m <-> mm,start,consonant drop/add,132,0,0.6263,0.0,-1.8921,0.2704,1.0
+m <-> mmp,middle,consonant drop/add,24,0,0.1139,0.0,0.5431,1.0,1.0
+m <-> mo,start,vowel drop/add,86,2,0.408,0.6775,1.0451,0.3435,1.0
+m <-> mp,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+m <-> mu,middle,vowel drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+m <-> muh,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+m <-> my,middle,vowel drop/add,98,0,0.465,0.0,-1.4643,0.6487,1.0
+m <-> my,start,vowel drop/add,152,0,0.7212,0.0,-2.0949,0.2807,1.0
+m <-> mya,middle,vowel drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+m <-> n,middle,consonant swap,54,2,0.2562,0.6775,1.7115,0.1811,1.0
+m <-> n,end,consonant swap,166,0,0.7876,0.0,-2.2216,0.1807,1.0
+m <-> nj,end,consonant swap,30,0,0.1423,0.0,0.227,1.0,1.0
+m <-> nt,end,consonant swap,11,0,0.0522,0.0,1.6342,1.0,1.0
+m <-> o,middle,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+m <-> sh,middle,consonant swap,21,0,0.0996,0.0,0.7315,1.0,1.0
+m <-> t,middle,consonant swap,135,0,0.6405,0.0,-1.9244,0.2708,1.0
+m <-> w,middle,consonant swap,28,0,0.1329,0.0,0.3249,1.0,1.0
+m <-> y,middle,consonant drop/add,100,0,0.4745,0.0,-1.4933,0.6514,1.0
+ma <-> o,middle,other,49,0,0.2325,0.0,-0.4716,1.0,1.0
+ma <-> to,middle,other,81,0,0.3843,0.0,-1.1909,0.6322,1.0
+ma <-> wo,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+ma <-> yo,end,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+ma <-> yo,middle,other,18,0,0.0854,0.0,0.9483,1.0,1.0
+mo <-> wa,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+mo <-> ya,middle,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+mo <-> ya,end,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+n <-> naa,middle,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+n <-> nai,middle,vowel drop/add,15,0,0.0712,0.0,1.2036,1.0,1.0
+n <-> nay,middle,vowel drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+n <-> ne,start,vowel drop/add,156,0,0.7402,0.0,-2.1322,0.2847,1.0
+n <-> nga,middle,other,93,0,0.4413,0.0,-1.3891,0.6426,1.0
+n <-> ngh,middle,consonant drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+n <-> ngo,middle,other,124,0,0.5883,0.0,-1.8022,0.4237,1.0
+n <-> nh,middle,h drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+n <-> nj,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+n <-> nk,middle,consonant drop/add,21,0,0.0996,0.0,0.7315,1.0,1.0
+n <-> nn,middle,consonant drop/add,441,5,2.0924,1.6938,-0.1691,0.8385,1.0
+n <-> no,start,vowel drop/add,29,0,0.1376,0.0,0.2751,1.0,1.0
+n <-> no,middle,vowel drop/add,486,3,2.3059,1.0163,-0.9612,0.174,1.0
+n <-> non,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+n <-> ns,middle,consonant drop/add,24,0,0.1139,0.0,0.5431,1.0,1.0
+n <-> nsh,middle,consonant drop/add,40,0,0.1898,0.0,-0.1821,1.0,1.0
+n <-> nt,middle,consonant drop/add,32,0,0.1518,0.0,0.1354,1.0,1.0
+n <-> nu,middle,vowel drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+n <-> ny,start,vowel drop/add,54,0,0.2562,0.0,-0.6104,1.0,1.0
+n <-> o,middle,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+n <-> t,middle,consonant swap,14,0,0.0664,0.0,1.2998,1.0,1.0
+n <-> w,middle,consonant swap,34,1,0.1613,0.3388,1.6342,0.3854,1.0
+n <-> ya,middle,consonant drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+na <-> y,middle,other,29,0,0.1376,0.0,0.2751,1.0,1.0
+na <-> yo,end,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+na <-> yo,middle,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+nj <-> z,middle,consonant swap,10,0,0.0474,0.0,1.7655,1.0,1.0
+no <-> ya,middle,other,31,0,0.1471,0.0,0.1805,1.0,1.0
+no <-> ya,end,other,31,0,0.1471,0.0,0.1805,1.0,1.0
+o <-> oa,middle,vowel drop/add,192,3,0.911,1.0163,0.3764,0.7536,1.0
+o <-> ob,middle,consonant drop/add,22,0,0.1044,0.0,0.6659,1.0,1.0
+o <-> oba,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+o <-> oc,middle,consonant drop/add,66,0,0.3131,0.0,-0.8975,1.0,1.0
+o <-> od,middle,consonant drop/add,55,0,0.261,0.0,-0.6366,1.0,1.0
+o <-> oe,middle,vowel drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+o <-> og,middle,consonant drop/add,24,0,0.1139,0.0,0.5431,1.0,1.0
+o <-> oga,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+o <-> oh,middle,h drop/add,117,0,0.5551,0.0,-1.7187,0.4164,1.0
+o <-> oha,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+o <-> oj,middle,consonant drop/add,21,0,0.0996,0.0,0.7315,1.0,1.0
+o <-> oja,middle,other,26,0,0.1234,0.0,0.4299,1.0,1.0
+o <-> ok,middle,consonant drop/add,90,0,0.427,0.0,-1.3421,0.6394,1.0
+o <-> oka,middle,other,26,0,0.1234,0.0,0.4299,1.0,1.0
+o <-> ol,middle,consonant drop/add,70,2,0.3321,0.6775,1.3402,0.2622,1.0
+o <-> om,middle,consonant drop/add,116,2,0.5504,0.6775,0.6155,0.6798,1.0
+o <-> on,middle,consonant drop/add,123,2,0.5836,0.6775,0.5313,0.6923,1.0
+o <-> on,start,consonant drop/add,22,1,0.1044,0.3388,2.2509,0.2738,1.0
+o <-> oo,start,vowel length,121,0,0.5741,0.0,-1.767,0.4203,1.0
+o <-> ooa,middle,vowel drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+o <-> oom,middle,other,48,0,0.2277,0.0,-0.4421,1.0,1.0
+o <-> oon,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+o <-> oow,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+o <-> op,start,consonant drop/add,38,0,0.1803,0.0,-0.109,1.0,1.0
+o <-> op,middle,consonant drop/add,66,0,0.3131,0.0,-0.8975,1.0,1.0
+o <-> opa,middle,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+o <-> or,start,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+o <-> or,middle,consonant drop/add,91,0,0.4318,0.0,-1.3579,0.6405,1.0
+o <-> osa,middle,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+o <-> osh,middle,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+o <-> ot,middle,consonant drop/add,98,0,0.465,0.0,-1.4643,0.6487,1.0
+o <-> ota,middle,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+o <-> ou,middle,vowel drop/add,182,4,0.8635,1.355,0.816,0.3318,1.0
+o <-> ov,middle,consonant drop/add,20,0,0.0949,0.0,0.8002,1.0,1.0
+o <-> ova,middle,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+o <-> owa,middle,other,14,1,0.0664,0.3388,2.8848,0.1883,1.0
+o <-> oya,middle,vowel drop/add,57,0,0.2704,0.0,-0.6877,1.0,1.0
+o <-> p,middle,consonant drop/add,33,0,0.1566,0.0,0.0917,1.0,1.0
+o <-> pa,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+o <-> pu,middle,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+o <-> r,middle,consonant drop/add,26,0,0.1234,0.0,0.4299,1.0,1.0
+o <-> ra,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+o <-> s,middle,consonant drop/add,34,0,0.1613,0.0,0.0493,1.0,1.0
+o <-> sa,middle,other,41,0,0.1945,0.0,-0.2173,1.0,1.0
+o <-> t,middle,consonant drop/add,28,0,0.1329,0.0,0.3249,1.0,1.0
+o <-> ta,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+o <-> v,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+o <-> wa,middle,other,179,0,0.8493,0.0,-2.3301,0.1865,1.0
+o <-> y,middle,vowel swap,49,1,0.2325,0.3388,1.1134,0.5012,1.0
+o <-> ya,end,vowel swap,86,0,0.408,0.0,-1.2768,0.6358,1.0
+o <-> z,middle,consonant drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+obh <-> v,middle,consonant drop/add,33,0,0.1566,0.0,0.0917,1.0,1.0
+oj <-> z,middle,consonant drop/add,38,0,0.1803,0.0,-0.109,1.0,1.0
+ok <-> q,middle,consonant drop/add,57,0,0.2704,0.0,-0.6877,1.0,1.0
+oo <-> su,middle,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+oo <-> ul,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+oo <-> un,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+oo <-> uu,middle,vowel swap,29,0,0.1376,0.0,0.2751,1.0,1.0
+oo <-> yu,middle,vowel swap,14,0,0.0664,0.0,1.2998,1.0,1.0
+oom <-> u,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+oon <-> u,middle,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+ov <-> w,middle,consonant drop/add,18,0,0.0854,0.0,0.9483,1.0,1.0
+ow <-> v,middle,consonant drop/add,26,0,0.1234,0.0,0.4299,1.0,1.0
+oy <-> v,middle,consonant drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+p <-> pe,start,vowel drop/add,84,0,0.3986,0.0,-1.2431,0.6342,1.0
+p <-> pe,middle,vowel drop/add,87,0,0.4128,0.0,-1.2934,0.6366,1.0
+p <-> pee,middle,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+p <-> ph,start,h drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+p <-> ph,middle,h drop/add,23,0,0.1091,0.0,0.6032,1.0,1.0
+p <-> pi,start,vowel drop/add,48,0,0.2277,0.0,-0.4421,1.0,1.0
+p <-> pi,middle,vowel drop/add,85,0,0.4033,0.0,-1.2601,0.6349,1.0
+p <-> pl,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+p <-> pn,start,consonant drop/add,51,0,0.242,0.0,-0.5287,1.0,1.0
+p <-> po,start,vowel drop/add,138,0,0.6548,0.0,-1.956,0.2716,1.0
+p <-> poj,middle,other,24,0,0.1139,0.0,0.5431,1.0,1.0
+p <-> por,middle,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+p <-> pp,middle,consonant drop/add,60,1,0.2847,0.3388,0.8239,0.572,1.0
+p <-> ppi,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+p <-> py,start,vowel drop/add,153,0,0.7259,0.0,-2.1043,0.2816,1.0
+p <-> py,middle,vowel drop/add,91,0,0.4318,0.0,-1.3579,0.6405,1.0
+p <-> y,middle,consonant drop/add,73,0,0.3464,0.0,-1.0419,0.6295,1.0
+pa <-> yo,middle,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+pa <-> yo,end,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+ph <-> sf,middle,consonant swap,15,0,0.0712,0.0,1.2036,1.0,1.0
+ph <-> wf,middle,consonant swap,13,0,0.0617,0.0,1.4029,1.0,1.0
+po <-> ya,end,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+po <-> ya,middle,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+q <-> qa,start,vowel drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+q <-> qa,middle,vowel drop/add,31,0,0.1471,0.0,0.1805,1.0,1.0
+q <-> qy,start,vowel drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+qs <-> x,middle,consonant swap,18,0,0.0854,0.0,0.9483,1.0,1.0
+qsa <-> x,middle,consonant drop/add,23,0,0.1091,0.0,0.6032,1.0,1.0
+r <-> ra,start,vowel drop/add,144,0,0.6832,0.0,-2.0171,0.2744,1.0
+r <-> raa,middle,vowel drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+r <-> rae,middle,vowel drop/add,25,0,0.1186,0.0,0.4854,1.0,1.0
+r <-> rag,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+r <-> rah,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+r <-> rap,middle,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+r <-> rat,middle,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+r <-> rav,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+r <-> ray,middle,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+r <-> rb,middle,consonant drop/add,15,0,0.0712,0.0,1.2036,1.0,1.0
+r <-> rc,middle,consonant drop/add,21,0,0.0996,0.0,0.7315,1.0,1.0
+r <-> re,middle,vowel drop/add,371,7,1.7603,2.3713,0.5275,0.3753,1.0
+r <-> re,start,vowel drop/add,199,1,0.9442,0.3388,-0.8975,0.5346,1.0
+r <-> ree,middle,vowel drop/add,22,0,0.1044,0.0,0.6659,1.0,1.0
+r <-> reesh,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+r <-> rej,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+r <-> res,middle,other,26,0,0.1234,0.0,0.4299,1.0,1.0
+r <-> resh,middle,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+r <-> reshh,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+r <-> ret,middle,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+r <-> rh,start,h drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+r <-> ri,middle,vowel drop/add,190,1,0.9015,0.3388,-0.8309,0.5296,1.0
+r <-> rid,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+r <-> rk,middle,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+r <-> rn,middle,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+r <-> ro,start,vowel drop/add,102,0,0.484,0.0,-1.5217,0.4096,1.0
+r <-> rob,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+r <-> roh,middle,other,46,0,0.2183,0.0,-0.3814,1.0,1.0
+r <-> rok,middle,other,26,0,0.1234,0.0,0.4299,1.0,1.0
+r <-> ron,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+r <-> rop,middle,other,65,0,0.3084,0.0,-0.8756,1.0,1.0
+r <-> ropoj,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+r <-> ros,middle,other,25,0,0.1186,0.0,0.4854,1.0,1.0
+r <-> rot,middle,other,16,0,0.0759,0.0,1.1134,1.0,1.0
+r <-> rov,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+r <-> rr,middle,consonant drop/add,372,3,1.765,1.0163,-0.576,0.502,1.0
+r <-> rro,middle,other,22,0,0.1044,0.0,0.6659,1.0,1.0
+r <-> ry,middle,vowel drop/add,178,0,0.8446,0.0,-2.322,0.1859,1.0
+r <-> rya,middle,vowel drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+r <-> t,middle,consonant swap,22,0,0.1044,0.0,0.6659,1.0,1.0
+r <-> y,end,consonant drop/add,48,0,0.2277,0.0,-0.4421,1.0,1.0
+ri <-> u,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+s <-> sa,start,vowel drop/add,607,5,2.88,1.6938,-0.6295,0.2965,1.0
+s <-> sb,middle,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+s <-> sc,start,consonant drop/add,34,0,0.1613,0.0,0.0493,1.0,1.0
+s <-> se,start,vowel drop/add,175,0,0.8303,0.0,-2.2975,0.1841,1.0
+s <-> se,middle,vowel drop/add,66,1,0.3131,0.3388,0.6875,0.6063,1.0
+s <-> sha,middle,other,292,1,1.3854,0.3388,-1.4495,0.2006,1.0
+s <-> she,start,other,37,0,0.1756,0.0,-0.071,1.0,1.0
+s <-> she,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+s <-> shi,start,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+s <-> shi,middle,other,61,0,0.2894,0.0,-0.7847,1.0,1.0
+s <-> sho,start,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+s <-> shp,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+s <-> shsh,middle,consonant drop/add,84,0,0.3986,0.0,-1.2431,0.6342,1.0
+s <-> sht,middle,consonant drop/add,77,0,0.3653,0.0,-1.1183,0.6304,1.0
+s <-> shu,start,other,34,0,0.1613,0.0,0.0493,1.0,1.0
+s <-> shu,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+s <-> shw,middle,consonant drop/add,19,0,0.0901,0.0,0.8724,1.0,1.0
+s <-> shy,start,other,42,0,0.1993,0.0,-0.2516,1.0,1.0
+s <-> shy,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+s <-> si,start,vowel drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+s <-> si,middle,vowel drop/add,89,0,0.4223,0.0,-1.326,0.6385,1.0
+s <-> sis,start,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+s <-> sl,middle,consonant drop/add,14,1,0.0664,0.3388,2.8848,0.1883,1.0
+s <-> sm,start,consonant drop/add,58,0,0.2752,0.0,-0.7126,1.0,1.0
+s <-> so,middle,vowel drop/add,118,3,0.5599,1.0163,1.0764,0.2346,1.0
+s <-> song,start,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+s <-> sov,middle,other,12,0,0.0569,0.0,1.5139,1.0,1.0
+s <-> sp,start,consonant drop/add,13,0,0.0617,0.0,1.4029,1.0,1.0
+s <-> sp,middle,consonant drop/add,78,0,0.3701,0.0,-1.1368,0.6308,1.0
+s <-> spo,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+s <-> ss,middle,consonant drop/add,580,7,2.7519,2.3713,-0.1165,0.8594,1.0
+s <-> ssi,middle,other,24,0,0.1139,0.0,0.5431,1.0,1.0
+s <-> sso,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+s <-> ssp,middle,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+s <-> st,middle,consonant drop/add,92,0,0.4365,0.0,-1.3736,0.6415,1.0
+s <-> sw,middle,consonant drop/add,108,0,0.5124,0.0,-1.6038,0.4107,1.0
+s <-> sw,start,consonant drop/add,66,0,0.3131,0.0,-0.8975,1.0,1.0
+s <-> swa,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+s <-> sy,start,vowel drop/add,59,0,0.2799,0.0,-0.737,1.0,1.0
+s <-> sy,middle,vowel drop/add,60,0,0.2847,0.0,-0.7611,1.0,1.0
+s <-> t,middle,consonant swap,121,2,0.5741,0.6775,0.5549,0.6886,1.0
+s <-> ti,middle,consonant drop/add,53,0,0.2515,0.0,-0.5837,1.0,1.0
+s <-> w,middle,consonant swap,107,2,0.5077,0.6775,0.7315,0.6647,1.0
+s <-> y,middle,consonant drop/add,95,0,0.4507,0.0,-1.4196,0.645,1.0
+s <-> yk,middle,consonant drop/add,25,0,0.1186,0.0,0.4854,1.0,1.0
+s <-> z,middle,consonant swap,65,0,0.3084,0.0,-0.8756,1.0,1.0
+sa <-> tio,middle,other,52,0,0.2467,0.0,-0.5565,1.0,1.0
+se <-> y,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+sh <-> t,middle,consonant swap,84,0,0.3986,0.0,-1.2431,0.6342,1.0
+sh <-> ti,middle,consonant drop/add,49,0,0.2325,0.0,-0.4716,1.0,1.0
+sh <-> w,middle,consonant swap,156,1,0.7402,0.3388,-0.5473,0.7294,1.0
+sh <-> y,middle,consonant drop/add,61,0,0.2894,0.0,-0.7847,1.0,1.0
+sh <-> z,middle,consonant swap,14,0,0.0664,0.0,1.2998,1.0,1.0
+sha <-> tio,middle,other,44,0,0.2088,0.0,-0.3179,1.0,1.0
+sha <-> yo,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+shh <-> t,middle,consonant swap,27,0,0.1281,0.0,0.3764,1.0,1.0
+shha <-> tio,middle,other,17,0,0.0807,0.0,1.0285,1.0,1.0
+sho <-> wa,middle,other,47,0,0.223,0.0,-0.4121,1.0,1.0
+sho <-> ya,middle,other,23,0,0.1091,0.0,0.6032,1.0,1.0
+so <-> wa,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+so <-> ya,middle,other,19,0,0.0901,0.0,0.8724,1.0,1.0
+t <-> ta,start,vowel drop/add,509,7,2.415,2.3713,0.0717,1.0,1.0
+t <-> taa,start,vowel drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+t <-> tag,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+t <-> tat,middle,other,33,0,0.1566,0.0,0.0917,1.0,1.0
+t <-> te,middle,vowel drop/add,338,2,1.6037,0.6775,-0.9233,0.3441,1.0
+t <-> tee,middle,vowel drop/add,23,0,0.1091,0.0,0.6032,1.0,1.0
+t <-> tees,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+t <-> teesh,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+t <-> tem,middle,other,27,0,0.1281,0.0,0.3764,1.0,1.0
+t <-> tes,middle,other,57,0,0.2704,0.0,-0.6877,1.0,1.0
+t <-> tesh,middle,other,53,0,0.2515,0.0,-0.5837,1.0,1.0
+t <-> teshh,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+t <-> tet,middle,other,18,0,0.0854,0.0,0.9483,1.0,1.0
+t <-> ti,middle,vowel drop/add,54,1,0.2562,0.3388,0.9746,0.5347,1.0
+t <-> tick,middle,other,10,0,0.0474,0.0,1.7655,1.0,1.0
+t <-> tit,middle,other,13,0,0.0617,0.0,1.4029,1.0,1.0
+t <-> tl,middle,consonant drop/add,19,0,0.0901,0.0,0.8724,1.0,1.0
+t <-> tor,start,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+t <-> tor,middle,other,14,0,0.0664,0.0,1.2998,1.0,1.0
+t <-> tot,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+t <-> tr,middle,consonant drop/add,115,1,0.5456,0.3388,-0.109,1.0,1.0
+t <-> tr,start,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+t <-> tt,start,consonant drop/add,44,0,0.2088,0.0,-0.3179,1.0,1.0
+t <-> tu,middle,vowel drop/add,33,0,0.1566,0.0,0.0917,1.0,1.0
+t <-> tw,start,consonant drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+t <-> tw,middle,consonant drop/add,131,0,0.6216,0.0,-1.8811,0.2704,1.0
+t <-> ty,start,vowel drop/add,65,0,0.3084,0.0,-0.8756,1.0,1.0
+t <-> v,middle,consonant swap,15,0,0.0712,0.0,1.2036,1.0,1.0
+t <-> ya,middle,consonant drop/add,19,0,0.0901,0.0,0.8724,1.0,1.0
+ta <-> wo,middle,other,11,0,0.0522,0.0,1.6342,1.0,1.0
+ta <-> wo,end,other,38,0,0.1803,0.0,-0.109,1.0,1.0
+ta <-> yo,middle,other,41,0,0.1945,0.0,-0.2173,1.0,1.0
+ta <-> yo,end,other,20,0,0.0949,0.0,0.8002,1.0,1.0
+to <-> wa,end,other,70,0,0.3321,0.0,-0.9818,1.0,1.0
+to <-> wa,middle,other,51,0,0.242,0.0,-0.5287,1.0,1.0
+to <-> ya,middle,other,65,0,0.3084,0.0,-0.8756,1.0,1.0
+to <-> ya,end,other,40,0,0.1898,0.0,-0.1821,1.0,1.0
+u <-> ua,middle,vowel drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+u <-> uc,middle,consonant drop/add,17,0,0.0807,0.0,1.0285,1.0,1.0
+u <-> ud,start,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+u <-> ud,middle,consonant drop/add,20,0,0.0949,0.0,0.8002,1.0,1.0
+u <-> ue,middle,vowel drop/add,29,0,0.1376,0.0,0.2751,1.0,1.0
+u <-> uh,middle,h drop/add,19,0,0.0901,0.0,0.8724,1.0,1.0
+u <-> uk,middle,consonant drop/add,30,0,0.1423,0.0,0.227,1.0,1.0
+u <-> ul,middle,consonant drop/add,22,0,0.1044,0.0,0.6659,1.0,1.0
+u <-> un,middle,consonant drop/add,134,0,0.6358,0.0,-1.9137,0.2706,1.0
+u <-> us,middle,consonant drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+u <-> ut,middle,consonant drop/add,51,0,0.242,0.0,-0.5287,1.0,1.0
+u <-> uu,start,vowel length,12,0,0.0569,0.0,1.5139,1.0,1.0
+u <-> uu,middle,vowel length,114,0,0.5409,0.0,-1.6814,0.414,1.0
+u <-> uy,middle,vowel drop/add,75,1,0.3558,0.3388,0.5043,1.0,1.0
+u <-> v,middle,consonant drop/add,23,0,0.1091,0.0,0.6032,1.0,1.0
+u <-> wo,middle,other,15,0,0.0712,0.0,1.2036,1.0,1.0
+u <-> ya,middle,vowel swap,101,0,0.4792,0.0,-1.5076,0.6528,1.0
+u <-> yu,start,vowel drop/add,16,0,0.0759,0.0,1.1134,1.0,1.0
+v <-> va,middle,vowel drop/add,19,0,0.0901,0.0,0.8724,1.0,1.0
+v <-> ve,start,vowel drop/add,17,1,0.0807,0.3388,2.6135,0.2215,1.0
+v <-> ve,middle,vowel drop/add,40,0,0.1898,0.0,-0.1821,1.0,1.0
+v <-> vi,middle,vowel drop/add,29,0,0.1376,0.0,0.2751,1.0,1.0
+v <-> vo,start,vowel drop/add,12,0,0.0569,0.0,1.5139,1.0,1.0
+v <-> vv,start,consonant drop/add,29,0,0.1376,0.0,0.2751,1.0,1.0
+v <-> vy,middle,vowel drop/add,15,0,0.0712,0.0,1.2036,1.0,1.0
+v <-> w,end,consonant swap,49,0,0.2325,0.0,-0.4716,1.0,1.0
+v <-> we,middle,consonant drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+v <-> y,middle,consonant drop/add,30,0,0.1423,0.0,0.227,1.0,1.0
+va <-> we,middle,other,46,0,0.2183,0.0,-0.3814,1.0,1.0
+ve <-> w,middle,consonant drop/add,19,0,0.0901,0.0,0.8724,1.0,1.0
+ve <-> wa,middle,other,21,0,0.0996,0.0,0.7315,1.0,1.0
+w <-> wa,middle,vowel drop/add,40,0,0.1898,0.0,-0.1821,1.0,1.0
+w <-> wo,middle,vowel drop/add,28,0,0.1329,0.0,0.3249,1.0,1.0
+y <-> yi,middle,vowel drop/add,31,1,0.1471,0.3388,1.7655,0.3593,1.0
+y <-> yo,middle,vowel drop/add,40,1,0.1898,0.3388,1.4029,0.4347,1.0
+y <-> z,middle,consonant drop/add,102,0,0.484,0.0,-1.5217,0.4096,1.0
+z <-> za,start,vowel drop/add,21,0,0.0996,0.0,0.7315,1.0,1.0
+z <-> za,middle,vowel drop/add,19,0,0.0901,0.0,0.8724,1.0,1.0
+z <-> ze,middle,vowel drop/add,10,0,0.0474,0.0,1.7655,1.0,1.0
+z <-> zo,middle,vowel drop/add,11,0,0.0522,0.0,1.6342,1.0,1.0
+z <-> zo,start,vowel drop/add,14,0,0.0664,0.0,1.2998,1.0,1.0
+z <-> zz,start,consonant drop/add,50,0,0.2372,0.0,-0.5004,1.0,1.0

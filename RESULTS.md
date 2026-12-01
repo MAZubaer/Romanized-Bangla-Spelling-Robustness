@@ -265,6 +265,31 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
   at matched thresholds: BiLSTM 0.646 -> 0.642, XLM-R 0.664 -> 0.656. *Source:* 04 §12.6,
   `targeted_aug_bootstrap_matched.csv`, `targeted_aug_comparison_matched.csv`. *Status:* draft.
 
+### Section 13: Romanization habits, Dakshina vs BanTH (notebook 04)
+Differences below may reflect region (Indian vs Bangladeshi), writing style (careful vs
+social media) or both; they cannot be separated with these data (see C11).
+- **F13.1 Many habits differ:** with the same pair filter for both sources (210,763 Dakshina and
+  2,952 BanTH same-word pairs), 1,603 spelling alternations (direction ignored) were tested with
+  Fisher exact tests; 134 differ at FDR 5% (Benjamini-Hochberg): 89 more common in BanTH, 45 in
+  Dakshina. *Source:* 04 §13.1-13.2, `romanization_habits.csv`. *Status:* draft (2026-12-01).
+- **F13.2 Dakshina marks vowel length and alternates a/o far more:** pairs with a vowel-length
+  change 20.7% vs 2.2% (q < 0.001); ee <-> i (middle) 67.3 vs 1.4 per 1,000 pairs; oo <-> u 35.8
+  vs 0.7; a <-> o (middle) 259.2 vs 32.2. *Source:* 04 §13.2, `romanization_types.csv`,
+  `romanization_habits.csv`. *Status:* draft (2026-12-01).
+- **F13.3 BanTH writers use habits that Dakshina lacks or rarely shows:** ch <-> s (middle, as in
+  kichu / kisu) 16.6 vs 0.1 per 1,000 pairs; o <-> u (middle) 36.2 vs 3.0; c <-> ch (middle) 30.8
+  vs 5.2; k <-> kh at the start (khub / kub) 4.1 vs 0 (Dakshina always writes kh at the start; the
+  Dakshina rules contain no k <-> kh rule there, so our rules noise never produces it); all q < 0.001.
+  *Source:* 04 §13.2, `romanization_habits.csv`. *Status:* draft (2026-12-01).
+- **F13.4 Not a vocabulary effect:** on the 457 Bangla words found in both sources, 71 of 89
+  alternations still differ (FDR 5%) and 51 of the 53 alternations significant in both analyses
+  keep the same direction. *Source:* 04 §13.3, `romanization_habits_shared_words.csv`.
+  *Status:* draft (2026-12-01).
+- **F13.5 Link to our noise:** the Dakshina rules over-use vowel length and a/o alternation and
+  miss common BanTH habits, which fits why only 42.9% of rule spellings occur in BanTH train (F7.4)
+  and why some multi-change forms look odd (F11.2). *Source:* F13.2-F13.3, F7.4, F11.2.
+  *Status:* draft (2026-12-01).
+
 ---
 
 ## 3. Superseded findings
@@ -330,7 +355,8 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
   from Dakshina instead of BanTH; threshold matching for multi-change noise; model-vs-model tests
   for augmented models. (Done: equal word counts, odd forms, gain by spelling source, threshold
   matching on targeted noise; F12.5-F12.8.)
-- **Step 7:** Indian (Dakshina) vs Bangladeshi (BanTH) romanization habits.
+- **Step 7 follow-up (open):** whether BanTH-weighted rules (F13.3) would give more realistic noise;
+  whether region or writing style drives the differences (needs a careful-style Bangladeshi source).
 - **Phase 2b:** robustness methods M0 (ensemble), M1 (phonetic key), M5 (subword regularization),
   M4 (consistency training), M10 (combined, if justified); shared evaluation in `src/method_eval.py`.
 - **Phase 3:** TB-OLID, cross-dataset test, Romanized-pretrained encoder, LLM check.
@@ -425,6 +451,11 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
 - `sensitivity_no_odd_targeted.csv`, `sensitivity_no_odd_targeted_pairs.csv`: targeted - control gaps and model gaps without odd forms.
 - `sensitivity_aug_gain_by_source.csv`: augmentation gain on targeted noise, attested-only vs multi-change-only comments.
 
+**Romanization habits (04 §13)**
+- `romanization_habits.csv`: per spelling alternation, pairs and rate per 1,000 pairs in Dakshina and BanTH, log2 ratio, Fisher p and BH q.
+- `romanization_types.csv`: share of pairs per rule type in each source, with Fisher p and BH q.
+- `romanization_habits_shared_words.csv`: the same test on Bangla words found in both sources.
+
 **Figures (`results/figures/`)**
 - `class_balance.png`, `text_length_distribution.png`, `top30_words_per_class.png`: data exploration (01 §2).
 - `confusion_tfidf_test.png`, `confusion_bilstm_test.png`, `confusion_xlmr_test.png`: test confusion matrices (01 §4-6).
@@ -434,6 +465,7 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
 - `aug_summary.png`: macro-F1 drop, original vs augmented (03 §9.3).
 - `edit_distance_comparison.png`: letters changed per word, real vs ours (04 §10).
 - `multi_edit_distance_match.png`: real target vs multi-change vs single rules (04 §11).
+- `romanization_habits.png`: alternations most typical of BanTH vs Dakshina (04 §13).
 
 Not tracked (gitignored): files with comment text (`bilstm_val_errors.csv`, `char_types_train.csv`,
 `label_check_sample.csv`, `results/human/`), prediction caches (`noisy_predictions*.csv`,
