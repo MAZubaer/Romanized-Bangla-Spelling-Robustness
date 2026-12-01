@@ -1,0 +1,4 @@
+noise,changed words,% odd forms,% pass same-word check,% new spelling seen in train,mean,distance_to_real
+rules (single),22489,6.256,98.488,43.555,1.1,0.371
+multi-change,22489,10.405,99.969,31.402,1.58,0.016
+calibrated,22478,0.0,99.92,36.823,1.58,0.014

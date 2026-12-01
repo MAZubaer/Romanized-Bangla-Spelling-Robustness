@@ -135,12 +135,14 @@ def respell(word, rules, rng):
     return word[:i] + new + word[i + len(old):], kind
 
 
-def multi_respell(word, rules, rng, k_weights, attempts=10):
+def multi_respell(word, rules, rng, k_weights, attempts=10, reject=None):
     """Re-spell a word with as many letter changes as real users make. A target number of changed
     letters k is drawn from k_weights ({k: share}, measured from real spelling pairs); rules are
     applied one after another until the word differs by k letters (edit distance). The result must
     still look like the same word (same_word_shape() without the one-kind check). If no try hits k
-    exactly, the closest valid result is used; if none is valid, a single rule is applied."""
+    exactly, the closest valid result is used; if none is valid, a single rule is applied.
+    reject: optional function (word, new_word) -> True to refuse a result (e.g. odd forms); then the
+    fallback is a single rule that is not refused, else the word stays unchanged."""
     target = rng.choices(list(k_weights), weights=list(k_weights.values()))[0]
     best, best_gap = None, None
     for _ in range(attempts):
@@ -152,7 +154,7 @@ def multi_respell(word, rules, rng, k_weights, attempts=10):
             new, kinds = candidate, kinds + [kind]
             if edit_distance(word, new) >= target:
                 break
-        if new == word or not same_word_shape(word, new, one_type=False):
+        if new == word or not same_word_shape(word, new, one_type=False) or (reject is not None and reject(word, new)):
             continue
         gap = abs(edit_distance(word, new) - target)
         result = (new, kinds[0] if len(set(kinds)) == 1 else "mixed")
@@ -160,7 +162,15 @@ def multi_respell(word, rules, rng, k_weights, attempts=10):
             return result
         if best is None or gap < best_gap:
             best, best_gap = result, gap
-    return best if best is not None else respell(word, rules, rng)
+    if best is not None:
+        return best
+    if reject is None:
+        return respell(word, rules, rng)
+    for _ in range(attempts):
+        new, kind = respell(word, rules, rng)
+        if kind is not None and new != word and not reject(word, new):
+            return new, kind
+    return word, None
 
 
 def random_edit(word, rng):
@@ -339,7 +349,10 @@ def _variant_dict(variants):
     return {w: (list(g["variant"]), list(g["count"])) for w, g in variants.groupby("word")}
 
 
-def _edit_fn(kind, rules=None, variants=None, types=None, k_weights=None):
+def _edit_fn(kind, rules=None, variants=None, types=None, k_weights=None, reject=None):
+    if kind == "calibrated":  # TESTING ONLY: never use this generator to train a model
+        rule_list = _rule_list(rules, types)
+        return lambda w, rng: multi_respell(w, rule_list, rng, k_weights, reject=reject)
     if kind == "targeted":
         rule_list, variant_dict = _rule_list(rules, types), _variant_dict(variants)
         return lambda w, rng: (attested_edit(w, variant_dict, rng) if w in variant_dict
@@ -374,17 +387,24 @@ def perturb_multi(text, rate, seed, rules, k_weights, skip_words=None):
     return _edit_words(text, rate, seed, _edit_fn("rules_multi", rules=rules, k_weights=k_weights), skip_words)
 
 
+def perturb_calibrated(text, rate, seed, rules, k_weights, reject, skip_words=None):
+    """TESTING ONLY. Same words as perturb(), re-spelled by the calibrated generator: multi-change with
+    BanTH-calibrated rules (rules), a realistic number of letter changes (k_weights) and odd forms
+    refused (reject). Never use this generator to make training data."""
+    return _edit_words(text, rate, seed, _edit_fn("calibrated", rules=rules, k_weights=k_weights, reject=reject), skip_words)
+
+
 def random_noise(text, rate, seed, skip_words=None):
     """Same words as perturb(), changed by one random letter edit (control)."""
     return _edit_words(text, rate, seed, random_edit, skip_words)
 
 
 def perturb_dataset(df, text_col, rate, seed, kind, rules=None, variants=None, skip_words=None,
-                    types=None, positions=None, k_weights=None):
+                    types=None, positions=None, k_weights=None, reject=None):
     """Perturb every comment of a split with kind = 'rules', 'rules_multi' (needs k_weights), 'attested' or 'random'.
     Each comment gets its own seed (seed-row). Returns (new DataFrame, log of all changes).
     positions: optional {comment id: word numbers} -> change exactly those words (matched sets)."""
-    edit_fn = _edit_fn(kind, rules, variants, types, k_weights)
+    edit_fn = _edit_fn(kind, rules, variants, types, k_weights, reject)
     texts, log = [], []
     for row, (cid, text) in enumerate(zip(df["id"], df[text_col])):
         chosen = None if positions is None else positions.get(cid, set())
@@ -421,3 +441,20 @@ def targeted_dataset(df, text_col, targets, rate, seed, rules, variants, k_weigh
     out[text_col] = texts
     out["n_changed"] = out["id"].map(pd.Series([c["id"] for c in log]).value_counts()).fillna(0).astype(int)
     return out, pd.DataFrame(log, columns=["id", "position", "word", "new_word", "type"])
+
+
+def rules_from_pairs(pairs):
+    """Directed rules (old, new, position) with count, chance and prob = count / chance, measured on
+    a table of spelling pairs (columns word, variant), using both directions of every pair (the same
+    counting as extract_rules(), for pairs that were already chosen)."""
+    counts, sources = Counter(), Counter()
+    for a, b in zip(pairs["word"], pairs["variant"]):
+        for x, y in [(a, b), (b, a)]:
+            sources[x] += 1
+            counts.update(set(word_edits(x, y)))
+    words, weights = pd.Series(list(sources)), pd.Series(list(sources.values()))
+    rows = [(o, n, p, c, weights[has_spot(words, o, p)].sum()) for (o, n, p), c in counts.items()]
+    table = pd.DataFrame(rows, columns=["old", "new", "position", "count", "chance"])
+    table["prob"] = (table["count"] / table["chance"]).round(4)
+    table["type"] = [rule_type(o, n) for o, n in zip(table["old"], table["new"])]
+    return table.sort_values(["count", "old", "new", "position"], ascending=[False, True, True, True]).reset_index(drop=True)

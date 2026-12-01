@@ -14,7 +14,7 @@ are in Section 3.)
 
 How to read this file: every number comes from a saved file in `results/` (named under
 *Source*). Notebooks: 01 = `01_model_building`, 02 = `02_spelling_robustness`,
-03 = `03_improvement`, 04 = `04_noise_extensions`. "Drop" = clean score minus noisy score.
+03 = `03_improvement`, 04 = `04_noise_extensions`, 05 = `05_robustness_methods`. "Drop" = clean score minus noisy score.
 Unless stated, values are mean over seeds (3 model seeds for BiLSTM and XLM-R, 3 perturbation
 seeds for noise) and intervals are 95% bootstrap CIs (1,000 resamples of the test set).
 Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
@@ -290,6 +290,31 @@ social media) or both; they cannot be separated with these data (see C11).
   and why some multi-change forms look odd (F11.2). *Source:* F13.2-F13.3, F7.4, F11.2.
   *Status:* draft (2026-12-01).
 
+### Section 14: Test suite for robustness methods (notebook 05)
+- **F14.1 Calibrated noise (TESTING ONLY):** multi-change noise with the Dakshina rules re-weighted
+  by BanTH train habits (135 of 391 rules, significant alternations from Section 13 only, weight
+  capped at 10x either way) plus 131 directed BanTH-only rules (66 alternations, e.g. k <-> kh,
+  ch <-> s, o <-> oi); odd forms are rejected during generation. *Source:* 05 §14.1,
+  `calib_rules.csv`. *Status:* draft (2026-12-01).
+- **F14.2 Calibrated sets meet the targets:** at 25% (3 seeds), 0.00% odd forms (multi-change
+  10.41%, rules 6.26%); 1.58 letters per word (distance to real 0.014; multi-change 0.016, rules
+  0.371); 99.92% pass the same-word check; 0.05% of chosen words left unchanged; 36.82% of new
+  test spellings occur in train (rules 43.55%, multi-change 31.40%). On train (Section 7.7 method):
+  36.4% vs rules 42.9% and multi-change 31.3%. *Source:* 05 §14.2, `calib_checks.csv`,
+  `calib_realism_train.csv`. *Status:* draft (2026-12-01); caveat C15.
+- **F14.3 One shared evaluation for every model:** `src/method_eval.py` scores any model on 37 sets
+  (clean; random, attested, multi-change, calibrated at 25/50%; targeted and control at 50/100%)
+  and reports macro-F1 drop with 95% CI, hate recall drop, hate precision, flip rate and
+  direction, paired bootstrap vs a reference model and optional threshold matching. Reference
+  results for the original models reproduce earlier sections (e.g. 50% random drop: word 0.053,
+  char 0.026; 100% targeted char vs XLM-R -0.010 [-0.018, -0.002]). *Source:* 05 §14.3,
+  `method_eval_reference_summary.csv`, `method_eval_reference_drops.csv`. *Status:* draft (2026-12-01).
+- **F14.4 Calibrated noise ranks models like multi-change noise:** 50% drop word 0.048
+  [0.038, 0.059], XLM-R 0.038 [0.031, 0.045], BiLSTM 0.030 [0.022, 0.036], char 0.030
+  [0.020, 0.038]; vs XLM-R: BiLSTM -0.008 [-0.016, -0.000], char -0.008 [-0.017, +0.001], word
+  +0.011 [-0.001, +0.022]. *Source:* 05 §14.3, `method_eval_reference_drops.csv`,
+  `method_eval_reference_vs_xlmr.csv`. *Status:* draft (2026-12-01).
+
 ---
 
 ## 3. Superseded findings
@@ -338,6 +363,10 @@ social media) or both; they cannot be separated with these data (see C11).
   reflect region, style or both. Step 7 compares them.
 - **C12 Threshold matching is done for random, attested and targeted noise, not yet for
   multi-change noise**; augmented models reuse the original hyperparameters (not re-tuned).
+- **C15 Calibrated noise is calibrated and checked on the same train data:** its rule weights come
+  from BanTH train habits and its realism (36.4%) is measured on BanTH train words, so that number
+  is optimistic; the odd-form filter does not catch every implausible form (e.g. khub -> kohub,
+  khhub in the 05 §14.1 examples). It is used for testing only, never for training.
 - **C14 Sensitivity checks treat failing comments as unchanged** (clean predictions), which lowers
   the amount of noise and the power of the tests (e.g. 28% of multi-change comment-runs contain an
   odd form); they show the direction of each result, not exact effect sizes.
@@ -358,7 +387,8 @@ social media) or both; they cannot be separated with these data (see C11).
 - **Step 7 follow-up (open):** whether BanTH-weighted rules (F13.3) would give more realistic noise;
   whether region or writing style drives the differences (needs a careful-style Bangladeshi source).
 - **Phase 2b:** robustness methods M0 (ensemble), M1 (phonetic key), M5 (subword regularization),
-  M4 (consistency training), M10 (combined, if justified); shared evaluation in `src/method_eval.py`.
+  M4 (consistency training), M10 (combined, if justified), each scored with `src/method_eval.py`
+  against the reference results of F14.3 (test suite and evaluation done).
 - **Phase 3:** TB-OLID, cross-dataset test, Romanized-pretrained encoder, LLM check.
 - **Target message:** the current draft (header) is to be confirmed after the human realism tests.
 
@@ -456,6 +486,15 @@ social media) or both; they cannot be separated with these data (see C11).
 - `romanization_types.csv`: share of pairs per rule type in each source, with Fisher p and BH q.
 - `romanization_habits_shared_words.csv`: the same test on Bangla words found in both sources.
 
+**Robustness methods (05 §14)**
+- `calib_rules.csv`: calibrated rules (Dakshina rules with BanTH weights + BanTH-only rules); testing only.
+- `calib_checks.csv`: odd forms, same-word check, % seen in train, letters changed, distance to real (25%).
+- `calib_realism_train.csv`: % of new spellings found in BanTH train for rules, multi-change, calibrated.
+- `method_eval_reference_summary.csv`: original models on the whole suite, mean and std of all metrics.
+- `method_eval_reference_drops.csv`: bootstrap 95% CI of each original model's macro-F1 drop.
+- `method_eval_reference_vs_xlmr.csv`: paired bootstrap of drop vs XLM-R for the other original models.
+- `method_comparison.csv`: all Phase 2b results, one row per method, model, noise and rate (originals so far).
+
 **Figures (`results/figures/`)**
 - `class_balance.png`, `text_length_distribution.png`, `top30_words_per_class.png`: data exploration (01 §2).
 - `confusion_tfidf_test.png`, `confusion_bilstm_test.png`, `confusion_xlmr_test.png`: test confusion matrices (01 §4-6).
@@ -469,5 +508,6 @@ social media) or both; they cannot be separated with these data (see C11).
 
 Not tracked (gitignored): files with comment text (`bilstm_val_errors.csv`, `char_types_train.csv`,
 `label_check_sample.csv`, `results/human/`), prediction caches (`noisy_predictions*.csv`,
-`noisy_probabilities.csv`, `noisy_probabilities_targeted.csv`), and `tfidf_word_top_tokens.csv`
+`noisy_probabilities.csv`, `noisy_probabilities_targeted.csv`, `method_eval_predictions.csv`), and
+`tfidf_word_top_tokens.csv`
 (caught by the `*token*` secrets pattern).

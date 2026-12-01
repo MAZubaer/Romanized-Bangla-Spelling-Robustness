@@ -38,10 +38,16 @@ measure how much their performance drops when words are spelled differently
    train comments, and test-time spelling normalization, each followed by the same
    robustness measurement). It reads everything it needs from disk and saves its new
    models as `models/aug_*`.
+4. `notebooks/04_noise_extensions.ipynb`: Sections 10-13 (noise diagnosis, multi-change
+   noise, targeted key-word noise, Dakshina vs BanTH romanization habits).
+5. `notebooks/05_robustness_methods.ipynb`: Section 14 onward (calibrated test sets, the
+   shared evaluation in `src/method_eval.py`, reference results, then robustness methods).
+6. `notebooks/06_generalization.ipynb` (planned): second dataset and other generalization
+   checks; its sections come after notebook 05's.
 
-Run them in the order 01 -> 02 -> 03. Saved models and noisy test sets are loaded if they
-exist, so re-running is fast and nothing is retrained. `notebooks/projectntb1.ipynb` is our
-sandbox for trying new work.
+Run them in the order 01 -> 02 -> 03 -> 04 -> 05 -> 06; each notebook after 01 reads what it
+needs from disk. Saved models and noisy test sets are loaded if they exist, so re-running is
+fast and nothing is retrained. `notebooks/projectntb1.ipynb` is our sandbox for trying new work.
 
 ## Setup
 
@@ -55,7 +61,7 @@ sandbox for trying new work.
 ```
 data/raw/         original downloads, never modified
 data/processed/   cleaned splits; noisy test sets in data/processed/noisy/
-notebooks/        01_model_building, 02_spelling_robustness, 03_improvement, projectntb1 (sandbox)
+notebooks/        01_model_building ... 05_robustness_methods (06_generalization planned), projectntb1 (sandbox)
 src/              shared code: config, preprocessing, perturb, robustness, augment, normalize, metrics, bilstm, xlmr
 results/          result tables (CSV) and figures (PNG)
 models/           saved model weights
