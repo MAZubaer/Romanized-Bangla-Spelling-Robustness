@@ -24,7 +24,8 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
 
 ## 1. Main findings (headline)
 
-1. **Clean test: char TF-IDF and XLM-R tie for best.** Macro-F1 char TF-IDF 0.770 [0.755, 0.784],
+1. **Clean test: char TF-IDF and XLM-R tie for best single model** (the all-four ensemble is more
+   accurate, 0.786; item 7). Macro-F1 char TF-IDF 0.770 [0.755, 0.784],
    XLM-R 0.770 ± 0.004 [0.756, 0.783]; paired difference 0.000 [-0.010, +0.011]. BiLSTM + FastText
    0.754 ± 0.005 [0.741, 0.768]; word TF-IDF 0.746 [0.732, 0.762].
    *Source:* 01 §6.6, `model_comparison_seeds.csv`, `model_pairwise_bootstrap.csv`.
@@ -64,7 +65,16 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
    raises clean macro-F1 (char TF-IDF + XLM-R 0.782, +0.012 [0.006, 0.018] vs XLM-R; all four
    0.786), but each ensemble's drop falls between its members' drops; no ensemble is significantly
    more robust than its best member on two fair noise types, so M0 fails the success rule.
-   *Source:* 05 §15, `m0_clean.csv`, `m0_vs_best_member.csv`, `m0_success.csv`. *Status:* draft.
+   The all-four ensemble is our most accurate classifier (clean macro-F1 0.786), and M0 shows
+   that accuracy and robustness are separate goals: combining models raised accuracy at every
+   noise level without lowering the drop.
+   *Source:* 05 §15, `m0_clean.csv`, `m0_vs_best_member.csv`, `m0_success.csv`. *Status:* confirmed (2026-12-01).
+8. **A phonetic key helps against key-word re-spelling, not general noise (M1, partial).** Merging
+   consonant spellings (K2) makes word TF-IDF and the BiLSTM more accurate (+0.012, +0.011) and more
+   robust to targeted key-word noise (100%: -0.019, -0.015), with no gain on multi-change or calib2
+   noise; dropping vowels (K3) is far more robust but loses accuracy. Only the keyed BiLSTM passes
+   the success rule, narrowly and only with threshold matching. *Source:* 05 §16, `m1_clean.csv`,
+   `m1_vs_original.csv`, `m1_success.csv`. *Status:* draft (XLM-R not yet trained).
 
 ---
 
@@ -346,30 +356,73 @@ social media) or both; they cannot be separated with these data (see C11).
   and 0.4 on word + BiLSTM (0.7825; 0.5 gives 0.7824). Equal weights (0.5) and val threshold matching to each member are
   reported as checks. Saved probabilities reused; only the 18 multi-change, calib and calib2 sets
   were predicted. *Source:* 05 §15.1-15.2, `m0_weights_val.csv`, `m0_thresholds.csv`.
-  *Status:* draft (2026-12-01).
+  *Status:* confirmed (2026-12-01).
 - **F15.2 Ensembles are more accurate on clean test:** macro-F1 all four 0.786 ± 0.003, char +
   XLM-R 0.782 ± 0.004, BiLSTM + XLM-R 0.781 ± 0.002, char + BiLSTM 0.775 ± 0.002; vs the best clean
   member: char + XLM-R +0.012 [0.006, 0.018], BiLSTM + XLM-R +0.010 [0.005, 0.016], all four +0.015
   [0.009, 0.022] (vs XLM-R), char + BiLSTM +0.004 [-0.003, +0.012] (vs char). The clean rule
-  (at most 0.005 lower) holds for every version. *Source:* 05 §15.4, `m0_clean.csv`. *Status:* draft (2026-12-01).
+  (at most 0.005 lower) holds for every version. The all-four ensemble is our most accurate
+  classifier. *Source:* 05 §15.4, `m0_clean.csv`. *Status:* confirmed (2026-12-01).
 - **F15.3 Drops fall between the members' drops:** e.g. random 50% char + XLM-R 0.037 [0.029,
   0.044] vs char 0.026 and XLM-R 0.042; targeted 100% 0.026 [0.018, 0.034] vs char 0.024 and XLM-R
   0.034; calib2 50% 0.029 [0.022, 0.036] vs char 0.029. Ensembles stay about 0.01 macro-F1 above
   their best member at every noise level (point estimates), have higher hate precision and
   slightly fewer flips (random 50%: 9.2-9.6% vs 9.9-11.0% for char, BiLSTM, XLM-R), but hate recall
   drops are similar (targeted 100%: 0.102-0.118 vs char 0.093). *Source:* 05 §15.4,
-  `m0_summary.csv`, `m0_drops.csv`. *Status:* draft (2026-12-01).
+  `m0_summary.csv`, `m0_drops.csv`. *Status:* confirmed (2026-12-01).
 - **F15.4 Not more robust than the best member:** at the val weight and with equal weights, no
   ensemble is significantly more robust than its best member (smallest drop at that setting) on
   any fair noise type; char + XLM-R is significantly less robust than char at random 50% (+0.011
   [0.003, 0.019]). With threshold matching, only targeted 100% passes: BiLSTM + XLM-R -0.007
   [-0.012, -0.003] vs XLM-R, all four -0.007 [-0.013, -0.000] vs char (both single settings; on
   control both are slightly less robust than the BiLSTM). *Source:* 05 §15.4,
-  `m0_vs_best_member.csv`, `m0_vs_members.csv`. *Status:* draft (2026-12-01).
+  `m0_vs_best_member.csv`, `m0_vs_members.csv`. *Status:* confirmed (2026-12-01).
 - **F15.5 Success rule: M0 does not work.** At most 1 of 5 fair noise types (random, attested,
-  multi-change, calib2, targeted) for any ensemble or version (needs 2). All results are in
+  multi-change, calib2, targeted) for any ensemble or version (needs 2). M0 shows that accuracy
+  and robustness are separate goals. All results are in
   `method_comparison.csv` (270 rows, method M0_ensemble). *Source:* `m0_success.csv`.
-  *Status:* draft (2026-12-01).
+  *Status:* confirmed (2026-12-01).
+
+### Section 16: M1 Banglish phonetic key (notebook 05; XLM-R not yet trained)
+- **F16.1 Key designed before testing:** `src/phonetic_key.py`, written from general Bangla
+  phonetics (not from the Dakshina rules, Section 13 habits or noisy sets) before any test. K1:
+  lowercase, collapse repeated letters. K2: K1 + merge consonants that differ only in aspiration or
+  write one Bangla sound (kh -> k, gh -> g, ch/c -> c, jh/z -> j, th -> t, dh -> d, ph/f -> f,
+  bh/v -> b, sh/s -> s, q -> k; digraphs first). K3: K2 + first-letter vowel class (a/o -> a, i/y -> i)
+  and all later vowels dropped. Examples: valo, bhalo -> balo (K2); vlo joins them only at K3;
+  kal / khal (tomorrow / canal) merge at K2; valo / bal (good / swear word) merge at K3.
+  *Source:* 05 §16.1. *Status:* draft (2026-12-01).
+- **F16.2 Collision check (train words with a reliable main Bangla reading, share >= 0.8; 23,468
+  words):** share of words that get the same key as a word with a different reading: K1 5.11%, K2
+  15.86%, K3 81.88%; share merged with a same-reading word (useful merges): K1 5.09%, K2 11.20%,
+  K3 31.31%. Distinct train tokens: 41,848 original, 38,755 K1, 33,552 K2, 10,143 K3. K1 collisions
+  come mostly from double letters (bole / bolle, soman / somman), K2 from aspiration and s/sh
+  (katha / kata, chup / cup, bal / val), K3 from vowels (na / nai, ki / ke, tor / tar, valo / bole).
+  *Source:* 05 §16.2, `m1_collisions.csv`, `m1_collision_examples.csv`. *Status:* draft (2026-12-01).
+- **F16.3 TF-IDF ablation and level choice (val only):** C = 3 for all six keyed TF-IDF models.
+  Mean val macro-F1 (word, char): K1 0.7647, K2 0.7682, K3 0.7460 (original 0.7592); mean val drop
+  over random, attested and multi-change val sets (50%, seed 42): K1 0.0364, K2 0.0343, K3 0.0139
+  (original 0.0317). Rule fixed in advance: levels within 0.005 of the best clean val score (K1, K2),
+  then the smallest val drop: K2. *Source:* 05 §16.3, `m1_tfidf_tuning_val.csv`,
+  `m1_level_choice_val.csv`. *Status:* draft (2026-12-01).
+- **F16.4 Clean test:** keyed word TF-IDF K2 0.758 vs 0.746 (+0.012 [0.004, 0.021]); keyed BiLSTM K2
+  0.765 ± 0.001 vs 0.754 (+0.011 [0.003, 0.018]); keyed char TF-IDF K2 0.768 vs 0.770 (-0.002
+  [-0.012, +0.007]); K3 lowers accuracy (char -0.030 [-0.043, -0.016], word -0.010 [-0.024, +0.004]).
+  *Source:* 05 §16.5, `m1_clean.csv`. *Status:* draft (2026-12-01).
+- **F16.5 Robustness: the key helps on key-word noise only.** Targeted 100% gap (keyed - original):
+  word K1 -0.017 [-0.024, -0.009], word K2 -0.019 [-0.028, -0.010], BiLSTM K2 -0.015 [-0.022,
+  -0.008] (hate recall drop 0.083 vs 0.122), char K2 -0.003 [-0.009, +0.004]; no gain on the
+  matched control. No K2 model is significantly more robust on multi-change or calib2; char K2 is
+  less robust on random 50% (+0.010 [0.001, 0.019]). K3 gains strongly on calib2, multi-change and
+  targeted (word K3 multi 50% -0.041 [-0.052, -0.030]) but not on random (char K3 random 50% +0.019
+  [0.007, 0.031]). *Source:* 05 §16.5, `m1_vs_original.csv`, `m1_summary.csv`. *Status:* draft (2026-12-01).
+- **F16.6 Success rule (fair: attested, calib2, targeted, multi-change; random separate):** word
+  TF-IDF K2 1 type (targeted) and char TF-IDF K2 0: fail. BiLSTM K2 at threshold 0.5: 1 type
+  (targeted); its val hate rate differs (30.2% vs 28.2%), and with threshold matching it reaches 2
+  types (attested 25% -0.004 [-0.007, -0.001], targeted 100% -0.014 [-0.021, -0.007]) with clean
+  +0.009 [0.003, 0.016]: a narrow pass. K3 models reach 3 types but fail the clean rule. 210 rows in
+  `method_comparison.csv` (method M1_phonetic_key). *Source:* `m1_success.csv`, `m1_thresholds.csv`.
+  *Status:* draft (2026-12-01); XLM-R on keyed text not yet trained.
 
 ---
 
@@ -435,6 +488,17 @@ social media) or both; they cannot be separated with these data (see C11).
   TF-IDF and XLM-R tie on clean test (0.7702 vs 0.7703), so the clean rule is checked against
   XLM-R. M0 uses labels from saved probabilities (P > 0.5), which match the saved 0/1 predictions
   for 99.998% of rows (fp16, C13); member drops differ from F14.3 by at most 0.0001.
+- **C17 Phonetic key vs our noise generators:** the key was written from Bangla phonetics, not from
+  the noise rules, but both describe the same language: K2 undoes aspiration changes and K3 removes
+  every vowel, so K3 can cancel vowel-only re-spellings, which are common in multi-change and calib2
+  noise (rules-based) but not in random letter edits. This is why K3's large gains appear on
+  rules-based noise and not on random noise. The level was chosen on val noise built with the same
+  generator types (random, attested, multi-change; new val sets, seed 42).
+- **C18 The keyed BiLSTM's pass is narrow:** with threshold matching, its attested gain is
+  significant only at 25% (-0.004 [-0.007, -0.001]; 50%: -0.005 [-0.009, +0.000]) and it is one of
+  many tests (C8); at threshold 0.5 only targeted passes, and on the control sets the keyed BiLSTM
+  is slightly less robust (+0.003 [0.001, 0.005] at 100%). The repeated pattern is the targeted gain
+  (word K1, K2, K3 and BiLSTM K2).
 
 ---
 
@@ -449,10 +513,13 @@ social media) or both; they cannot be separated with these data (see C11).
   matching on targeted noise; F12.5-F12.8.)
 - **Step 7 follow-up (open):** whether BanTH-weighted rules (F13.3) would give more realistic noise;
   whether region or writing style drives the differences (needs a careful-style Bangladeshi source).
-- **Phase 2b:** robustness methods M1 (phonetic key), M5 (subword regularization),
-  M4 (consistency training), M10 (combined, if justified), each scored with `src/method_eval.py`
-  against the reference results of F14.3 (test suite and evaluation done; M0 ensemble done and
-  does not work, F15.5).
+- **Phase 2b:** robustness methods M1 (phonetic key; XLM-R on K2-keyed text still to train),
+  M5 (subword regularization), M4 (consistency training), M10 (combined, if justified), each scored
+  with `src/method_eval.py` against the reference results of F14.3 (test suite and evaluation done;
+  M0 ensemble done and does not work, F15.5; M1 for TF-IDF and BiLSTM done, F16.6).
+- **Target message vs M1:** the draft says "lookup normalization does not help"; phonetic-key
+  normalization (a different method) does help on key-word noise (F16.5). Whether to mention it
+  depends on the XLM-R result.
 - **Phase 3:** TB-OLID, cross-dataset test, Romanized-pretrained encoder, LLM check.
 - **Target message:** the current draft (header) is to be confirmed after the human realism tests.
 
@@ -561,7 +628,7 @@ social media) or both; they cannot be separated with these data (see C11).
 - `calib2_rules.csv`: calib2 rule table (Dakshina rules with BanTH weights + kept BanTH-only rules); testing only.
 - `calib2_checks.csv`: odd forms, digraph-splitting forms, same-word check, % seen in train, letters changed, distance to real, words left unchanged (rules, multi-change, calibrated, calib2; 25%).
 - `calib2_realism_train.csv`: % of new spellings found in BanTH train, including calib2.
-- `method_comparison.csv`: all Phase 2b results, one row per method, model, noise and rate (originals and M0_ensemble so far).
+- `method_comparison.csv`: all Phase 2b results, one row per method, model, noise and rate (originals, M0_ensemble and M1_phonetic_key so far).
 
 **M0 ensemble baseline (05 §15)**
 - `m0_weights_val.csv`: val macro-F1 per weight and seed pairing for each ensemble, and the mean.
@@ -571,6 +638,18 @@ social media) or both; they cannot be separated with these data (see C11).
 - `m0_vs_best_member.csv`: the same gap vs the best member (smallest drop) at each setting.
 - `m0_clean.csv`: clean macro-F1 of each ensemble version minus its best clean member (paired bootstrap).
 - `m0_success.csv`: success rule per ensemble and version (fair types significant, clean check, works).
+
+**M1 phonetic key (05 §16)**
+- `m1_collisions.csv`: per key level, train words with a reliable reading, keys, useful merges and collisions.
+- `m1_collision_examples.csv`: 20 colliding word pairs per level (same key, different main Bangla reading).
+- `m1_tfidf_tuning_val.csv`: val macro-F1 per C for the six keyed TF-IDF models.
+- `m1_level_choice_val.csv`: clean and noisy val macro-F1 of original and keyed TF-IDF models (level choice).
+- `m1_bilstm_history_seed42.csv`, `m1_bilstm_history_seed43.csv`, `m1_bilstm_history_seed44.csv`: keyed BiLSTM training curves.
+- `m1_thresholds.csv`: val-matched thresholds of each keyed model run, with val % predicted hate.
+- `m1_summary.csv`, `m1_drops.csv`: original and keyed models on the 43 sets (mean, std, drop CIs).
+- `m1_vs_original.csv`: paired bootstrap of drop(keyed) - drop(original), at 0.5 and threshold matched.
+- `m1_clean.csv`: clean macro-F1 of each keyed model minus its original (paired bootstrap).
+- `m1_success.csv`: success rule per keyed model and version.
 
 **Figures (`results/figures/`)**
 - `class_balance.png`, `text_length_distribution.png`, `top30_words_per_class.png`: data exploration (01 §2).
@@ -586,6 +665,6 @@ social media) or both; they cannot be separated with these data (see C11).
 Not tracked (gitignored): files with comment text (`bilstm_val_errors.csv`, `char_types_train.csv`,
 `label_check_sample.csv`, `results/human/`), prediction caches (`noisy_predictions*.csv`,
 `noisy_probabilities.csv`, `noisy_probabilities_targeted.csv`, `method_eval_predictions.csv`,
-`method_eval_probabilities.csv`), and
+`method_eval_probabilities.csv`, `m1_val_probabilities.csv`), and
 `tfidf_word_top_tokens.csv`
 (caught by the `*token*` secrets pattern).

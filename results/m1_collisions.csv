@@ -1,0 +1,4 @@
+level,words,keys,words_useful_merge,words_colliding,pairs_same_reading,pairs_different_reading,% words useful merge,% words colliding
+K1,23468,22243,1194,1200,802,752,5.09,5.11
+K2,23468,20180,2628,3721,2128,2759,11.2,15.86
+K3,23468,6554,7349,19216,15484,245422,31.31,81.88

@@ -1,7 +1,7 @@
 """Section 10: noise diagnosis (edit distances of real vs generated spellings, key words)."""
 
 import math
-from collections import Counter
+from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from itertools import combinations
 
@@ -231,3 +231,36 @@ def main_readings(roman_texts, bangla_texts):
     for (x, y), c in word_pairs(roman_texts, bangla_texts).items():
         readings.setdefault(x, Counter())[y] += c
     return {x: (r.most_common(1)[0][0], r.most_common(1)[0][1] / sum(r.values()), sum(r.values())) for x, r in readings.items()}
+
+
+def key_collisions(readings, key_fn, min_share=0.8, n_examples=20):
+    """How much meaning a phonetic key throws away (Section 16.2). Uses train words with a reliable
+    main Bangla reading (only letters, reading share >= min_share). Words with the same key form a
+    group; a word 'collides' if its group holds a word with a DIFFERENT main reading, and is a
+    'useful merge' if its group holds another word with the SAME reading.
+    Returns (counts, examples): examples = the n_examples colliding pairs with the most frequent words."""
+    words = {w: r for w, (r, share, n) in readings.items() if w.isalpha() and share >= min_share}
+    groups = defaultdict(list)
+    for w in words:
+        groups[key_fn(w)].append(w)
+    stats = {"words": len(words), "keys": len(groups), "words_useful_merge": 0, "words_colliding": 0,
+             "pairs_same_reading": 0, "pairs_different_reading": 0}
+    examples = []
+    for key, ws in groups.items():
+        if len(ws) < 2:
+            continue
+        per_reading = Counter(words[w] for w in ws)
+        same = sum(c * (c - 1) // 2 for c in per_reading.values())
+        stats["pairs_same_reading"] += same
+        stats["pairs_different_reading"] += len(ws) * (len(ws) - 1) // 2 - same
+        stats["words_useful_merge"] += sum(per_reading[words[w]] > 1 for w in ws)
+        stats["words_colliding"] += sum(per_reading[words[w]] < len(ws) for w in ws)
+        if len(per_reading) > 1:
+            ranked = sorted(ws, key=lambda w: (-readings[w][2], w))
+            a = ranked[0]
+            b = next(w for w in ranked if words[w] != words[a])
+            examples.append({"key": key, "word_1": a, "reading_1": words[a], "n_1": readings[a][2],
+                             "word_2": b, "reading_2": words[b], "n_2": readings[b][2]})
+    examples = pd.DataFrame(examples, columns=["key", "word_1", "reading_1", "n_1", "word_2", "reading_2", "n_2"])
+    order = examples[["n_1", "n_2"]].min(axis=1).sort_values(ascending=False, kind="stable").index
+    return stats, examples.loc[order].head(n_examples).reset_index(drop=True)

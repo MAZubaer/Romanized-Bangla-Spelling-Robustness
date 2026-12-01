@@ -1,0 +1,15 @@
+model,version,chosen_level,fair_types_significant,which,clean_diff,clean_ok,works,random_significant,fair_types_worse
+key_tfidf_word_K1,threshold 0.5,False,1,targeted,0.0023,True,False,False,none
+key_tfidf_word_K1,threshold matched,False,1,targeted,0.0024,True,False,False,none
+key_tfidf_char_K1,threshold 0.5,False,0,none,-0.0037,True,False,False,none
+key_tfidf_char_K1,threshold matched,False,0,none,-0.0059,False,False,False,none
+key_tfidf_word_K2,threshold 0.5,True,1,targeted,0.0122,True,False,False,none
+key_tfidf_word_K2,threshold matched,True,1,targeted,0.0125,True,False,False,none
+key_tfidf_char_K2,threshold 0.5,True,0,none,-0.0022,True,False,False,none
+key_tfidf_char_K2,threshold matched,True,0,none,-0.0023,True,False,False,none
+key_tfidf_word_K3,threshold 0.5,False,3,"calib2, targeted, multi",-0.0099,False,False,False,none
+key_tfidf_word_K3,threshold matched,False,3,"calib2, targeted, multi",-0.0093,False,False,False,none
+key_tfidf_char_K3,threshold 0.5,False,3,"calib2, targeted, multi",-0.0296,False,False,False,none
+key_tfidf_char_K3,threshold matched,False,3,"calib2, targeted, multi",-0.0308,False,False,False,none
+key_bilstm_fasttext_K2,threshold 0.5,True,1,targeted,0.0106,True,False,False,none
+key_bilstm_fasttext_K2,threshold matched,True,2,"attested, targeted",0.009,True,True,False,none

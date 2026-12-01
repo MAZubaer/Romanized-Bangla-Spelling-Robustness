@@ -1,0 +1,10 @@
+model,column,threshold,val_hate_pct_keyed,val_hate_pct_original
+key_tfidf_word_K1,key_tfidf_word_K1,0.5008,30.2998,30.2195
+key_tfidf_char_K1,key_tfidf_char_K1,0.4922,31.3169,31.8522
+key_tfidf_word_K2,key_tfidf_word_K2,0.5007,30.273,30.2195
+key_tfidf_char_K2,key_tfidf_char_K2,0.4898,31.1563,31.8522
+key_tfidf_word_K3,key_tfidf_word_K3,0.5227,31.7987,30.2195
+key_tfidf_char_K3,key_tfidf_char_K3,0.5303,33.6188,31.8522
+key_bilstm_fasttext_K2,key_bilstm_fasttext_K2_seed42,0.4749,28.667,30.621
+key_bilstm_fasttext_K2,key_bilstm_fasttext_K2_seed43,0.614,30.6478,23.5278
+key_bilstm_fasttext_K2,key_bilstm_fasttext_K2_seed44,0.513,31.2634,30.4069
