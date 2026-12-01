@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from src.augment import bootstrap_drop, score_runs
-from src.robustness import free_gpu, predict_with_cache
+from src.robustness import free_gpu, macro_f1_boot, predict_with_cache
 
 SUITE = {"random": (25, 50), "attested": (25, 50), "multi": (25, 50), "calib": (25, 50), "calib2": (25, 50),
          "targeted": (50, 100), "control": (50, 100)}
@@ -74,7 +74,7 @@ def predict_suite(names, load_fn, sets, text_col, label_col, cache_path=None, pr
 
 
 def evaluate_suite(preds, model_groups, info, reference=None, probs=None, thresholds=None,
-                   n_boot=1000, seed=42, noise_seeds=NOISE_SEEDS):
+                   n_boot=1000, seed=42, noise_seeds=NOISE_SEEDS, pairs=None):
     """Score every model on every set of the suite in the same way.
 
     preds: 0/1 predictions (columns set, id, label + one column per model seed).
@@ -86,7 +86,8 @@ def evaluate_suite(preds, model_groups, info, reference=None, probs=None, thresh
             flip rate and direction, drops from clean);
       summary: mean and std over model seeds and perturbation seeds, per model, noise and rate;
       drops: bootstrap 95% CI of each model's macro-F1 drop;
-      vs_reference: paired bootstrap of drop(model) - drop(reference) (negative = more robust)."""
+      vs_reference: paired bootstrap of drop(model) - drop(reference) (negative = more robust).
+    pairs: optional list of (model, reference) pairs for vs_reference instead of every model vs `reference`."""
     if probs is not None:
         preds = probs[["set", "id", "label"]].copy()
         for cols in model_groups.values():
@@ -109,10 +110,91 @@ def evaluate_suite(preds, model_groups, info, reference=None, probs=None, thresh
     for (m, n, r), d in boot.items():
         drops.append({"model": m, "noise": n, "rate": r, "drop": d.mean(),
                       "ci_low": np.percentile(d, 2.5), "ci_high": np.percentile(d, 97.5)})
-        if reference is not None and m != reference:
-            gap = d - boot[(reference, n, r)]
-            gaps.append({"model": m, "reference": reference, "noise": n, "rate": r, "gap": gap.mean(),
+    if pairs is None:
+        pairs = [(m, reference) for m in model_groups if reference is not None and m != reference]
+    for m, ref in pairs:
+        for n, r in settings:
+            gap = boot[(m, n, r)] - boot[(ref, n, r)]
+            gaps.append({"model": m, "reference": ref, "noise": n, "rate": r, "gap": gap.mean(),
                          "ci_low": np.percentile(gap, 2.5), "ci_high": np.percentile(gap, 97.5),
                          "share_more_robust": (gap < 0).mean()})
     return {"runs": runs, "summary": summary.round(4), "drops": pd.DataFrame(drops).round(4),
             "vs_reference": pd.DataFrame(gaps).round(4)}
+
+
+# ---------------------------------------------------------------- M0: ensembles of saved models
+WEIGHTS = (0.3, 0.4, 0.5, 0.6, 0.7)
+FAIR_NOISES = ("random", "attested", "multi", "calib2", "targeted")
+
+
+def weighted_average(probs, part_a, part_b, w):
+    """Ensemble P(hate) = w * mean(part_a columns) + (1 - w) * mean(part_b columns)."""
+    return w * probs[list(part_a)].mean(axis=1) + (1 - w) * probs[list(part_b)].mean(axis=1)
+
+
+def choose_weight(val_probs, y_val, pairings, weights=WEIGHTS):
+    """Val macro-F1 (threshold 0.5) of every weight for every seed pairing [(part_a, part_b), ...].
+    The chosen weight has the best mean val macro-F1 over the pairings (ties: closest to 0.5)."""
+    rows = [{"weight": w, "pairing": i,
+             "val_macro_f1": macro_f1_boot(y_val, (weighted_average(val_probs, a, b, w) > 0.5).to_numpy().astype(int),
+                                           np.arange(len(y_val))[None, :])[0]}
+            for w in weights for i, (a, b) in enumerate(pairings)]
+    table = pd.DataFrame(rows).pivot(index="weight", columns="pairing", values="val_macro_f1")
+    table["mean"] = table.mean(axis=1)
+    best = table["mean"].max()
+    chosen = min((w for w in table.index if np.isclose(table.loc[w, "mean"], best)), key=lambda w: abs(w - 0.5))
+    return float(chosen), table
+
+
+def clean_gaps(preds, model_groups, pairs, n_boot=1000, seed=42):
+    """Clean-test macro-F1 of model minus reference (mean over model seeds), paired bootstrap 95% CI."""
+    clean = preds[preds["set"] == "clean"]
+    y = clean["label"].to_numpy()
+    idx = np.random.default_rng(seed).integers(0, len(y), size=(n_boot, len(y)))
+    f1 = {m: np.mean([macro_f1_boot(y, clean[c].to_numpy(), idx) for c in cols], axis=0)
+          for m, cols in model_groups.items()}
+    point = {m: np.mean([macro_f1_boot(y, clean[c].to_numpy(), np.arange(len(y))[None, :])[0] for c in cols])
+             for m, cols in model_groups.items()}
+    rows = []
+    for m, ref in pairs:
+        d = f1[m] - f1[ref]
+        rows.append({"model": m, "reference": ref, "clean_f1": point[m], "clean_f1_ref": point[ref],
+                     "clean_diff": point[m] - point[ref], "ci_low": np.percentile(d, 2.5), "ci_high": np.percentile(d, 97.5)})
+    return pd.DataFrame(rows).round(4)
+
+
+def best_member_gaps(gaps, drops, members, version_name):
+    """For every noise setting, the gap of an ensemble version vs its BEST member there (the member with
+    the smallest macro-F1 drop, the strictest comparison). version_name(member) gives the ensemble column
+    group compared with that member (the same group for every member at threshold 0.5)."""
+    d = drops[drops["model"].isin(members)]
+    best = d.loc[d.groupby(["noise", "rate"])["drop"].idxmin(), ["noise", "rate", "model"]]
+    rows = []
+    for n, r, b in best.itertuples(index=False):
+        g = gaps[(gaps["model"] == version_name(b)) & (gaps["reference"] == b) & (gaps["noise"] == n) & (gaps["rate"] == r)]
+        rows.append(g.iloc[0].to_dict() | {"best_member": b})
+    out = pd.DataFrame(rows)
+    out["significant"] = out["ci_high"] < 0
+    return out
+
+
+def success_rule(best_gaps, clean_diff, fair=FAIR_NOISES, min_types=2, max_clean_loss=0.005):
+    """Phase 2b success rule: significantly more robust than the best member (gap CI below 0 at either
+    rate) on at least `min_types` fair noise types, and clean macro-F1 at most `max_clean_loss` lower
+    than the best member's."""
+    passed = [n for n in fair if best_gaps.loc[best_gaps["noise"] == n, "significant"].any()]
+    return {"fair_types_significant": len(passed), "which": ", ".join(passed) or "none",
+            "clean_diff": round(clean_diff, 4), "clean_ok": clean_diff >= -max_clean_loss,
+            "works": len(passed) >= min_types and clean_diff >= -max_clean_loss}
+
+
+def save_method_rows(path, rows, method):
+    """Write the rows of one method into results/method_comparison.csv, keeping every other method's rows
+    (the original models first)."""
+    rows = rows.assign(method=method)[["method"] + [c for c in rows.columns if c != "method"]]
+    if path.exists():
+        old = pd.read_csv(path)
+        rows = pd.concat([old[old["method"] != method], rows], ignore_index=True)
+        rows = pd.concat([rows[rows["method"] == "original"], rows[rows["method"] != "original"]], ignore_index=True)
+    rows.to_csv(path, index=False)
+    return rows

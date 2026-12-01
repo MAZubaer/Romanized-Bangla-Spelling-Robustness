@@ -1,0 +1,13 @@
+ensemble,version,best_clean_member,fair_types_significant,which,clean_diff,clean_ok,works
+ens_char_xlmr,weight chosen on val,xlmr_base,0,none,0.0121,True,False
+ens_char_xlmr,equal weights (0.5),xlmr_base,0,none,0.0094,True,False
+ens_char_xlmr,threshold matched,xlmr_base,0,none,0.0114,True,False
+ens_char_bilstm,weight chosen on val,tfidf_char,0,none,0.0044,True,False
+ens_char_bilstm,equal weights (0.5),tfidf_char,0,none,0.0019,True,False
+ens_char_bilstm,threshold matched,tfidf_char,0,none,-0.0019,True,False
+ens_bilstm_xlmr,weight chosen on val,xlmr_base,0,none,0.0103,True,False
+ens_bilstm_xlmr,equal weights (0.5),xlmr_base,0,none,0.0103,True,False
+ens_bilstm_xlmr,threshold matched,xlmr_base,1,targeted,0.0079,True,False
+ens_all4,weight chosen on val,xlmr_base,0,none,0.0154,True,False
+ens_all4,equal weights (0.5),xlmr_base,0,none,0.0126,True,False
+ens_all4,threshold matched,xlmr_base,1,targeted,0.0119,True,False

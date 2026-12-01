@@ -1,0 +1,169 @@
+model,reference,noise,rate,gap,ci_low,ci_high,share_more_robust,best_member,significant,ensemble,version
+ens_char_xlmr,tfidf_char,attested,25,0.0021,-0.0026,0.0069,0.2,tfidf_char,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr,tfidf_char,attested,50,0.0038,-0.0024,0.01,0.123,tfidf_char,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr,tfidf_char,calib,25,0.0013,-0.0047,0.0077,0.34,tfidf_char,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr,tfidf_char,calib,50,0.0038,-0.0037,0.0119,0.176,tfidf_char,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr,tfidf_char,calib2,25,0.0042,-0.0019,0.0103,0.091,tfidf_char,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr,tfidf_char,calib2,50,0.0001,-0.0077,0.0085,0.512,tfidf_char,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr,tfidf_char,control,50,0.0014,-0.0006,0.0036,0.091,tfidf_char,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr,xlmr_base,control,100,0.0008,-0.0014,0.0031,0.232,xlmr_base,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr,tfidf_char,multi,25,-0.0003,-0.0063,0.0059,0.539,tfidf_char,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr,tfidf_char,multi,50,-0.0001,-0.0079,0.0079,0.513,tfidf_char,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr,tfidf_char,random,25,0.0028,-0.0033,0.0085,0.195,tfidf_char,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr,tfidf_char,random,50,0.0112,0.0031,0.0187,0.001,tfidf_char,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr,tfidf_char,targeted,50,0.0012,-0.003,0.0055,0.292,tfidf_char,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr,tfidf_char,targeted,100,0.0024,-0.0043,0.0098,0.26,tfidf_char,False,ens_char_xlmr,weight chosen on val
+ens_char_xlmr_equal,tfidf_char,attested,25,0.0018,-0.0029,0.0067,0.247,tfidf_char,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_equal,tfidf_char,attested,50,0.003,-0.0033,0.0093,0.202,tfidf_char,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_equal,tfidf_char,calib,25,0.0021,-0.0044,0.0085,0.255,tfidf_char,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_equal,tfidf_char,calib,50,0.0053,-0.0025,0.0138,0.109,tfidf_char,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_equal,tfidf_char,calib2,25,0.0052,-0.0011,0.0115,0.051,tfidf_char,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_equal,tfidf_char,calib2,50,0.0032,-0.0052,0.0119,0.227,tfidf_char,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_equal,tfidf_char,control,50,0.001,-0.0009,0.0032,0.175,tfidf_char,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_equal,xlmr_base,control,100,0.0008,-0.0012,0.0027,0.215,xlmr_base,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_equal,tfidf_char,multi,25,0.0011,-0.0054,0.0074,0.362,tfidf_char,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_equal,tfidf_char,multi,50,0.0025,-0.0058,0.0109,0.294,tfidf_char,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_equal,tfidf_char,random,25,0.0039,-0.0024,0.0099,0.11,tfidf_char,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_equal,tfidf_char,random,50,0.0129,0.0039,0.0209,0.0,tfidf_char,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_equal,tfidf_char,targeted,50,0.0023,-0.0019,0.0068,0.151,tfidf_char,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_equal,tfidf_char,targeted,100,0.0042,-0.0031,0.0115,0.123,tfidf_char,False,ens_char_xlmr,equal weights (0.5)
+ens_char_xlmr_tm_tfidf_char,tfidf_char,attested,25,0.0013,-0.0032,0.0063,0.292,tfidf_char,False,ens_char_xlmr,threshold matched
+ens_char_xlmr_tm_tfidf_char,tfidf_char,attested,50,0.0032,-0.0032,0.0095,0.153,tfidf_char,False,ens_char_xlmr,threshold matched
+ens_char_xlmr_tm_tfidf_char,tfidf_char,calib,25,0.0014,-0.0047,0.0077,0.344,tfidf_char,False,ens_char_xlmr,threshold matched
+ens_char_xlmr_tm_tfidf_char,tfidf_char,calib,50,0.0013,-0.0062,0.0095,0.377,tfidf_char,False,ens_char_xlmr,threshold matched
+ens_char_xlmr_tm_tfidf_char,tfidf_char,calib2,25,0.0047,-0.0012,0.0107,0.064,tfidf_char,False,ens_char_xlmr,threshold matched
+ens_char_xlmr_tm_tfidf_char,tfidf_char,calib2,50,0.0003,-0.0072,0.0087,0.488,tfidf_char,False,ens_char_xlmr,threshold matched
+ens_char_xlmr_tm_tfidf_char,tfidf_char,control,50,0.0004,-0.0018,0.0025,0.363,tfidf_char,False,ens_char_xlmr,threshold matched
+ens_char_xlmr_tm_xlmr_base,xlmr_base,control,100,0.0002,-0.0019,0.0024,0.435,xlmr_base,False,ens_char_xlmr,threshold matched
+ens_char_xlmr_tm_tfidf_char,tfidf_char,multi,25,0.0011,-0.0044,0.0075,0.357,tfidf_char,False,ens_char_xlmr,threshold matched
+ens_char_xlmr_tm_tfidf_char,tfidf_char,multi,50,-0.0026,-0.0103,0.0055,0.74,tfidf_char,False,ens_char_xlmr,threshold matched
+ens_char_xlmr_tm_tfidf_char,tfidf_char,random,25,0.003,-0.0031,0.0089,0.159,tfidf_char,False,ens_char_xlmr,threshold matched
+ens_char_xlmr_tm_tfidf_char,tfidf_char,random,50,0.0091,0.0011,0.0168,0.014,tfidf_char,False,ens_char_xlmr,threshold matched
+ens_char_xlmr_tm_tfidf_char,tfidf_char,targeted,50,-0.0035,-0.0075,0.0007,0.951,tfidf_char,False,ens_char_xlmr,threshold matched
+ens_char_xlmr_tm_tfidf_char,tfidf_char,targeted,100,-0.0056,-0.0123,0.0011,0.96,tfidf_char,False,ens_char_xlmr,threshold matched
+ens_char_bilstm,tfidf_char,attested,25,0.0011,-0.0032,0.0057,0.33,tfidf_char,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm,tfidf_char,attested,50,0.0048,-0.0012,0.01,0.05,tfidf_char,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm,tfidf_char,calib,25,0.0018,-0.0042,0.0075,0.287,tfidf_char,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm,bilstm_fasttext,calib,50,0.0028,-0.0034,0.0095,0.2,bilstm_fasttext,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm,tfidf_char,calib2,25,0.0037,-0.0021,0.0091,0.107,tfidf_char,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm,tfidf_char,calib2,50,-0.0012,-0.0085,0.0062,0.639,tfidf_char,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm,bilstm_fasttext,control,50,0.0015,-0.0001,0.0031,0.03,bilstm_fasttext,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm,bilstm_fasttext,control,100,0.0034,0.0009,0.006,0.006,bilstm_fasttext,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm,tfidf_char,multi,25,-0.0006,-0.0067,0.0054,0.579,tfidf_char,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm,tfidf_char,multi,50,0.0019,-0.0048,0.0092,0.308,tfidf_char,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm,tfidf_char,random,25,-0.0001,-0.0059,0.0056,0.514,tfidf_char,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm,tfidf_char,random,50,0.0042,-0.003,0.0114,0.121,tfidf_char,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm,tfidf_char,targeted,50,0.0014,-0.0019,0.0049,0.195,tfidf_char,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm,tfidf_char,targeted,100,0.0007,-0.0046,0.0069,0.415,tfidf_char,False,ens_char_bilstm,weight chosen on val
+ens_char_bilstm_equal,tfidf_char,attested,25,0.0018,-0.0027,0.0066,0.235,tfidf_char,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_equal,tfidf_char,attested,50,0.0037,-0.0023,0.0095,0.102,tfidf_char,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_equal,tfidf_char,calib,25,0.001,-0.0051,0.0073,0.38,tfidf_char,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_equal,bilstm_fasttext,calib,50,0.0005,-0.005,0.0063,0.438,bilstm_fasttext,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_equal,tfidf_char,calib2,25,0.0036,-0.0025,0.0093,0.116,tfidf_char,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_equal,tfidf_char,calib2,50,-0.0017,-0.0094,0.0061,0.668,tfidf_char,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_equal,bilstm_fasttext,control,50,0.0017,0.0002,0.0031,0.008,bilstm_fasttext,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_equal,bilstm_fasttext,control,100,0.0032,0.0007,0.0057,0.005,bilstm_fasttext,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_equal,tfidf_char,multi,25,-0.0007,-0.0068,0.0057,0.61,tfidf_char,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_equal,tfidf_char,multi,50,-0.0009,-0.0082,0.0074,0.59,tfidf_char,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_equal,tfidf_char,random,25,-0.0002,-0.0063,0.0056,0.526,tfidf_char,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_equal,tfidf_char,random,50,0.0038,-0.0036,0.0115,0.159,tfidf_char,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_equal,tfidf_char,targeted,50,0.0028,-0.0009,0.0065,0.061,tfidf_char,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_equal,tfidf_char,targeted,100,0.0027,-0.0032,0.0093,0.215,tfidf_char,False,ens_char_bilstm,equal weights (0.5)
+ens_char_bilstm_tm_tfidf_char,tfidf_char,attested,25,-0.0026,-0.0072,0.002,0.876,tfidf_char,False,ens_char_bilstm,threshold matched
+ens_char_bilstm_tm_tfidf_char,tfidf_char,attested,50,0.0011,-0.0046,0.0069,0.343,tfidf_char,False,ens_char_bilstm,threshold matched
+ens_char_bilstm_tm_tfidf_char,tfidf_char,calib,25,-0.0017,-0.0072,0.0039,0.726,tfidf_char,False,ens_char_bilstm,threshold matched
+ens_char_bilstm_tm_bilstm_fasttext,bilstm_fasttext,calib,50,0.0039,-0.0018,0.0097,0.091,bilstm_fasttext,False,ens_char_bilstm,threshold matched
+ens_char_bilstm_tm_tfidf_char,tfidf_char,calib2,25,0.0009,-0.0047,0.0064,0.373,tfidf_char,False,ens_char_bilstm,threshold matched
+ens_char_bilstm_tm_tfidf_char,tfidf_char,calib2,50,-0.0054,-0.012,0.0018,0.93,tfidf_char,False,ens_char_bilstm,threshold matched
+ens_char_bilstm_tm_bilstm_fasttext,bilstm_fasttext,control,50,0.0022,0.0006,0.0037,0.001,bilstm_fasttext,False,ens_char_bilstm,threshold matched
+ens_char_bilstm_tm_bilstm_fasttext,bilstm_fasttext,control,100,0.0033,0.0008,0.0056,0.005,bilstm_fasttext,False,ens_char_bilstm,threshold matched
+ens_char_bilstm_tm_tfidf_char,tfidf_char,multi,25,-0.0033,-0.0089,0.0029,0.871,tfidf_char,False,ens_char_bilstm,threshold matched
+ens_char_bilstm_tm_tfidf_char,tfidf_char,multi,50,-0.0043,-0.0114,0.0029,0.883,tfidf_char,False,ens_char_bilstm,threshold matched
+ens_char_bilstm_tm_tfidf_char,tfidf_char,random,25,-0.005,-0.0108,0.0003,0.965,tfidf_char,False,ens_char_bilstm,threshold matched
+ens_char_bilstm_tm_tfidf_char,tfidf_char,random,50,-0.0035,-0.0107,0.0039,0.823,tfidf_char,False,ens_char_bilstm,threshold matched
+ens_char_bilstm_tm_tfidf_char,tfidf_char,targeted,50,-0.0022,-0.0057,0.001,0.902,tfidf_char,False,ens_char_bilstm,threshold matched
+ens_char_bilstm_tm_tfidf_char,tfidf_char,targeted,100,-0.0059,-0.0118,0.0002,0.972,tfidf_char,False,ens_char_bilstm,threshold matched
+ens_bilstm_xlmr,xlmr_base,attested,25,0.0005,-0.0018,0.003,0.354,xlmr_base,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr,xlmr_base,attested,50,0.0001,-0.0033,0.0037,0.476,xlmr_base,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr,bilstm_fasttext,calib,25,0.0001,-0.0049,0.005,0.485,bilstm_fasttext,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr,bilstm_fasttext,calib,50,0.0038,-0.0026,0.0107,0.134,bilstm_fasttext,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr,bilstm_fasttext,calib2,25,0.0022,-0.0027,0.0069,0.18,bilstm_fasttext,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr,bilstm_fasttext,calib2,50,0.0022,-0.0045,0.0086,0.243,bilstm_fasttext,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr,bilstm_fasttext,control,50,0.002,0.0004,0.0038,0.006,bilstm_fasttext,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr,bilstm_fasttext,control,100,0.0025,-0.0001,0.0052,0.029,bilstm_fasttext,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr,bilstm_fasttext,multi,25,0.0005,-0.0047,0.0054,0.41,bilstm_fasttext,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr,bilstm_fasttext,multi,50,0.0007,-0.006,0.0078,0.41,bilstm_fasttext,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr,bilstm_fasttext,random,25,0.001,-0.0043,0.0058,0.353,bilstm_fasttext,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr,bilstm_fasttext,random,50,0.0056,-0.0012,0.0124,0.052,bilstm_fasttext,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr,bilstm_fasttext,targeted,50,-0.0005,-0.0046,0.0037,0.583,bilstm_fasttext,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr,xlmr_base,targeted,100,-0.0033,-0.0076,0.0012,0.928,xlmr_base,False,ens_bilstm_xlmr,weight chosen on val
+ens_bilstm_xlmr_equal,xlmr_base,attested,25,0.0005,-0.0018,0.003,0.354,xlmr_base,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_equal,xlmr_base,attested,50,0.0001,-0.0033,0.0037,0.476,xlmr_base,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_equal,bilstm_fasttext,calib,25,0.0001,-0.0049,0.005,0.485,bilstm_fasttext,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_equal,bilstm_fasttext,calib,50,0.0038,-0.0026,0.0107,0.134,bilstm_fasttext,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_equal,bilstm_fasttext,calib2,25,0.0022,-0.0027,0.0069,0.18,bilstm_fasttext,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_equal,bilstm_fasttext,calib2,50,0.0022,-0.0045,0.0086,0.243,bilstm_fasttext,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_equal,bilstm_fasttext,control,50,0.002,0.0004,0.0038,0.006,bilstm_fasttext,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_equal,bilstm_fasttext,control,100,0.0025,-0.0001,0.0052,0.029,bilstm_fasttext,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_equal,bilstm_fasttext,multi,25,0.0005,-0.0047,0.0054,0.41,bilstm_fasttext,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_equal,bilstm_fasttext,multi,50,0.0007,-0.006,0.0078,0.41,bilstm_fasttext,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_equal,bilstm_fasttext,random,25,0.001,-0.0043,0.0058,0.353,bilstm_fasttext,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_equal,bilstm_fasttext,random,50,0.0056,-0.0012,0.0124,0.052,bilstm_fasttext,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_equal,bilstm_fasttext,targeted,50,-0.0005,-0.0046,0.0037,0.583,bilstm_fasttext,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_equal,xlmr_base,targeted,100,-0.0033,-0.0076,0.0012,0.928,xlmr_base,False,ens_bilstm_xlmr,equal weights (0.5)
+ens_bilstm_xlmr_tm_xlmr_base,xlmr_base,attested,25,-0.0008,-0.0033,0.0016,0.744,xlmr_base,False,ens_bilstm_xlmr,threshold matched
+ens_bilstm_xlmr_tm_xlmr_base,xlmr_base,attested,50,-0.0016,-0.0051,0.0021,0.818,xlmr_base,False,ens_bilstm_xlmr,threshold matched
+ens_bilstm_xlmr_tm_bilstm_fasttext,bilstm_fasttext,calib,25,-0.0009,-0.0058,0.0037,0.645,bilstm_fasttext,False,ens_bilstm_xlmr,threshold matched
+ens_bilstm_xlmr_tm_bilstm_fasttext,bilstm_fasttext,calib,50,0.0025,-0.004,0.0088,0.235,bilstm_fasttext,False,ens_bilstm_xlmr,threshold matched
+ens_bilstm_xlmr_tm_bilstm_fasttext,bilstm_fasttext,calib2,25,0.0003,-0.0044,0.0049,0.45,bilstm_fasttext,False,ens_bilstm_xlmr,threshold matched
+ens_bilstm_xlmr_tm_bilstm_fasttext,bilstm_fasttext,calib2,50,0.0008,-0.006,0.0072,0.402,bilstm_fasttext,False,ens_bilstm_xlmr,threshold matched
+ens_bilstm_xlmr_tm_bilstm_fasttext,bilstm_fasttext,control,50,0.0018,0.0003,0.0033,0.014,bilstm_fasttext,False,ens_bilstm_xlmr,threshold matched
+ens_bilstm_xlmr_tm_bilstm_fasttext,bilstm_fasttext,control,100,0.0024,-0.0001,0.0049,0.031,bilstm_fasttext,False,ens_bilstm_xlmr,threshold matched
+ens_bilstm_xlmr_tm_bilstm_fasttext,bilstm_fasttext,multi,25,-0.0016,-0.0064,0.003,0.756,bilstm_fasttext,False,ens_bilstm_xlmr,threshold matched
+ens_bilstm_xlmr_tm_bilstm_fasttext,bilstm_fasttext,multi,50,-0.0009,-0.0073,0.0058,0.601,bilstm_fasttext,False,ens_bilstm_xlmr,threshold matched
+ens_bilstm_xlmr_tm_bilstm_fasttext,bilstm_fasttext,random,25,-0.0011,-0.0063,0.0033,0.66,bilstm_fasttext,False,ens_bilstm_xlmr,threshold matched
+ens_bilstm_xlmr_tm_bilstm_fasttext,bilstm_fasttext,random,50,0.0036,-0.0029,0.0098,0.128,bilstm_fasttext,False,ens_bilstm_xlmr,threshold matched
+ens_bilstm_xlmr_tm_bilstm_fasttext,bilstm_fasttext,targeted,50,0.0008,-0.003,0.0044,0.324,bilstm_fasttext,False,ens_bilstm_xlmr,threshold matched
+ens_bilstm_xlmr_tm_xlmr_base,xlmr_base,targeted,100,-0.0071,-0.0116,-0.0027,0.999,xlmr_base,True,ens_bilstm_xlmr,threshold matched
+ens_all4,tfidf_char,attested,25,0.002,-0.003,0.0074,0.212,tfidf_char,False,ens_all4,weight chosen on val
+ens_all4,tfidf_char,attested,50,0.0034,-0.0028,0.0101,0.155,tfidf_char,False,ens_all4,weight chosen on val
+ens_all4,tfidf_char,calib,25,0.0018,-0.0047,0.0082,0.294,tfidf_char,False,ens_all4,weight chosen on val
+ens_all4,bilstm_fasttext,calib,50,0.0021,-0.0053,0.0091,0.279,bilstm_fasttext,False,ens_all4,weight chosen on val
+ens_all4,tfidf_char,calib2,25,0.0049,-0.0013,0.0112,0.064,tfidf_char,False,ens_all4,weight chosen on val
+ens_all4,tfidf_char,calib2,50,0.0011,-0.0067,0.009,0.395,tfidf_char,False,ens_all4,weight chosen on val
+ens_all4,bilstm_fasttext,control,50,0.0019,0.0002,0.0039,0.016,bilstm_fasttext,False,ens_all4,weight chosen on val
+ens_all4,bilstm_fasttext,control,100,0.0023,-0.0003,0.0051,0.051,bilstm_fasttext,False,ens_all4,weight chosen on val
+ens_all4,tfidf_char,multi,25,0.0036,-0.0027,0.0099,0.132,tfidf_char,False,ens_all4,weight chosen on val
+ens_all4,tfidf_char,multi,50,0.0027,-0.0051,0.0108,0.262,tfidf_char,False,ens_all4,weight chosen on val
+ens_all4,tfidf_char,random,25,0.0023,-0.0045,0.0088,0.234,tfidf_char,False,ens_all4,weight chosen on val
+ens_all4,tfidf_char,random,50,0.0078,-0.0001,0.0156,0.029,tfidf_char,False,ens_all4,weight chosen on val
+ens_all4,tfidf_char,targeted,50,0.0026,-0.0018,0.0071,0.107,tfidf_char,False,ens_all4,weight chosen on val
+ens_all4,tfidf_char,targeted,100,0.0052,-0.0018,0.0126,0.057,tfidf_char,False,ens_all4,weight chosen on val
+ens_all4_equal,tfidf_char,attested,25,0.0004,-0.0046,0.0058,0.44,tfidf_char,False,ens_all4,equal weights (0.5)
+ens_all4_equal,tfidf_char,attested,50,0.0019,-0.0041,0.0081,0.302,tfidf_char,False,ens_all4,equal weights (0.5)
+ens_all4_equal,tfidf_char,calib,25,0.0016,-0.0049,0.008,0.323,tfidf_char,False,ens_all4,equal weights (0.5)
+ens_all4_equal,bilstm_fasttext,calib,50,0.0015,-0.0056,0.0085,0.354,bilstm_fasttext,False,ens_all4,equal weights (0.5)
+ens_all4_equal,tfidf_char,calib2,25,0.0043,-0.0017,0.0108,0.091,tfidf_char,False,ens_all4,equal weights (0.5)
+ens_all4_equal,tfidf_char,calib2,50,-0.0001,-0.0085,0.0083,0.51,tfidf_char,False,ens_all4,equal weights (0.5)
+ens_all4_equal,bilstm_fasttext,control,50,0.0015,-0.0001,0.0033,0.034,bilstm_fasttext,False,ens_all4,equal weights (0.5)
+ens_all4_equal,bilstm_fasttext,control,100,0.0019,-0.0008,0.0045,0.092,bilstm_fasttext,False,ens_all4,equal weights (0.5)
+ens_all4_equal,tfidf_char,multi,25,0.0009,-0.0055,0.0073,0.398,tfidf_char,False,ens_all4,equal weights (0.5)
+ens_all4_equal,tfidf_char,multi,50,0.0002,-0.0078,0.0082,0.496,tfidf_char,False,ens_all4,equal weights (0.5)
+ens_all4_equal,tfidf_char,random,25,0.001,-0.0058,0.0074,0.37,tfidf_char,False,ens_all4,equal weights (0.5)
+ens_all4_equal,tfidf_char,random,50,0.0069,-0.0007,0.0153,0.051,tfidf_char,False,ens_all4,equal weights (0.5)
+ens_all4_equal,tfidf_char,targeted,50,0.0017,-0.0024,0.0059,0.206,tfidf_char,False,ens_all4,equal weights (0.5)
+ens_all4_equal,tfidf_char,targeted,100,0.0041,-0.0026,0.0113,0.126,tfidf_char,False,ens_all4,equal weights (0.5)
+ens_all4_tm_tfidf_char,tfidf_char,attested,25,0.0005,-0.0043,0.0054,0.438,tfidf_char,False,ens_all4,threshold matched
+ens_all4_tm_tfidf_char,tfidf_char,attested,50,0.0015,-0.0045,0.008,0.313,tfidf_char,False,ens_all4,threshold matched
+ens_all4_tm_tfidf_char,tfidf_char,calib,25,-0.0017,-0.008,0.0046,0.713,tfidf_char,False,ens_all4,threshold matched
+ens_all4_tm_bilstm_fasttext,bilstm_fasttext,calib,50,0.0026,-0.0043,0.0092,0.226,bilstm_fasttext,False,ens_all4,threshold matched
+ens_all4_tm_tfidf_char,tfidf_char,calib2,25,0.0012,-0.005,0.0072,0.356,tfidf_char,False,ens_all4,threshold matched
+ens_all4_tm_tfidf_char,tfidf_char,calib2,50,-0.0038,-0.0119,0.0046,0.827,tfidf_char,False,ens_all4,threshold matched
+ens_all4_tm_bilstm_fasttext,bilstm_fasttext,control,50,0.0027,0.0011,0.0045,0.004,bilstm_fasttext,False,ens_all4,threshold matched
+ens_all4_tm_bilstm_fasttext,bilstm_fasttext,control,100,0.0034,0.0007,0.006,0.008,bilstm_fasttext,False,ens_all4,threshold matched
+ens_all4_tm_tfidf_char,tfidf_char,multi,25,-0.0019,-0.0077,0.0046,0.729,tfidf_char,False,ens_all4,threshold matched
+ens_all4_tm_tfidf_char,tfidf_char,multi,50,-0.0059,-0.0139,0.0022,0.918,tfidf_char,False,ens_all4,threshold matched
+ens_all4_tm_tfidf_char,tfidf_char,random,25,-0.0007,-0.0071,0.0057,0.581,tfidf_char,False,ens_all4,threshold matched
+ens_all4_tm_tfidf_char,tfidf_char,random,50,0.004,-0.0046,0.012,0.168,tfidf_char,False,ens_all4,threshold matched
+ens_all4_tm_tfidf_char,tfidf_char,targeted,50,-0.0036,-0.0076,0.0006,0.952,tfidf_char,False,ens_all4,threshold matched
+ens_all4_tm_tfidf_char,tfidf_char,targeted,100,-0.0067,-0.0134,-0.0002,0.976,tfidf_char,True,ens_all4,threshold matched

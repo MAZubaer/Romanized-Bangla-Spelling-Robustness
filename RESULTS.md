@@ -60,6 +60,11 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
    [-0.001, +0.009]) and char TF-IDF does not. Lookup normalization: no fair-test gain has a CI
    above 0. *Source:* `aug_bootstrap_gain.csv`, `targeted_aug_bootstrap_matched.csv`,
    `norm_bootstrap_gain.csv`.
+7. **Ensembles add accuracy, not robustness (M0).** Averaging saved models' hate probabilities
+   raises clean macro-F1 (char TF-IDF + XLM-R 0.782, +0.012 [0.006, 0.018] vs XLM-R; all four
+   0.786), but each ensemble's drop falls between its members' drops; no ensemble is significantly
+   more robust than its best member on two fair noise types, so M0 fails the success rule.
+   *Source:* 05 §15, `m0_clean.csv`, `m0_vs_best_member.csv`, `m0_success.csv`. *Status:* draft.
 
 ---
 
@@ -333,6 +338,39 @@ social media) or both; they cannot be separated with these data (see C11).
   BiLSTM not significant, word 50% +0.016 [0.005, 0.028]. *Source:* 05 §14.4,
   `method_eval_reference_drops.csv`, `method_eval_reference_vs_xlmr.csv`. *Status:* draft (2026-12-01).
 
+### Section 15: M0 ensemble baseline (notebook 05)
+- **F15.1 Setup (no training):** weighted average of the saved models' P(hate), seed paired with
+  seed (3 ensemble runs per pair with a seeded model); w (weight of the first part) chosen on val
+  from {0.3, 0.4, 0.5, 0.6, 0.7} by mean val macro-F1 at threshold 0.5: char + XLM-R 0.6 (val
+  0.7797), char + BiLSTM 0.6 (0.7798), BiLSTM + XLM-R 0.5 (0.7769), all four 0.6 on char + XLM-R
+  and 0.4 on word + BiLSTM (0.7825; 0.5 gives 0.7824). Equal weights (0.5) and val threshold matching to each member are
+  reported as checks. Saved probabilities reused; only the 18 multi-change, calib and calib2 sets
+  were predicted. *Source:* 05 §15.1-15.2, `m0_weights_val.csv`, `m0_thresholds.csv`.
+  *Status:* draft (2026-12-01).
+- **F15.2 Ensembles are more accurate on clean test:** macro-F1 all four 0.786 ± 0.003, char +
+  XLM-R 0.782 ± 0.004, BiLSTM + XLM-R 0.781 ± 0.002, char + BiLSTM 0.775 ± 0.002; vs the best clean
+  member: char + XLM-R +0.012 [0.006, 0.018], BiLSTM + XLM-R +0.010 [0.005, 0.016], all four +0.015
+  [0.009, 0.022] (vs XLM-R), char + BiLSTM +0.004 [-0.003, +0.012] (vs char). The clean rule
+  (at most 0.005 lower) holds for every version. *Source:* 05 §15.4, `m0_clean.csv`. *Status:* draft (2026-12-01).
+- **F15.3 Drops fall between the members' drops:** e.g. random 50% char + XLM-R 0.037 [0.029,
+  0.044] vs char 0.026 and XLM-R 0.042; targeted 100% 0.026 [0.018, 0.034] vs char 0.024 and XLM-R
+  0.034; calib2 50% 0.029 [0.022, 0.036] vs char 0.029. Ensembles stay about 0.01 macro-F1 above
+  their best member at every noise level (point estimates), have higher hate precision and
+  slightly fewer flips (random 50%: 9.2-9.6% vs 9.9-11.0% for char, BiLSTM, XLM-R), but hate recall
+  drops are similar (targeted 100%: 0.102-0.118 vs char 0.093). *Source:* 05 §15.4,
+  `m0_summary.csv`, `m0_drops.csv`. *Status:* draft (2026-12-01).
+- **F15.4 Not more robust than the best member:** at the val weight and with equal weights, no
+  ensemble is significantly more robust than its best member (smallest drop at that setting) on
+  any fair noise type; char + XLM-R is significantly less robust than char at random 50% (+0.011
+  [0.003, 0.019]). With threshold matching, only targeted 100% passes: BiLSTM + XLM-R -0.007
+  [-0.012, -0.003] vs XLM-R, all four -0.007 [-0.013, -0.000] vs char (both single settings; on
+  control both are slightly less robust than the BiLSTM). *Source:* 05 §15.4,
+  `m0_vs_best_member.csv`, `m0_vs_members.csv`. *Status:* draft (2026-12-01).
+- **F15.5 Success rule: M0 does not work.** At most 1 of 5 fair noise types (random, attested,
+  multi-change, calib2, targeted) for any ensemble or version (needs 2). All results are in
+  `method_comparison.csv` (270 rows, method M0_ensemble). *Source:* `m0_success.csv`.
+  *Status:* draft (2026-12-01).
+
 ---
 
 ## 3. Superseded findings
@@ -392,6 +430,11 @@ social media) or both; they cannot be separated with these data (see C11).
   odd form); they show the direction of each result, not exact effect sizes.
 - **C13 XLM-R fp16 predictions differ for a few borderline comments** depending on batch grouping
   (99.96-100% agreement); within each analysis every text is predicted once (cached).
+- **C16 M0 comparisons:** the "best member" is picked per noise setting as the member with the
+  smallest drop on test; this makes the comparison stricter for the ensemble, never easier. Char
+  TF-IDF and XLM-R tie on clean test (0.7702 vs 0.7703), so the clean rule is checked against
+  XLM-R. M0 uses labels from saved probabilities (P > 0.5), which match the saved 0/1 predictions
+  for 99.998% of rows (fp16, C13); member drops differ from F14.3 by at most 0.0001.
 
 ---
 
@@ -406,9 +449,10 @@ social media) or both; they cannot be separated with these data (see C11).
   matching on targeted noise; F12.5-F12.8.)
 - **Step 7 follow-up (open):** whether BanTH-weighted rules (F13.3) would give more realistic noise;
   whether region or writing style drives the differences (needs a careful-style Bangladeshi source).
-- **Phase 2b:** robustness methods M0 (ensemble), M1 (phonetic key), M5 (subword regularization),
+- **Phase 2b:** robustness methods M1 (phonetic key), M5 (subword regularization),
   M4 (consistency training), M10 (combined, if justified), each scored with `src/method_eval.py`
-  against the reference results of F14.3 (test suite and evaluation done).
+  against the reference results of F14.3 (test suite and evaluation done; M0 ensemble done and
+  does not work, F15.5).
 - **Phase 3:** TB-OLID, cross-dataset test, Romanized-pretrained encoder, LLM check.
 - **Target message:** the current draft (header) is to be confirmed after the human realism tests.
 
@@ -517,7 +561,16 @@ social media) or both; they cannot be separated with these data (see C11).
 - `calib2_rules.csv`: calib2 rule table (Dakshina rules with BanTH weights + kept BanTH-only rules); testing only.
 - `calib2_checks.csv`: odd forms, digraph-splitting forms, same-word check, % seen in train, letters changed, distance to real, words left unchanged (rules, multi-change, calibrated, calib2; 25%).
 - `calib2_realism_train.csv`: % of new spellings found in BanTH train, including calib2.
-- `method_comparison.csv`: all Phase 2b results, one row per method, model, noise and rate (originals so far).
+- `method_comparison.csv`: all Phase 2b results, one row per method, model, noise and rate (originals and M0_ensemble so far).
+
+**M0 ensemble baseline (05 §15)**
+- `m0_weights_val.csv`: val macro-F1 per weight and seed pairing for each ensemble, and the mean.
+- `m0_thresholds.csv`: val-matched thresholds of each ensemble run for each member, with val % predicted hate.
+- `m0_summary.csv`, `m0_drops.csv`: members and all ensemble versions on the 43 sets (mean, std, drop CIs).
+- `m0_vs_members.csv`: paired bootstrap of drop(ensemble version) - drop(member) for every member.
+- `m0_vs_best_member.csv`: the same gap vs the best member (smallest drop) at each setting.
+- `m0_clean.csv`: clean macro-F1 of each ensemble version minus its best clean member (paired bootstrap).
+- `m0_success.csv`: success rule per ensemble and version (fair types significant, clean check, works).
 
 **Figures (`results/figures/`)**
 - `class_balance.png`, `text_length_distribution.png`, `top30_words_per_class.png`: data exploration (01 §2).
@@ -532,6 +585,7 @@ social media) or both; they cannot be separated with these data (see C11).
 
 Not tracked (gitignored): files with comment text (`bilstm_val_errors.csv`, `char_types_train.csv`,
 `label_check_sample.csv`, `results/human/`), prediction caches (`noisy_predictions*.csv`,
-`noisy_probabilities.csv`, `noisy_probabilities_targeted.csv`, `method_eval_predictions.csv`), and
+`noisy_probabilities.csv`, `noisy_probabilities_targeted.csv`, `method_eval_predictions.csv`,
+`method_eval_probabilities.csv`), and
 `tfidf_word_top_tokens.csv`
 (caught by the `*token*` secrets pattern).
