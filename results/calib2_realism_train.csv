@@ -1,0 +1,5 @@
+noise,% new spellings in BanTH train,source
+rules (single),42.9,perturb_realism_train.csv
+multi-change,31.3,multi_realism.csv
+calibrated,36.4,this cell
+"calib2 (automatic filter, not yet human-reviewed)",36.9,this cell

@@ -208,3 +208,26 @@ def compare_alternations(counts_a, n_a, counts_b, n_b, names=("dakshina", "banth
     table = pd.DataFrame(rows)
     table["q"] = bh_fdr(table["p"])
     return table.sort_values(["q", "alternation"]).reset_index(drop=True)
+
+
+# ---------- calibrated noise v2: automatic quality filters ----------
+
+DIGRAPHS = {"kh", "gh", "ch", "jh", "th", "dh", "ph", "bh", "sh"}
+
+
+def splits_digraph(word, new_word):
+    """True if new_word inserts letters inside a digraph of word (e.g. khub -> kohub or khhub)."""
+    for tag, i1, i2, j1, j2 in SequenceMatcher(None, word, new_word, autojunk=False).get_opcodes():
+        if tag == "insert" and 0 < i1 < len(word) and word[i1 - 1:i1 + 1] in DIGRAPHS:
+            return True
+    return False
+
+
+def main_readings(roman_texts, bangla_texts):
+    """{Roman word: (main Bangla reading, share of its alignments, number of alignments)} from the
+    aligned Roman / Bangla-script comments (word_pairs in src/perturb.py)."""
+    from src.perturb import word_pairs
+    readings = {}
+    for (x, y), c in word_pairs(roman_texts, bangla_texts).items():
+        readings.setdefault(x, Counter())[y] += c
+    return {x: (r.most_common(1)[0][0], r.most_common(1)[0][1] / sum(r.values()), sum(r.values())) for x, r in readings.items()}

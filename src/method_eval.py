@@ -2,7 +2,7 @@
 same test suite, so their results can be compared fairly.
 
 Suite (all built once and loaded from data/processed/noisy/, 3 perturbation seeds each):
-  random, attested, multi-change ("multi") and calibrated ("calib") noise at 25% and 50%,
+  random, attested, multi-change ("multi") and calibrated ("calib", "calib2") noise at 25% and 50%,
   targeted key-word noise and its matched control at 50% and 100%.
 Rules noise is a weaker test and is not in the main suite. The calibrated sets are for testing
 only: no method may train on them or on their generator.
@@ -14,7 +14,7 @@ import pandas as pd
 from src.augment import bootstrap_drop, score_runs
 from src.robustness import free_gpu, predict_with_cache
 
-SUITE = {"random": (25, 50), "attested": (25, 50), "multi": (25, 50), "calib": (25, 50),
+SUITE = {"random": (25, 50), "attested": (25, 50), "multi": (25, 50), "calib": (25, 50), "calib2": (25, 50),
          "targeted": (50, 100), "control": (50, 100)}
 NOISE_SEEDS = (42, 43, 44)
 METRICS = ["macro_f1", "f1_drop", "recall_hate", "recall_drop", "precision_hate", "pred_hate_pct",
@@ -52,17 +52,24 @@ def predict_suite(names, load_fn, sets, text_col, label_col, cache_path=None, pr
     load_fn(name, proba) must return a predict function (it loads a saved model; it never trains)."""
     layout = pd.concat([pd.DataFrame({"set": s, "id": df["id"], "label": df[label_col]}) for s, df in sets.items()],
                        ignore_index=True)
-    preds = pd.read_csv(cache_path) if cache_path is not None and cache_path.exists() else layout
+    preds = layout
+    if cache_path is not None and cache_path.exists():  # reuse cached rows; new sets get predicted below
+        preds = layout.merge(pd.read_csv(cache_path), on=["set", "id", "label"], how="left")
     assert preds[["set", "id"]].equals(layout[["set", "id"]]), "cached predictions are in a different order"
-    texts = [t for df in sets.values() for t in df[text_col]]
+    texts = np.array([t for df in sets.values() for t in df[text_col]], dtype=object)
     for name in names:
-        if name in preds:
+        missing = preds[name].isna().to_numpy() if name in preds else np.ones(len(preds), dtype=bool)
+        if not missing.any():
             continue
-        values = predict_with_cache(load_fn(name, proba), texts, {})
-        preds[name] = values.round(6) if proba else values
+        values = predict_with_cache(load_fn(name, proba), list(texts[missing]), {})
+        if name not in preds:
+            preds[name] = np.nan
+        preds.loc[missing, name] = values.round(6) if proba else values
         free_gpu()
         if cache_path is not None:
             preds.to_csv(cache_path, index=False)
+    if not proba:
+        preds[names] = preds[names].astype(int)
     return preds
 
 

@@ -7,6 +7,8 @@ tfidf_word,xlmr_base,multi,25,0.0052,-0.0031,0.0134,0.107
 tfidf_word,xlmr_base,multi,50,0.0119,0.0002,0.0237,0.024
 tfidf_word,xlmr_base,calib,25,0.0047,-0.0037,0.0128,0.134
 tfidf_word,xlmr_base,calib,50,0.0106,-0.001,0.0222,0.042
+tfidf_word,xlmr_base,calib2,25,0.0067,-0.0014,0.0148,0.057
+tfidf_word,xlmr_base,calib2,50,0.016,0.0053,0.0276,0.005
 tfidf_word,xlmr_base,targeted,50,0.0058,-0.0006,0.0124,0.038
 tfidf_word,xlmr_base,targeted,100,0.0169,0.0053,0.0282,0.002
 tfidf_word,xlmr_base,control,50,-0.0005,-0.0032,0.0023,0.623
@@ -19,6 +21,8 @@ tfidf_char,xlmr_base,multi,25,-0.0023,-0.009,0.0044,0.736
 tfidf_char,xlmr_base,multi,50,-0.0031,-0.013,0.0065,0.734
 tfidf_char,xlmr_base,calib,25,-0.0051,-0.0121,0.0018,0.925
 tfidf_char,xlmr_base,calib,50,-0.0081,-0.0172,0.0008,0.956
+tfidf_char,xlmr_base,calib2,25,-0.0071,-0.0135,-0.0005,0.985
+tfidf_char,xlmr_base,calib2,50,-0.0063,-0.0157,0.0028,0.904
 tfidf_char,xlmr_base,targeted,50,-0.006,-0.0108,-0.0012,0.99
 tfidf_char,xlmr_base,targeted,100,-0.0101,-0.0179,-0.002,0.996
 tfidf_char,xlmr_base,control,50,-0.0004,-0.0027,0.0018,0.627
@@ -31,6 +35,8 @@ bilstm_fasttext,xlmr_base,multi,25,-0.0003,-0.006,0.0054,0.556
 bilstm_fasttext,xlmr_base,multi,50,-0.0016,-0.0099,0.0065,0.641
 bilstm_fasttext,xlmr_base,calib,25,-0.0027,-0.0084,0.0029,0.826
 bilstm_fasttext,xlmr_base,calib,50,-0.0084,-0.016,-0.0,0.975
+bilstm_fasttext,xlmr_base,calib2,25,-0.0027,-0.0085,0.0024,0.835
+bilstm_fasttext,xlmr_base,calib2,50,-0.0049,-0.0132,0.0031,0.883
 bilstm_fasttext,xlmr_base,targeted,50,-0.0013,-0.0057,0.0033,0.702
 bilstm_fasttext,xlmr_base,targeted,100,0.0018,-0.0063,0.0104,0.344
 bilstm_fasttext,xlmr_base,control,50,-0.0021,-0.004,-0.0002,0.984

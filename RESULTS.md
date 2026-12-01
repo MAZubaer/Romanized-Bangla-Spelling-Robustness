@@ -302,8 +302,8 @@ social media) or both; they cannot be separated with these data (see C11).
   test spellings occur in train (rules 43.55%, multi-change 31.40%). On train (Section 7.7 method):
   36.4% vs rules 42.9% and multi-change 31.3%. *Source:* 05 §14.2, `calib_checks.csv`,
   `calib_realism_train.csv`. *Status:* draft (2026-12-01); caveat C15.
-- **F14.3 One shared evaluation for every model:** `src/method_eval.py` scores any model on 37 sets
-  (clean; random, attested, multi-change, calibrated at 25/50%; targeted and control at 50/100%)
+- **F14.3 One shared evaluation for every model:** `src/method_eval.py` scores any model on 43 sets
+  (clean; random, attested, multi-change, calibrated, calib2 at 25/50%; targeted and control at 50/100%)
   and reports macro-F1 drop with 95% CI, hate recall drop, hate precision, flip rate and
   direction, paired bootstrap vs a reference model and optional threshold matching. Reference
   results for the original models reproduce earlier sections (e.g. 50% random drop: word 0.053,
@@ -314,6 +314,24 @@ social media) or both; they cannot be separated with these data (see C11).
   [0.020, 0.038]; vs XLM-R: BiLSTM -0.008 [-0.016, -0.000], char -0.008 [-0.017, +0.001], word
   +0.011 [-0.001, +0.022]. *Source:* 05 §14.3, `method_eval_reference_drops.csv`,
   `method_eval_reference_vs_xlmr.csv`. *Status:* draft (2026-12-01).
+
+- **F14.5 calib2 (AUTOMATIC FILTER, NOT YET HUMAN-REVIEWED; testing only):** the calibrated
+  generator with two automatic filters: (1) a BanTH-only rule is kept only if at least 3 of its
+  supporting train pairs, and at least half, are clean (both spellings share a main Bangla reading
+  with >= 80% of each word's alignments, and the new spelling is not English): 79 of 131 rules kept
+  (e.g. t -> to, h -> ha, k -> ke and d -> do at the start dropped; k -> ko, h -> ho, j -> jo, v -> va
+  kept); (2) any insertion inside a digraph (kh, gh, ch, jh, th, dh, ph, bh, sh) is refused. At 25%:
+  0.00% odd forms, 0.00% digraph-splitting forms (calibrated 1.62%, multi-change 1.29%, rules 0.70%),
+  1.57 letters per word (distance to real 0.02), 99.94% pass the same-word check, 0.08% of chosen
+  words left unchanged; 37.84% of new test spellings and 36.9% of train re-spellings occur in train.
+  *Source:* 05 §14.3, `calib2_rule_filter.csv`, `calib2_rules.csv`, `calib2_checks.csv`,
+  `calib2_realism_train.csv`. *Status:* draft, automatic filter, not yet human-reviewed (2026-12-01);
+  calib3 will be built from the manual review in `results/human/calib_rule_review.csv`.
+- **F14.6 Reference results on calib2 (automatic filter, not yet human-reviewed):** 50% drop word
+  0.051 [0.041, 0.062], XLM-R 0.035 [0.028, 0.043], BiLSTM 0.030 [0.023, 0.037], char 0.029
+  [0.019, 0.037]; vs XLM-R: char 25% -0.007 [-0.013, -0.001] (50%: -0.006 [-0.016, +0.003]),
+  BiLSTM not significant, word 50% +0.016 [0.005, 0.028]. *Source:* 05 §14.4,
+  `method_eval_reference_drops.csv`, `method_eval_reference_vs_xlmr.csv`. *Status:* draft (2026-12-01).
 
 ---
 
@@ -366,7 +384,9 @@ social media) or both; they cannot be separated with these data (see C11).
 - **C15 Calibrated noise is calibrated and checked on the same train data:** its rule weights come
   from BanTH train habits and its realism (36.4%) is measured on BanTH train words, so that number
   is optimistic; the odd-form filter does not catch every implausible form (e.g. khub -> kohub,
-  khhub in the 05 §14.1 examples). It is used for testing only, never for training.
+  khhub in the 05 §14.1 examples). It is used for testing only, never for training. calib2 (F14.5)
+  removes digraph-splitting forms automatically, but its rule filter is not yet human-reviewed and
+  some unusual forms remain (e.g. khub -> kcub, khubr in the 05 §14.3 examples).
 - **C14 Sensitivity checks treat failing comments as unchanged** (clean predictions), which lowers
   the amount of noise and the power of the tests (e.g. 28% of multi-change comment-runs contain an
   odd form); they show the direction of each result, not exact effect sizes.
@@ -493,6 +513,10 @@ social media) or both; they cannot be separated with these data (see C11).
 - `method_eval_reference_summary.csv`: original models on the whole suite, mean and std of all metrics.
 - `method_eval_reference_drops.csv`: bootstrap 95% CI of each original model's macro-F1 drop.
 - `method_eval_reference_vs_xlmr.csv`: paired bootstrap of drop vs XLM-R for the other original models.
+- `calib2_rule_filter.csv`: each BanTH-only rule with supporting and clean train pairs and the keep decision (automatic filter, not yet human-reviewed).
+- `calib2_rules.csv`: calib2 rule table (Dakshina rules with BanTH weights + kept BanTH-only rules); testing only.
+- `calib2_checks.csv`: odd forms, digraph-splitting forms, same-word check, % seen in train, letters changed, distance to real, words left unchanged (rules, multi-change, calibrated, calib2; 25%).
+- `calib2_realism_train.csv`: % of new spellings found in BanTH train, including calib2.
 - `method_comparison.csv`: all Phase 2b results, one row per method, model, noise and rate (originals so far).
 
 **Figures (`results/figures/`)**
