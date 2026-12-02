@@ -1,0 +1,11 @@
+model,clean,random,attested,multi
+tfidf_word,0.7498,0.6972,0.7366,0.6925
+tfidf_char,0.7686,0.7391,0.7702,0.7293
+key_tfidf_word_K1,0.76,0.6977,0.7481,0.705
+key_tfidf_char_K1,0.7694,0.7361,0.7607,0.722
+key_tfidf_word_K2,0.7615,0.7084,0.7585,0.7067
+key_tfidf_char_K2,0.7748,0.7306,0.7692,0.7299
+key_tfidf_word_K3,0.7533,0.7099,0.7522,0.7481
+key_tfidf_char_K3,0.7386,0.7148,0.7374,0.73
+key_tfidf_word_K2.5,0.7526,0.6913,0.751,0.7279
+key_tfidf_char_K2.5,0.7653,0.7296,0.7628,0.7415

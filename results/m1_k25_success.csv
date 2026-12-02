@@ -1,0 +1,5 @@
+model,version,chosen_level,fair_types_significant,which,clean_diff,clean_ok,works,random_significant,fair_types_worse
+key_tfidf_word_K2.5,threshold 0.5,False,3,"calib2, targeted, multi",0.0079,True,True,False,none
+key_tfidf_word_K2.5,threshold matched,False,3,"calib2, targeted, multi",0.0073,True,True,False,none
+key_tfidf_char_K2.5,threshold 0.5,False,1,targeted,-0.0065,False,False,False,none
+key_tfidf_char_K2.5,threshold matched,False,2,"targeted, multi",-0.0072,False,False,False,none

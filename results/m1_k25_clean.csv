@@ -1,0 +1,5 @@
+model,reference,clean_f1,clean_f1_ref,clean_diff,ci_low,ci_high
+key_tfidf_word_K2.5,tfidf_word,0.7539,0.746,0.0079,-0.0028,0.0194
+key_tfidf_word_K2.5_tm,tfidf_word,0.7534,0.746,0.0073,-0.0024,0.0184
+key_tfidf_char_K2.5,tfidf_char,0.7637,0.7702,-0.0065,-0.0166,0.0035
+key_tfidf_char_K2.5_tm,tfidf_char,0.763,0.7702,-0.0072,-0.0174,0.0031

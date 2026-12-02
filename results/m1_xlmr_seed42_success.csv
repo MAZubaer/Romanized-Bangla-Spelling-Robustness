@@ -1,0 +1,3 @@
+model,fair_types_significant,which,clean_diff,clean_ok,works,fair_types_worse
+key_xlmr_base_K2,1,targeted,-0.0245,False,False,none
+key_xlmr_base_K2_tm,0,none,-0.0173,False,False,none

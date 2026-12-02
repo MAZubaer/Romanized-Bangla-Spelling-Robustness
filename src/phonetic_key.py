@@ -5,10 +5,12 @@ pronunciation become the same string (valo, bhalo -> balo). The rules were writt
 Bangla phonetics BEFORE any testing; they are not taken from the Dakshina rules, the Section 13
 habits or the noisy test sets.
 
-Three levels, each adding to the one before:
+Planned levels (LEVELS), each adding to the one before:
   K1: lowercase + collapse repeated letters.
   K2: K1 + merge consonant spellings that name one Bangla sound (digraphs before single letters).
   K3: K2 + vowels: the first letter's vowel is reduced to a class, other vowels are dropped.
+One small fix after the first test (stopping rule), also written before it was tested:
+  K2.5: K2 + merge similar vowels (a/o, i/ee/y, u/oo) while KEEPING every vowel in its place.
 
 The key is applied to every run of letters a-z in a text; digits, emojis and punctuation are
 kept as they are (so "bol6i" is keyed as "bol" + "6" + "i").
@@ -34,6 +36,16 @@ RULES = [
     ("K2", "q -> k", "Bangla has no q sound; q writes ক"),
     ("K2", "digraphs are replaced before single letters, then repeated letters collapse again",
      "kh must become k before h could be read on its own; kkh -> kh -> k"),
+    ("K2.5", "ee -> i and oo -> u when the vowel is written exactly twice (before repeated letters collapse); "
+     "a run of 3 or more is stretching and collapses to one letter as in K1",
+     "English-style ee and oo write ই/ঈ (i) and উ/ঊ (u) (bhai / bhaee, khub / khoob); a longer run only adds emphasis (nooo)"),
+    ("K2.5", "o -> a", "the inherent vowel অ (between a and o) is written o or a (kotha / katha, mon / man); "
+     "this also joins আ (a) and ও (o) (accepted)"),
+    ("K2.5", "y -> i", "ই/ঈ and the glide য় are written i, y or ee (ki / ky, hoye / hoie); one class"),
+    ("K2.5", "u and e stay; every vowel stays in its place; repeated letters collapse again",
+     "উ (u), এ (e) and ই (i) are different sounds; unlike K3 no vowel is dropped, so syllables are kept"),
+    ("K2.5", "e and ae are NOT merged",
+     "ae mostly writes two sounds, আ + য়/এ (khae, jae), so e = ae would join jae (goes) with je (who)"),
     ("K3", "first letter: a, o -> a; i, y -> i (u and e stay)",
      "the inherent vowel অ is written a or o, and ই/ঈ (i, ee, y) are one sound; a word-initial vowel is kept "
      "because it often separates words"),
@@ -45,22 +57,33 @@ RULES = [
 K2_MAP = {"kh": "k", "gh": "g", "ch": "c", "jh": "j", "th": "t", "dh": "d", "ph": "f", "bh": "b", "sh": "s",
           "v": "b", "z": "j", "q": "k"}
 K2_PATTERN = re.compile("kh|gh|ch|jh|th|dh|ph|bh|sh|v|z|q")  # digraphs first: the regex tries them in this order
+K25_DOUBLE = re.compile(r"(?<!e)ee(?!e)|(?<!o)oo(?!o)")      # exactly two e's or o's
+K25_DOUBLE_MAP = {"ee": "i", "oo": "u"}
+K25_MAP = {"o": "a", "y": "i"}
+K25_PATTERN = re.compile("[oy]")
 K3_FIRST = {"o": "a", "y": "i"}
 VOWELS = re.compile("[aeiouy]")
 REPEATS = re.compile(r"([a-z])\1+")
 LETTERS = re.compile("[a-z]+")
-LEVELS = ("K1", "K2", "K3")
+LEVELS = ("K1", "K2", "K3")               # planned levels (first test)
+FIX_LEVEL = "K2.5"                        # the one small fix
+ALL_LEVELS = ("K1", "K2", "K2.5", "K3")
 
 
 def key_word(word, level):
-    """Phonetic key of one word of letters a-z at level K1, K2 or K3."""
-    assert level in LEVELS, level
-    w = REPEATS.sub(r"\1", word.lower())
+    """Phonetic key of one word of letters a-z at level K1, K2, K2.5 or K3."""
+    assert level in ALL_LEVELS, level
+    w = word.lower()
+    if level == "K2.5":
+        w = K25_DOUBLE.sub(lambda m: K25_DOUBLE_MAP[m.group()], w)
+    w = REPEATS.sub(r"\1", w)
     if level == "K1":
         return w
     w = REPEATS.sub(r"\1", K2_PATTERN.sub(lambda m: K2_MAP[m.group()], w))
     if level == "K2":
         return w
+    if level == "K2.5":
+        return REPEATS.sub(r"\1", K25_PATTERN.sub(lambda m: K25_MAP[m.group()], w))
     return REPEATS.sub(r"\1", K3_FIRST.get(w[0], w[0]) + VOWELS.sub("", w[1:]))
 
 

@@ -1,0 +1,11 @@
+model,C,val_macro_f1
+key_tfidf_word_K2.5,0.1,0.7249
+key_tfidf_word_K2.5,0.3,0.7399
+key_tfidf_word_K2.5,1.0,0.7493
+key_tfidf_word_K2.5,3.0,0.7526
+key_tfidf_word_K2.5,10.0,0.7491
+key_tfidf_char_K2.5,0.1,0.7478
+key_tfidf_char_K2.5,0.3,0.7597
+key_tfidf_char_K2.5,1.0,0.7652
+key_tfidf_char_K2.5,3.0,0.7653
+key_tfidf_char_K2.5,10.0,0.7568
