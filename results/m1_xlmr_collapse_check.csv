@@ -1,0 +1,10 @@
+model,seed,min_train_loss,best_val_macro_f1,val_hate_pct,val_p_std,collapsed
+xlmr_base,42,0.4011,0.774,29.6574,0.3246,False
+xlmr_base,43,0.4048,0.7767,28.9615,0.3801,False
+xlmr_base,44,0.4579,0.7628,28.5064,0.3198,False
+aug_xlmr_base,42,0.4004,0.7662,,,False
+aug_xlmr_base,43,0.337,0.779,,,False
+aug_xlmr_base,44,0.3358,0.7689,,,False
+key_xlmr_base_K2,42,0.4725,0.763,31.9058,0.3435,False
+key_xlmr_base_K2,43,0.6948,0.4172,0.0,0.0,True
+key_xlmr_base_K2,44,0.4542,0.7681,28.9347,0.3255,False
