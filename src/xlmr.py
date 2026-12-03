@@ -1,5 +1,8 @@
 """Fine-tuning helpers for XLM-RoBERTa: a plain PyTorch loop with fp16 mixed precision."""
 
+import re
+
+import numpy as np
 import torch
 from torch import nn
 from torch.utils.data import DataLoader, Dataset
@@ -20,6 +23,128 @@ class EncodedDataset(Dataset):
         item = {key: values[i] for key, values in self.encodings.items()}
         item["labels"] = self.labels[i]
         return item
+
+
+class SampledEncoder:
+    """M5 version 1 (models sr_*; kept because a reported run used it): subword regularization with
+    the sentencepiece library's own sampling. NOT reproducible: its random seed has no effect here.
+    Use UnigramSampler (version 2) for new runs.
+    Every call splits a text with a newly sampled segmentation of XLM-R's SentencePiece unigram model
+    and returns XLM-R input ids (<s> ... </s>, cut to max_len). alpha=None gives the normal split.
+    (In transformers 5 the XLM-R tokenizer ignores sp_model_kwargs, so it cannot sample.)"""
+
+    def __init__(self, tokenizer, alpha=None, max_len=128, nbest_size=-1):
+        import sentencepiece as spm
+
+        self.sp = spm.SentencePieceProcessor(model_file=tokenizer.vocab_file)
+        self.tokenizer, self.alpha, self.max_len, self.nbest_size = tokenizer, alpha, max_len, nbest_size
+
+    def pieces(self, text):
+        if self.alpha is None:
+            return self.sp.encode(text, out_type=str)
+        return self.sp.encode(text, out_type=str, enable_sampling=True, nbest_size=self.nbest_size, alpha=self.alpha)
+
+    def __call__(self, text):
+        ids = self.tokenizer.convert_tokens_to_ids(self.pieces(text))[: self.max_len - 2]
+        return [self.tokenizer.cls_token_id] + ids + [self.tokenizer.sep_token_id]
+
+
+class UnigramSampler:
+    """M5 version 2 (models sr2_*): subword regularization (Kudo 2018, all segmentations, i.e.
+    nbest_size -1), reproducible with a numpy random generator.
+
+    Each word (XLM-R pieces never cross a word boundary) gets a lattice of every way to cut it into
+    pieces of XLM-R's unigram vocabulary (score = log-probability; an unknown character gets the
+    lowest score - 10, as in sentencepiece). A split is sampled with probability proportional to
+    exp(alpha * total score): forward pass (sum over all paths), then backward sampling.
+    alpha=None gives the most likely split, the same ids as the XLM-R tokenizer. Lower alpha = more
+    varied splits. A run of unknown characters becomes one <unk>, as in the tokenizer."""
+
+    def __init__(self, tokenizer, alpha=None, max_len=128, seed=42):
+        import sentencepiece as spm
+
+        self.sp = spm.SentencePieceProcessor(model_file=tokenizer.vocab_file)
+        self.tokenizer, self.alpha, self.max_len = tokenizer, alpha, max_len
+        normal = [i for i in range(self.sp.get_piece_size())
+                  if not (self.sp.is_unknown(i) or self.sp.is_control(i) or self.sp.is_unused(i))]
+        self.score = {self.sp.id_to_piece(i): self.sp.get_score(i) for i in normal}
+        self.unk_score = min(self.score.values()) - 10.0
+        self.max_piece = max(len(p) for p in self.score)
+        self.cache = {}
+        self.reseed(seed)
+
+    def reseed(self, seed):
+        self.rng = np.random.default_rng(seed)
+
+    def _lattice(self, word):
+        """For every end position j: the pieces word[i:j] that can end there (starts, pieces,
+        cumulative sampling probabilities) and the most likely piece ending there."""
+        if word in self.cache:
+            return self.cache[word]
+        n, theta = len(word), (self.alpha if self.alpha is not None else 1.0)
+        ends = [[] for _ in range(n + 1)]
+        for i in range(n):
+            has_single = False
+            for j in range(i + 1, min(n, i + self.max_piece) + 1):
+                if word[i:j] in self.score:
+                    ends[j].append((i, word[i:j], self.score[word[i:j]]))
+                    has_single |= j == i + 1
+            if not has_single:
+                ends[i + 1].append((i, word[i], self.unk_score))
+        forward, best_score = np.full(n + 1, -np.inf), np.full(n + 1, -np.inf)
+        forward[0] = best_score[0] = 0.0
+        table, best = [None] * (n + 1), [None] * (n + 1)
+        for j in range(1, n + 1):
+            logw = np.array([forward[i] + theta * s for i, _, s in ends[j]])
+            forward[j] = np.logaddexp.reduce(logw)
+            table[j] = (np.array([i for i, _, _ in ends[j]]), [p for _, p, _ in ends[j]], np.cumsum(np.exp(logw - forward[j])))
+            path = [best_score[i] + s for i, _, s in ends[j]]
+            best[j] = int(np.argmax(path))
+            best_score[j] = path[best[j]]
+        self.cache[word] = (table, best)
+        return self.cache[word]
+
+    def _word_pieces(self, word):
+        table, best = self._lattice(word)
+        out, j = [], len(word)
+        while j > 0:
+            starts, pieces, cum = table[j]
+            if self.alpha is None:
+                k = best[j]
+            else:
+                k = min(int(np.searchsorted(cum, self.rng.random() * cum[-1])), len(pieces) - 1)
+            out.append(pieces[k])
+            j = int(starts[k])
+        return out[::-1]
+
+    def pieces(self, text):
+        normalized = "".join(self.sp.encode(text, out_type=str))
+        out = []
+        for word in re.findall("▁[^▁]*|[^▁]+", normalized):
+            for p in self._word_pieces(word):
+                if out and p not in self.score and out[-1] not in self.score:
+                    out[-1] += p
+                else:
+                    out.append(p)
+        return out
+
+    def __call__(self, text):
+        ids = self.tokenizer.convert_tokens_to_ids(self.pieces(text))[: self.max_len - 2]
+        return [self.tokenizer.cls_token_id] + ids + [self.tokenizer.sep_token_id]
+
+
+class SampledDataset(Dataset):
+    """Training comments encoded again every time an item is read, so every epoch sees new subword splits."""
+
+    def __init__(self, texts, labels, encoder):
+        self.texts, self.labels, self.encoder = list(texts), list(labels), encoder
+
+    def __len__(self):
+        return len(self.labels)
+
+    def __getitem__(self, i):
+        ids = self.encoder(self.texts[i])
+        return {"input_ids": ids, "attention_mask": [1] * len(ids), "labels": self.labels[i]}
 
 
 def make_xlmr_loader(texts, labels, tokenizer, max_len, batch_size, shuffle, seed=42):
@@ -95,12 +220,20 @@ def predict_proba_xlmr(model, loader, device):
 
 def fine_tune_xlmr(model_name, tokenizer, train_texts, train_labels, val_texts, val_labels, out_dir, seed,
                    device, max_len=128, batch_size=16, lr=2e-5, warmup=0.1, schedule_epochs=7, max_epochs=4,
-                   patience=1):
+                   patience=1, train_encoder=None, history_path=None):
     """Fine-tune XLM-R as in Section 6 (schedule B): the learning rate schedule is planned for
     `schedule_epochs`, but training stops after `max_epochs`, or earlier when val macro-F1 has not
     improved for `patience` epochs. Class weights come from train_labels. The best epoch is saved
-    to out_dir. Returns the history (one dict per epoch)."""
+    to out_dir. Returns the history (one dict per epoch).
+    train_encoder (optional, M5): a UnigramSampler (version 2) or SampledEncoder (version 1) used for
+    the TRAIN texts only (new subword splits every epoch), seeded with `seed`; val always uses the
+    normal tokenizer, and the normal tokenizer is saved.
+    history_path (optional): the history CSV is rewritten after EVERY epoch, so a crash keeps the
+    finished epochs. Python and GPU caches are freed after every epoch."""
+    import gc
     import time
+
+    import pandas as pd
 
     import numpy as np
     from sklearn.metrics import f1_score
@@ -109,7 +242,18 @@ def fine_tune_xlmr(model_name, tokenizer, train_texts, train_labels, val_texts, 
     from src.config import set_seed
 
     set_seed(seed)
-    train_loader = make_xlmr_loader(train_texts, train_labels, tokenizer, max_len, batch_size, shuffle=True, seed=seed)
+    if train_encoder is None:
+        train_loader = make_xlmr_loader(train_texts, train_labels, tokenizer, max_len, batch_size, shuffle=True, seed=seed)
+    else:
+        if hasattr(train_encoder, "reseed"):
+            train_encoder.reseed(seed)
+        else:
+            import sentencepiece as spm
+
+            spm.set_random_generator_seed(seed)
+        train_loader = DataLoader(SampledDataset(train_texts, train_labels, train_encoder), batch_size=batch_size,
+                                  shuffle=True, collate_fn=DataCollatorWithPadding(tokenizer),
+                                  generator=torch.Generator().manual_seed(seed), num_workers=0, pin_memory=False)
     val_loader = make_xlmr_loader(val_texts, val_labels, tokenizer, max_len, batch_size, shuffle=False)
     model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2).to(device)
 
@@ -129,6 +273,10 @@ def fine_tune_xlmr(model_name, tokenizer, train_texts, train_labels, val_texts, 
         history.append({"epoch": epoch, "train_loss": round(loss, 4), "val_macro_f1": round(val_f1, 4),
                         "minutes": round((time.time() - start) / 60, 1)})
         print(f"seed {seed}", history[-1], flush=True)
+        if history_path is not None:
+            pd.DataFrame(history).to_csv(history_path, index=False)
+        gc.collect()
+        torch.cuda.empty_cache()
         if val_f1 > best_f1:
             best_f1, bad_epochs = val_f1, 0
             model.save_pretrained(out_dir)
@@ -138,7 +286,6 @@ def fine_tune_xlmr(model_name, tokenizer, train_texts, train_labels, val_texts, 
             if bad_epochs >= patience:
                 break
     del model, optimizer, scheduler, scaler
-    import gc
     gc.collect()
     torch.cuda.empty_cache()
     return history
