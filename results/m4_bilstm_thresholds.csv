@@ -1,0 +1,7 @@
+column,threshold,val_hate_pct,val_hate_pct_original
+aug_bilstm_fasttext_seed42,0.497,30.5139,30.621
+cons_bilstm_fasttext_l0.5_seed42,0.4726,28.7741,30.621
+aug_bilstm_fasttext_seed43,0.6283,32.7088,23.5278
+cons_bilstm_fasttext_l0.5_seed43,0.493,23.0996,23.5278
+aug_bilstm_fasttext_seed44,0.4466,27.3822,30.4069
+cons_bilstm_fasttext_l0.5_seed44,0.472,28.1049,30.4069

@@ -1,0 +1,6 @@
+model,epochs,min_train_ce,best_val_macro_f1,val_hate_pct,minutes,collapsed
+cons_bilstm_fasttext_l0.5_seed42,8,0.4494,0.7565,28.7741,4.16,False
+cons_bilstm_fasttext_l1_seed42,8,0.4492,0.7594,28.6135,4.33,False
+cons_bilstm_fasttext_l2_seed42,8,0.4515,0.7595,28.3994,4.16,False
+cons_bilstm_fasttext_l0.5_seed43,7,0.4606,0.7638,23.0996,3.98,False
+cons_bilstm_fasttext_l0.5_seed44,10,0.4239,0.7677,28.1049,5.58,False

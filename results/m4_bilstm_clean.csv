@@ -1,0 +1,7 @@
+model,reference,clean_f1,clean_f1_ref,clean_diff,ci_low,ci_high
+cons_bilstm_fasttext_l0.5,bilstm_fasttext,0.7605,0.7543,0.0063,0.0007,0.0119
+cons_bilstm_fasttext_l0.5_tm,bilstm_fasttext,0.7607,0.7543,0.0064,0.0008,0.0122
+cons_bilstm_fasttext_l0.5,aug_bilstm_fasttext,0.7605,0.757,0.0035,-0.0032,0.0097
+cons_bilstm_fasttext_l0.5_tm,aug_bilstm_fasttext_tm,0.7607,0.7563,0.0044,-0.0012,0.0099
+aug_bilstm_fasttext,bilstm_fasttext,0.757,0.7543,0.0027,-0.0039,0.0092
+aug_bilstm_fasttext_tm,bilstm_fasttext,0.7563,0.7543,0.002,-0.0044,0.008

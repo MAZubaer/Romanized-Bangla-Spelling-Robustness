@@ -1,0 +1,5 @@
+model,reference,fair_types_significant,which,clean_diff,clean_ok,works,weaker_tests_significant,fair_types_worse
+cons_bilstm_fasttext_l0.5,bilstm_fasttext,0,none,0.0063,True,False,none,none
+cons_bilstm_fasttext_l0.5_tm,bilstm_fasttext,0,none,0.0064,True,False,none,none
+cons_bilstm_fasttext_l0.5,aug_bilstm_fasttext,0,none,0.0035,True,False,none,targeted_att
+cons_bilstm_fasttext_l0.5_tm,aug_bilstm_fasttext_tm,0,none,0.0044,True,False,none,none
