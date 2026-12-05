@@ -1,0 +1,2 @@
+model,column,threshold,val_hate_pct_sr2,val_hate_pct_original,note
+sr2_xlmr_base_a0.1,sr2_xlmr_base_a0.1_seed42,0.5462,32.2805,29.6574,"one seed (42), observation only; M5 failed on val (clean val -0.037); not a method result"

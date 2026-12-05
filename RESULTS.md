@@ -1,6 +1,6 @@
 # Results record: Robustness of Romanized Bangla Hate Speech Classification to Spelling Variation
 
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-06
 
 **Current DRAFT target message** (draft, to confirm after the human realism tests):
 "Romanized Bangla hate classifiers look robust to random spelling variation, but re-spelling
@@ -81,6 +81,15 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
    `m1_vs_original.csv`, `m1_success.csv`, `m1_k25_success.csv`, `m1_xlmr_clean.csv`,
    `m1_xlmr_vs_original.csv`, `m1_xlmr_success.csv`, `m1_xlmr_collapse_check.csv`.
    *Status:* draft (M1 final result, 2026-12-02).
+9. **Subword regularization costs XLM-R accuracy and fails on val (M5).** Fine-tuning XLM-R on
+   sampled subword splits (alpha 0.1, chosen on val) lowers clean val macro-F1 from 0.774 to 0.737
+   (-0.037, seed 42), more than the 0.005 limit, so M5 fails on val; its smaller val drops (mean
+   0.018 vs 0.030) come with this lower starting point and more predicted hate. 2 of 3 M5 fine-tuning
+   runs collapsed, vs 0 of 6 earlier XLM-R runs. A one-seed test observation (not a method result)
+   shows the same pattern: clean -0.026, smaller drops mainly through a smaller hate recall drop,
+   lower hate precision, and no clear reduction of the extra flips on unseen spellings (F17.6-F17.7).
+   *Source:* 05 §17, `m5_alpha_choice_val.csv`, `m5_collapse_check.csv`, `m5_seed42_obs_clean.csv`,
+   `m5_seed42_obs_extra_flips.csv`. *Status:* draft (M5 final result, 2026-12-06).
 
 ---
 
@@ -491,7 +500,7 @@ social media) or both; they cannot be separated with these data (see C11).
   `m1_success.csv`, `m1_k25_success.csv`, `m1_xlmr_success.csv`, `method_comparison.csv`.
   *Status:* draft (2026-12-02).
 
-### Section 17: M5 subword regularization for XLM-R (notebook 05; Stage 1 done, alpha chosen on val)
+### Section 17: M5 subword regularization for XLM-R (notebook 05; done: failed on val)
 
 - **F17.1 Method and sampler:** XLM-R is fine-tuned with sampled SentencePiece splits of the TRAIN
   texts (unigram model, all segmentations, Kudo 2018; cf. BPE-dropout, Provilkov et al. 2020); val
@@ -514,10 +523,10 @@ social media) or both; they cannot be separated with these data (see C11).
   collapsed (train loss 0.697, 0.683, 0.691, never below 0.68; epoch 3 predicted hate for every val
   comment, val 0.221; the saved epoch-2 model has val 0.668 and predicts 24.9% hate; 33.2 min).
   Version 1 alpha 0.1 collapsed (train loss 0.697, one class on val; label "sentencepiece sampler,
-  not reproducible, collapsed"). Observation: 2 of 3 M5 runs collapsed (original XLM-R seed 42:
-  lowest train loss 0.401). The first sr2 alpha 0.1 run crashed in epoch 3 (out of memory) and was
-  re-run under the crash-recovery rule; epochs 1-2 of the re-run reproduce it exactly (train loss
-  0.6738, 0.5853; val 0.666, 0.7294). *Source:* 05 §17.2, `m5_training_curves.csv`,
+  not reproducible, collapsed"). Observation: 2 of 3 M5 runs collapsed, vs 0 of 6 earlier XLM-R runs
+  (3 original, 3 augmented; F16.11). The first sr2 alpha 0.1 run crashed in epoch 3 (out of
+  memory) and was re-run under the crash-recovery rule; epochs 1-2 of the re-run reproduce it
+  exactly (train loss 0.6738, 0.5853; val 0.666, 0.7294). *Source:* 05 §17.2, `m5_training_curves.csv`,
   `m5_collapse_check.csv`, `m5_sr2_history_a0.1_seed42.csv`, `m5_sr2_history_a0.3_seed42.csv`,
   `m5_history_a0.1_seed42.csv`. *Status:* draft (2026-12-06).
 - **F17.4 Alpha chosen on val: 0.1** (the only non-collapsed version 2 run; pre-registered
@@ -525,8 +534,38 @@ social media) or both; they cannot be separated with these data (see C11).
   accurate than the original XLM-R (clean macro-F1 0.7366 vs 0.7740, -0.037) and drops less under
   noise at 50% (mean 0.018 vs 0.030; random 0.025 vs 0.038, multi-change 0.025 vs 0.051, attested
   0.003 vs 0.002), but it also predicts more hate (32.3% vs 29.7% of val), so the smaller drops are
-  partly a lower clean starting point. Not yet tested on test (Stage 3). *Source:* 05 §17.2,
+  partly a lower clean starting point. Not tested on test (F17.5). *Source:* 05 §17.2,
   `m5_alpha_choice_val.csv`. *Status:* draft (2026-12-06).
+- **F17.5 Final M5 result: fails on val.** At alpha 0.1 the clean val loss (-0.037) is far beyond
+  the success rule's 0.005 limit, and 2 of 3 M5 runs collapsed (F17.3). The run was not
+  undertrained: val macro-F1 had peaked at epoch 3 (0.7361; 0.7348 at epoch 4) while only the train
+  loss was still falling, so the one allowed small fix (up to 7 epochs) would not change the model
+  and was not run. Decision (user, 2026-12-06): record M5 as failed; no further training, no seeds
+  43 and 44. *Source:* `m5_alpha_choice_val.csv`, `m5_sr2_history_a0.1_seed42.csv`.
+  *Status:* draft (2026-12-06).
+- **F17.6 One-seed test observation (seed 42 only; not a method result):** sr2 alpha 0.1 vs the
+  original XLM-R seed 42 on the 43 test sets. Clean macro-F1 0.747 vs 0.773 (-0.026 [-0.039,
+  -0.013]; threshold matched, threshold 0.546: -0.019 [-0.032, -0.006]). At threshold 0.5 its drop
+  is smaller on random (25%: -0.010 [-0.018, -0.002]; 50%: -0.018 [-0.029, -0.007]), targeted (50%:
+  -0.012 [-0.017, -0.006]; 100%: -0.021 [-0.031, -0.013]), multi-change 50% (-0.012 [-0.023,
+  -0.001]), calib 50% and attested 25% (-0.006 [-0.011, -0.000]); with threshold matching targeted
+  (100%: -0.019 [-0.029, -0.009]), random 50% (-0.013 [-0.024, -0.003]) and calib 50% stay
+  significant, multi-change 50% does not (-0.011 [-0.022, +0.000]). The gain is mostly in hate
+  recall (recall drop targeted 100%: 0.035 vs 0.111; random 50%: 0.044 vs 0.097), with lower hate
+  precision (random 50%: 0.586 vs 0.634) and similar flip rates (random 50%: 10.9% vs 10.7%) that
+  go to hate more often (5.1% vs 3.9% of comments). The success rule, applied to this one seed,
+  fails on the clean check (3 fair types at 0.5, 1 threshold matched). 30 rows in
+  `method_comparison.csv` (method M5_subword_reg; new column `note`: "one seed (42), observation
+  only; M5 failed on val; not a method result"). *Source:* 05 §17.3, `m5_seed42_obs_thresholds.csv`,
+  `m5_seed42_obs_clean.csv`, `m5_seed42_obs_summary.csv`, `m5_seed42_obs_vs_original.csv`,
+  `m5_seed42_obs_success.csv`. *Status:* draft (2026-12-06).
+- **F17.7 Mechanism test, seen vs unseen spellings (Section 8 analysis, seed 42 only):** on the
+  rules and random sets (56.4% and 75.5% of new spellings unseen in train), subword sampling does not
+  clearly reduce the extra flips on unseen spellings. Extra flips (has unseen minus all seen,
+  percentage points), sr2 minus original: -1.35 to +0.98 across the 8 settings (6 of 8 negative,
+  all 4 rules settings negative), every paired bootstrap 95% CI includes 0; with one changed word,
+  random 50%: original 6.53% -> 9.08% (+2.55), sr2 6.53% -> 8.73% (+2.21). *Source:* 05 §17.3,
+  `m5_seed42_obs_seen_unseen.csv`, `m5_seed42_obs_extra_flips.csv`. *Status:* draft (2026-12-06).
 
 ---
 
@@ -547,6 +586,7 @@ social media) or both; they cannot be separated with these data (see C11).
 | "XLM-R on K2 text loses accuracy (-0.0245)" (headline 8 and F16.9, seed 42 only, 2026-12-02) | Seeds 42 and 44: -0.0092 [-0.0177, -0.0006] at threshold 0.5, -0.0045 [-0.0129, +0.0044] threshold matched; seed 44 keyed is above its original (0.772 vs 0.766) (`m1_xlmr_clean.csv`, F16.12) | One seed overstated the loss; seed 43 collapsed and is excluded by the collapse rule (F16.11) | 2026-12-02 |
 | "The key's robustness gain appears for XLM-R only at threshold 0.5" (F16.10, seed 42, 2026-12-02) | Seeds 42 and 44 with threshold matching: targeted 100% -0.009 [-0.015, -0.002] (`m1_xlmr_vs_original.csv`, F16.12) | With two seeds the targeted gain survives threshold matching; F16.10 replaced by F16.13 | 2026-12-02 |
 | Rule order in `extract_rules()` and Section 7 realism counts (2026-11-30) | Tie-break fix: same 391 rules; realism per-type counts changed by up to 10, totals and percentages identical (42.9%) | Ties in rule counts were ordered by Python's set order; the saved noisy sets stay official | 2026-11-30 |
+| "Part of the M5 alpha 0.1 clean loss may come from the 4-epoch cap" (C21, 2026-12-06) | Val macro-F1 fell at epoch 4 (0.7361 -> 0.7348), so patience 1 ends the run there (`m5_sr2_history_a0.1_seed42.csv`) | Only the train loss was still falling; with a 7-epoch cap the run would stop at the same epoch, so the cap did not limit it | 2026-12-06 |
 
 ---
 
@@ -622,9 +662,9 @@ social media) or both; they cannot be separated with these data (see C11).
   about 2 GB of system RAM free; the low-RAM mode (word cache cleared between epochs, 200 MB shard
   saves) was checked not to change results (same sampled epoch; identical reloaded weights). The
   alpha 0.3 collapse rests on the loss criterion only (lowest 0.683 vs the 0.68 limit); its saved
-  model predicts both classes. Schedule B stops at 4 epochs, and the alpha 0.1 train loss was still
-  falling (0.512 vs 0.401 for the original at epoch 4), so part of its clean loss may come from the
-  fixed schedule (not tested).
+  model predicts both classes. The alpha 0.1 train loss was still falling at epoch 4 (0.512 vs 0.401
+  for the original), but val macro-F1 was not (0.7361 at epoch 3, 0.7348 at epoch 4), so early
+  stopping, not the 4-epoch cap, ended the run.
 
 ---
 
@@ -639,11 +679,11 @@ social media) or both; they cannot be separated with these data (see C11).
   matching on targeted noise; F12.5-F12.8.)
 - **Step 7 follow-up (open):** whether BanTH-weighted rules (F13.3) would give more realistic noise;
   whether region or writing style drives the differences (needs a careful-style Bangladeshi source).
-- **Phase 2b:** robustness methods M5 (subword regularization), M4 (consistency training), M10
-  (combined, if justified), each scored with `src/method_eval.py` against the reference results of
+- **Phase 2b:** robustness methods M4 (consistency training) and M10 (combined, if justified),
+  each scored with `src/method_eval.py` against the reference results of
   F14.3 (test suite and evaluation done; M0 ensemble done and does not work, F15.5; M1 phonetic
   key done, F16.13: helps word TF-IDF and the BiLSTM, not XLM-R; only the keyed BiLSTM passes,
-  narrowly; M5 Stage 1 done, alpha 0.1 chosen on val, F17.4; Stages 2-3 open).
+  narrowly; M5 subword regularization done, failed on val, F17.5).
 - **Should the target message mention the phonetic key? (open)** The draft says "lookup
   normalization does not help" (Section 9.2); the phonetic key (a different normalization) helps
   models trained from scratch on key-word noise and passes the success rule only for the BiLSTM,
@@ -756,7 +796,7 @@ social media) or both; they cannot be separated with these data (see C11).
 - `calib2_rules.csv`: calib2 rule table (Dakshina rules with BanTH weights + kept BanTH-only rules); testing only.
 - `calib2_checks.csv`: odd forms, digraph-splitting forms, same-word check, % seen in train, letters changed, distance to real, words left unchanged (rules, multi-change, calibrated, calib2; 25%).
 - `calib2_realism_train.csv`: % of new spellings found in BanTH train, including calib2.
-- `method_comparison.csv`: all Phase 2b results, one row per method, model, noise and rate (originals, M0_ensemble and M1_phonetic_key so far; column `collapsed_runs_excluded` names excluded collapsed runs, F16.11).
+- `method_comparison.csv`: all Phase 2b results, one row per method, model, noise and rate (originals, M0_ensemble, M1_phonetic_key and M5_subword_reg so far; column `collapsed_runs_excluded` names excluded collapsed runs, F16.11; column `note` marks the M5 rows as a one-seed observation, F17.6).
 
 **M0 ensemble baseline (05 §15)**
 - `m0_weights_val.csv`: val macro-F1 per weight and seed pairing for each ensemble, and the mean.
@@ -797,6 +837,8 @@ social media) or both; they cannot be separated with these data (see C11).
 - `m5_training_curves.csv`: train loss, val macro-F1 and minutes per epoch of the original XLM-R seed 42 and every M5 run.
 - `m5_collapse_check.csv`: collapse check of every M5 run with its version label.
 - `m5_alpha_choice_val.csv`: clean and noisy val macro-F1, val % predicted hate and drops (alpha choice).
+- `m5_seed42_obs_thresholds.csv`, `m5_seed42_obs_summary.csv`, `m5_seed42_obs_drops.csv`, `m5_seed42_obs_vs_original.csv`, `m5_seed42_obs_clean.csv`, `m5_seed42_obs_success.csv`: sr2 alpha 0.1 seed 42 vs original XLM-R seed 42 on the 43 sets (one seed, observation only; column `note`).
+- `m5_seed42_obs_seen_unseen.csv`, `m5_seed42_obs_extra_flips.csv`: Section 8 seen vs unseen analysis for the same two models (flip rate and hate recall drop per group; extra flips with paired bootstrap CI).
 
 **Figures (`results/figures/`)**
 - `class_balance.png`, `text_length_distribution.png`, `top30_words_per_class.png`: data exploration (01 §2).
@@ -812,6 +854,7 @@ social media) or both; they cannot be separated with these data (see C11).
 Not tracked (gitignored): files with comment text (`bilstm_val_errors.csv`, `char_types_train.csv`,
 `label_check_sample.csv`, `results/human/`), prediction caches (`noisy_predictions*.csv`,
 `noisy_probabilities.csv`, `noisy_probabilities_targeted.csv`, `method_eval_predictions.csv`,
-`method_eval_probabilities.csv`, `m1_val_probabilities.csv`, `m5_val_probabilities.csv`), and
+`method_eval_probabilities.csv`, `m1_val_probabilities.csv`, `m5_val_probabilities.csv`,
+`m5_rules_probabilities.csv`), and
 `tfidf_word_top_tokens.csv`
 (caught by the `*token*` secrets pattern).
