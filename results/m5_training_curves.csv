@@ -1,0 +1,14 @@
+epoch,train_loss,val_macro_f1,minutes,run,ram_free_gb_start,gpu_free_mb_start,ram_free_gb_before_save,gpu_free_mb_before_save,sharded_save,low_ram_mode
+1,0.64,0.7257,6.8,xlmr_base,,,,,,
+2,0.5203,0.7508,8.5,xlmr_base,,,,,,
+3,0.4562,0.774,9.5,xlmr_base,,,,,,
+4,0.4011,0.7579,9.1,xlmr_base,,,,,,
+1,0.6975,0.4172,11.8,sr_xlmr_base_a0.1_seed42,,,,,,
+2,0.6968,0.4172,11.4,sr_xlmr_base_a0.1_seed42,,,,,,
+1,0.6738,0.666,13.5,sr2_xlmr_base_a0.1_seed42,3.47,4014.0,2.18,616.0,True,True
+2,0.5853,0.7294,11.8,sr2_xlmr_base_a0.1_seed42,1.76,616.0,2.55,0.0,True,True
+3,0.5426,0.7361,11.5,sr2_xlmr_base_a0.1_seed42,2.13,0.0,2.31,616.0,True,True
+4,0.5118,0.7348,11.9,sr2_xlmr_base_a0.1_seed42,1.98,616.0,,,,True
+1,0.6967,0.5972,11.6,sr2_xlmr_base_a0.3_seed42,2.15,4014.0,2.47,634.0,True,True
+2,0.6828,0.668,10.8,sr2_xlmr_base_a0.3_seed42,2.02,634.0,2.47,0.0,True,True
+3,0.6907,0.2213,10.8,sr2_xlmr_base_a0.3_seed42,2.18,0.0,,,,True

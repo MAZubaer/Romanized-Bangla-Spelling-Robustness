@@ -1,0 +1,5 @@
+model,clean,random,attested,multi,val_hate_pct,mean_drop,drop_random,drop_attested,drop_multi
+xlmr_base_seed42,0.774,0.7363,0.7719,0.7229,29.6574,0.0303,0.0377,0.0021,0.0511
+sr_xlmr_base_a0.1_seed42,0.4172,0.4172,0.4172,0.4172,0.0,0.0,0.0,0.0,0.0
+sr2_xlmr_base_a0.1_seed42,0.7366,0.7117,0.734,0.7113,32.2805,0.0176,0.0249,0.0026,0.0253
+sr2_xlmr_base_a0.3_seed42,0.6676,0.6535,0.6681,0.6473,24.8662,0.0112,0.014,-0.0005,0.0202

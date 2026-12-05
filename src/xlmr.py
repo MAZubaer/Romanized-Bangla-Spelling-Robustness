@@ -218,6 +218,34 @@ def predict_proba_xlmr(model, loader, device):
         probs.append(torch.softmax(logits.float(), dim=1)[:, 1].cpu())
     return torch.cat(probs).numpy()
 
+LOW_RAM_GB = 5.0  # below this much free system RAM, training uses its low-RAM mode (same results)
+
+
+def memory_status(device):
+    """Free system RAM (GB) and free GPU memory (MB) right now."""
+    import psutil
+
+    ram = psutil.virtual_memory().available / 2**30
+    gpu = torch.cuda.mem_get_info()[0] / 2**20 if device == "cuda" else float("nan")
+    return round(ram, 2), round(gpu)
+
+
+def save_xlmr(model, tokenizer, out_dir, sharded):
+    """Save model and tokenizer. sharded=True writes the same weights in 200 MB files (lower memory peak
+    while saving). Weight files of an earlier save are removed first, so old and new files never mix."""
+    from pathlib import Path
+
+    out_dir = Path(out_dir)
+    if out_dir.exists():
+        for f in [*out_dir.glob("model*.safetensors"), *out_dir.glob("model*.safetensors.index.json")]:
+            f.unlink()
+    if sharded:
+        model.save_pretrained(out_dir, max_shard_size="200MB")
+    else:
+        model.save_pretrained(out_dir)
+    tokenizer.save_pretrained(out_dir)
+
+
 def fine_tune_xlmr(model_name, tokenizer, train_texts, train_labels, val_texts, val_labels, out_dir, seed,
                    device, max_len=128, batch_size=16, lr=2e-5, warmup=0.1, schedule_epochs=7, max_epochs=4,
                    patience=1, train_encoder=None, history_path=None):
@@ -229,7 +257,11 @@ def fine_tune_xlmr(model_name, tokenizer, train_texts, train_labels, val_texts, 
     the TRAIN texts only (new subword splits every epoch), seeded with `seed`; val always uses the
     normal tokenizer, and the normal tokenizer is saved.
     history_path (optional): the history CSV is rewritten after EVERY epoch, so a crash keeps the
-    finished epochs. Python and GPU caches are freed after every epoch."""
+    finished epochs. Python and GPU caches are freed after every epoch.
+    Free RAM and GPU memory are logged at the start of every epoch and before every save. Low-RAM mode
+    (free RAM below LOW_RAM_GB) only clears the sampler's word cache and saves in 200 MB shards; neither
+    changes the model (training batch, seed, sampler draws and schedule are the same). The val batch size
+    is never changed, because a different batch shape changes fp16 outputs slightly."""
     import gc
     import time
 
@@ -267,20 +299,32 @@ def fine_tune_xlmr(model_name, tokenizer, train_texts, train_labels, val_texts, 
 
     history, best_f1, bad_epochs = [], 0, 0
     for epoch in range(1, max_epochs + 1):
+        ram_start, gpu_start = memory_status(device)
+        print(f"epoch {epoch} start: {ram_start} GB RAM free, {gpu_start} MB GPU free", flush=True)
         start = time.time()
         loss = train_one_epoch_xlmr(model, train_loader, loss_fn, optimizer, scheduler, scaler, device)
         val_f1 = f1_score(list(val_labels), predict_xlmr(model, val_loader, device), average="macro")
-        history.append({"epoch": epoch, "train_loss": round(loss, 4), "val_macro_f1": round(val_f1, 4),
-                        "minutes": round((time.time() - start) / 60, 1)})
+        row = {"epoch": epoch, "train_loss": round(loss, 4), "val_macro_f1": round(val_f1, 4),
+               "minutes": round((time.time() - start) / 60, 1), "ram_free_gb_start": ram_start,
+               "gpu_free_mb_start": gpu_start}
+        low_ram = min(ram_start, memory_status(device)[0]) < LOW_RAM_GB
+        if low_ram and hasattr(train_encoder, "cache"):
+            train_encoder.cache.clear()
+        gc.collect()
+        torch.cuda.empty_cache()
+        improved = val_f1 > best_f1
+        if improved:
+            ram_save, gpu_save = memory_status(device)
+            row |= {"ram_free_gb_before_save": ram_save, "gpu_free_mb_before_save": gpu_save,
+                    "sharded_save": low_ram or ram_save < LOW_RAM_GB}
+        row["low_ram_mode"] = low_ram
+        history.append(row)
         print(f"seed {seed}", history[-1], flush=True)
         if history_path is not None:
             pd.DataFrame(history).to_csv(history_path, index=False)
-        gc.collect()
-        torch.cuda.empty_cache()
-        if val_f1 > best_f1:
+        if improved:
             best_f1, bad_epochs = val_f1, 0
-            model.save_pretrained(out_dir)
-            tokenizer.save_pretrained(out_dir)
+            save_xlmr(model, tokenizer, out_dir, sharded=row["sharded_save"])
         else:
             bad_epochs += 1
             if bad_epochs >= patience:

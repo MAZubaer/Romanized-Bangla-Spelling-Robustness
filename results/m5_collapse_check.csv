@@ -1,0 +1,4 @@
+model,version,min_train_loss,best_val_macro_f1,val_hate_pct,val_p_std,collapsed
+sr_xlmr_base_a0.1_seed42,"v1: sentencepiece sampler, not reproducible, collapsed",0.6968,0.4172,0.0,0.0,True
+sr2_xlmr_base_a0.1_seed42,v2: reproducible sampler,0.5118,0.7361,32.2805,0.3139,False
+sr2_xlmr_base_a0.3_seed42,v2: reproducible sampler,0.6828,0.668,24.8662,0.1597,True

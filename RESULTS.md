@@ -491,6 +491,43 @@ social media) or both; they cannot be separated with these data (see C11).
   `m1_success.csv`, `m1_k25_success.csv`, `m1_xlmr_success.csv`, `method_comparison.csv`.
   *Status:* draft (2026-12-02).
 
+### Section 17: M5 subword regularization for XLM-R (notebook 05; Stage 1 done, alpha chosen on val)
+
+- **F17.1 Method and sampler:** XLM-R is fine-tuned with sampled SentencePiece splits of the TRAIN
+  texts (unigram model, all segmentations, Kudo 2018; cf. BPE-dropout, Provilkov et al. 2020); val
+  and test use the normal tokenizer; schedule B and early stopping on clean val as in Section 6. In
+  transformers 5.24 the XLM-R tokenizer ignores `sp_model_kwargs`, and sentencepiece's own sampling
+  is not reproducible across processes (version 1, `sr_*`). Version 2 (`sr2_*`, `UnigramSampler` in
+  `src/xlmr.py`) samples the same lattice per word with a seeded random generator. Checks: sampling
+  off gives the tokenizer's ids for 29,879 of 29,879 train and 3,736 of 3,736 val texts; split
+  distribution vs sentencepiece on the 50 most common train words: mean total variation 0.0435 vs
+  0.0433 between two sentencepiece runs (alpha 0.1), 0.0329 vs 0.0334 (alpha 0.3); same splits after
+  reseeding, also in two separate processes. *Source:* 05 §17.1, `m5_sampler_check.csv`.
+  *Status:* draft (2026-12-06).
+- **F17.2 How much sampling changes the input:** alpha 0.1 splits 83.7% of val words differently
+  from the normal split (3.14 pieces per word vs 1.71; 33.9 vs 20.7 tokens per train text; 2.4% vs
+  0.6% of texts cut at 128); alpha 0.3 61.4% (2.41 pieces per word). Examples at alpha 0.1: police
+  -> p o l ic e, bangladesh -> ban gl ad es h (normal: police, bangla desh). *Source:* 05 §17.1,
+  `m5_split_stats.csv`, `m5_split_examples.csv`. *Status:* draft (2026-12-06).
+- **F17.3 Training runs (seed 42) and the collapse rule:** sr2 alpha 0.1 trained normally (train loss
+  0.674, 0.585, 0.543, 0.512; best val macro-F1 0.7361 at epoch 3; 48.7 min). sr2 alpha 0.3
+  collapsed (train loss 0.697, 0.683, 0.691, never below 0.68; epoch 3 predicted hate for every val
+  comment, val 0.221; the saved epoch-2 model has val 0.668 and predicts 24.9% hate; 33.2 min).
+  Version 1 alpha 0.1 collapsed (train loss 0.697, one class on val; label "sentencepiece sampler,
+  not reproducible, collapsed"). Observation: 2 of 3 M5 runs collapsed (original XLM-R seed 42:
+  lowest train loss 0.401). The first sr2 alpha 0.1 run crashed in epoch 3 (out of memory) and was
+  re-run under the crash-recovery rule; epochs 1-2 of the re-run reproduce it exactly (train loss
+  0.6738, 0.5853; val 0.666, 0.7294). *Source:* 05 §17.2, `m5_training_curves.csv`,
+  `m5_collapse_check.csv`, `m5_sr2_history_a0.1_seed42.csv`, `m5_sr2_history_a0.3_seed42.csv`,
+  `m5_history_a0.1_seed42.csv`. *Status:* draft (2026-12-06).
+- **F17.4 Alpha chosen on val: 0.1** (the only non-collapsed version 2 run; pre-registered
+  contingency: if one alpha collapses, choose among the working ones). On val (seed 42) it is less
+  accurate than the original XLM-R (clean macro-F1 0.7366 vs 0.7740, -0.037) and drops less under
+  noise at 50% (mean 0.018 vs 0.030; random 0.025 vs 0.038, multi-change 0.025 vs 0.051, attested
+  0.003 vs 0.002), but it also predicts more hate (32.3% vs 29.7% of val), so the smaller drops are
+  partly a lower clean starting point. Not yet tested on test (Stage 3). *Source:* 05 §17.2,
+  `m5_alpha_choice_val.csv`. *Status:* draft (2026-12-06).
+
 ---
 
 ## 3. Superseded findings
@@ -581,6 +618,13 @@ social media) or both; they cannot be separated with these data (see C11).
   code and settings, because the notebook kernel ran out of GPU memory; for seed 42 a first attempt
   crashed while saving after epoch 1 (no model kept), and the retry reproduced epoch 1 exactly
   (val 0.6828).
+- **C21 M5 training conditions:** the sr2 runs were trained in a separate Python process with only
+  about 2 GB of system RAM free; the low-RAM mode (word cache cleared between epochs, 200 MB shard
+  saves) was checked not to change results (same sampled epoch; identical reloaded weights). The
+  alpha 0.3 collapse rests on the loss criterion only (lowest 0.683 vs the 0.68 limit); its saved
+  model predicts both classes. Schedule B stops at 4 epochs, and the alpha 0.1 train loss was still
+  falling (0.512 vs 0.401 for the original at epoch 4), so part of its clean loss may come from the
+  fixed schedule (not tested).
 
 ---
 
@@ -599,7 +643,7 @@ social media) or both; they cannot be separated with these data (see C11).
   (combined, if justified), each scored with `src/method_eval.py` against the reference results of
   F14.3 (test suite and evaluation done; M0 ensemble done and does not work, F15.5; M1 phonetic
   key done, F16.13: helps word TF-IDF and the BiLSTM, not XLM-R; only the keyed BiLSTM passes,
-  narrowly).
+  narrowly; M5 Stage 1 done, alpha 0.1 chosen on val, F17.4; Stages 2-3 open).
 - **Should the target message mention the phonetic key? (open)** The draft says "lookup
   normalization does not help" (Section 9.2); the phonetic key (a different normalization) helps
   models trained from scratch on key-word noise and passes the success rule only for the BiLSTM,
@@ -744,6 +788,16 @@ social media) or both; they cannot be separated with these data (see C11).
 - `m1_xlmr_thresholds.csv`, `m1_xlmr_summary.csv`, `m1_xlmr_drops.csv`, `m1_xlmr_vs_original.csv`, `m1_xlmr_clean.csv`, `m1_xlmr_success.csv`: keyed XLM-R vs original XLM-R on the non-collapsed seeds (42, 44), final.
 - `m1_xlmr_all_seeds.csv`: the same evaluation with all 3 seeds, the collapsed seed 43 included (transparency only, not used for conclusions).
 
+**M5 subword regularization (05 §17)**
+- `m5_sampler_check.csv`: per alpha and word, total variation distance of split distributions, our sampler vs sentencepiece and sentencepiece vs itself.
+- `m5_split_examples.csv`: 10 frequent train words, normal split and 3 sampled splits per alpha.
+- `m5_split_stats.csv`: pieces per val word, % of words split differently, tokens per train text, % of texts cut, per alpha.
+- `m5_history_a0.1_seed42.csv`: version 1 training curve (sentencepiece sampler, not reproducible, collapsed).
+- `m5_sr2_history_a0.1_seed42.csv`, `m5_sr2_history_a0.3_seed42.csv`: version 2 training curves, with free RAM and GPU memory per epoch and before each save.
+- `m5_training_curves.csv`: train loss, val macro-F1 and minutes per epoch of the original XLM-R seed 42 and every M5 run.
+- `m5_collapse_check.csv`: collapse check of every M5 run with its version label.
+- `m5_alpha_choice_val.csv`: clean and noisy val macro-F1, val % predicted hate and drops (alpha choice).
+
 **Figures (`results/figures/`)**
 - `class_balance.png`, `text_length_distribution.png`, `top30_words_per_class.png`: data exploration (01 §2).
 - `confusion_tfidf_test.png`, `confusion_bilstm_test.png`, `confusion_xlmr_test.png`: test confusion matrices (01 §4-6).
@@ -758,6 +812,6 @@ social media) or both; they cannot be separated with these data (see C11).
 Not tracked (gitignored): files with comment text (`bilstm_val_errors.csv`, `char_types_train.csv`,
 `label_check_sample.csv`, `results/human/`), prediction caches (`noisy_predictions*.csv`,
 `noisy_probabilities.csv`, `noisy_probabilities_targeted.csv`, `method_eval_predictions.csv`,
-`method_eval_probabilities.csv`, `m1_val_probabilities.csv`), and
+`method_eval_probabilities.csv`, `m1_val_probabilities.csv`, `m5_val_probabilities.csv`), and
 `tfidf_word_top_tokens.csv`
 (caught by the `*token*` secrets pattern).
