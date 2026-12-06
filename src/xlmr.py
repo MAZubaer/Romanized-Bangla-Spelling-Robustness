@@ -333,3 +333,132 @@ def fine_tune_xlmr(model_name, tokenizer, train_texts, train_labels, val_texts, 
     gc.collect()
     torch.cuda.empty_cache()
     return history
+
+
+# ---------------------------------------------------------------- M4: consistency training
+class PairEncodedDataset(Dataset):
+    """Each item: an original comment's ids, its re-spelled copy's ids (None if no copy), label."""
+
+    def __init__(self, orig_ids, copy_ids, labels):
+        self.orig, self.copy, self.labels = list(orig_ids), list(copy_ids), list(labels)
+
+    def __len__(self):
+        return len(self.labels)
+
+    def __getitem__(self, i):
+        return self.orig[i], self.copy[i], self.labels[i]
+
+
+def make_xlmr_pair_loader(orig_texts, copy_texts, labels, tokenizer, max_len, batch_size, seed=42):
+    """Shuffled batches of originals; the copies of the originals in a batch are added after them
+    (copy_texts[i] is None when comment i has no copy). Tokenized once; each batch is padded to its
+    longest row. Each batch is a dict with input_ids, attention_mask, labels and with_copy: with_copy[k]
+    is the position of the original whose copy is row (number of originals) + k."""
+    tokenize_ids = lambda texts: tokenizer(list(texts), truncation=True, max_length=max_len)["input_ids"]
+    orig_ids = tokenize_ids(orig_texts)
+    has_copy = [i for i, c in enumerate(copy_texts) if c is not None]
+    copy_ids = [None] * len(orig_ids)
+    for i, ids in zip(has_copy, tokenize_ids([copy_texts[i] for i in has_copy])):
+        copy_ids[i] = ids
+    pad = DataCollatorWithPadding(tokenizer)
+
+    def collate(batch):
+        origs, copies, y = zip(*batch)
+        with_copy = [i for i, c in enumerate(copies) if c is not None]
+        rows = [{"input_ids": ids} for ids in origs] + [{"input_ids": copies[i]} for i in with_copy]
+        out = pad(rows)
+        out["labels"] = torch.tensor(list(y) + [y[i] for i in with_copy], dtype=torch.long)
+        out["with_copy"] = torch.tensor(with_copy, dtype=torch.long)
+        return out
+
+    return DataLoader(PairEncodedDataset(orig_ids, copy_ids, labels), batch_size=batch_size, shuffle=True,
+                      collate_fn=collate, generator=torch.Generator().manual_seed(seed), num_workers=0, pin_memory=False)
+
+
+def train_one_epoch_consistency(model, loader, class_weights, lam, optimizer, scheduler, scaler, device, log_every=500):
+    """One pass with the consistency loss (src/bilstm.py consistency_loss) and fp16 autocast. Returns the
+    mean loss and mean cross-entropy part per row, and the mean KL per pair."""
+    from src.bilstm import consistency_loss
+
+    model.train()
+    use_fp16 = device == "cuda"
+    total, total_ce, total_kl, rows, pairs = 0.0, 0.0, 0.0, 0, 0
+    for step, batch in enumerate(loader, 1):
+        batch = {key: value.to(device) for key, value in batch.items()}
+        y, with_copy = batch.pop("labels"), batch.pop("with_copy")
+        optimizer.zero_grad()
+        with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=use_fp16):
+            logits = model(**batch).logits
+        loss, ce, kl = consistency_loss(logits.float(), y, with_copy, class_weights, lam)
+        scaler.scale(loss).backward()
+        scaler.unscale_(optimizer)
+        nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        scaler.step(optimizer)
+        scaler.update()
+        scheduler.step()
+        total, total_ce, total_kl = total + loss.item() * len(y), total_ce + ce.item() * len(y), total_kl + kl.item()
+        rows, pairs = rows + len(y), pairs + len(with_copy)
+        if step % log_every == 0:
+            print(f"  step {step}/{len(loader)}  loss {loss.item():.4f}", flush=True)
+    return total / rows, total_ce / rows, total_kl / max(pairs, 1)
+
+
+def fine_tune_xlmr_consistency(model_name, tokenizer, orig_texts, copy_texts, labels, class_weights, lam, val_texts,
+                               val_labels, out_dir, seed, device, max_len=128, pair_batch=9, lr=2e-5, warmup=0.1,
+                               schedule_epochs=7, max_epochs=4, patience=1, history_path=None):
+    """M4 for XLM-R: fine_tune_xlmr (schedule B, early stopping on clean val macro-F1, best epoch saved,
+    memory logging, history after every epoch) with pair batches (make_xlmr_pair_loader) and the
+    consistency loss. class_weights: tensor from the augmented labels (as for the augmented XLM-R).
+    History also has train_ce (cross-entropy part, used for the collapse rule) and train_kl."""
+    import gc
+    import time
+
+    import pandas as pd
+    from sklearn.metrics import f1_score
+    from transformers import AutoModelForSequenceClassification
+
+    from src.config import set_seed
+
+    set_seed(seed)
+    train_loader = make_xlmr_pair_loader(orig_texts, copy_texts, labels, tokenizer, max_len, pair_batch, seed=seed)
+    val_loader = make_xlmr_loader(val_texts, val_labels, tokenizer, max_len, 16, shuffle=False)
+    model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+    total_steps = schedule_epochs * len(train_loader)
+    scheduler = linear_warmup_schedule(optimizer, int(warmup * total_steps), total_steps)
+    scaler = torch.amp.GradScaler("cuda", enabled=(device == "cuda"))
+
+    history, best_f1, bad_epochs = [], 0, 0
+    for epoch in range(1, max_epochs + 1):
+        ram_start, gpu_start = memory_status(device)
+        print(f"epoch {epoch} start: {ram_start} GB RAM free, {gpu_start} MB GPU free", flush=True)
+        start = time.time()
+        loss, ce, kl = train_one_epoch_consistency(model, train_loader, class_weights, lam, optimizer, scheduler, scaler, device)
+        val_f1 = f1_score(list(val_labels), predict_xlmr(model, val_loader, device), average="macro")
+        row = {"epoch": epoch, "train_loss": round(loss, 4), "train_ce": round(ce, 4), "train_kl": round(kl, 4),
+               "val_macro_f1": round(val_f1, 4), "minutes": round((time.time() - start) / 60, 1),
+               "ram_free_gb_start": ram_start, "gpu_free_mb_start": gpu_start}
+        low_ram = min(ram_start, memory_status(device)[0]) < LOW_RAM_GB
+        gc.collect()
+        torch.cuda.empty_cache()
+        improved = val_f1 > best_f1
+        if improved:
+            ram_save, gpu_save = memory_status(device)
+            row |= {"ram_free_gb_before_save": ram_save, "gpu_free_mb_before_save": gpu_save,
+                    "sharded_save": low_ram or ram_save < LOW_RAM_GB}
+        row["low_ram_mode"] = low_ram
+        history.append(row)
+        print(f"seed {seed}", history[-1], flush=True)
+        if history_path is not None:
+            pd.DataFrame(history).to_csv(history_path, index=False)
+        if improved:
+            best_f1, bad_epochs = val_f1, 0
+            save_xlmr(model, tokenizer, out_dir, sharded=row["sharded_save"])
+        else:
+            bad_epochs += 1
+            if bad_epochs >= patience:
+                break
+    del model, optimizer, scheduler, scaler
+    gc.collect()
+    torch.cuda.empty_cache()
+    return history

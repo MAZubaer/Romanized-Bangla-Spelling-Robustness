@@ -1,0 +1,5 @@
+model,reference,fair_types_significant,which,clean_diff,clean_ok,works,weaker_tests_significant,fair_types_worse,note
+cons_xlmr_base_l1,xlmr_base,1,targeted_att,0.0049,True,False,"multi, calib, targeted",none,
+cons_xlmr_base_l1_tm,xlmr_base,1,targeted_att,0.0063,True,False,"multi, calib, targeted",none,
+cons_xlmr_base_l1,aug_xlmr_base,0,none,0.0076,True,False,none,attested,
+cons_xlmr_base_l1_tm,aug_xlmr_base_tm,0,none,0.0065,True,False,none,attested,

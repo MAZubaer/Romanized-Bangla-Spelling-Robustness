@@ -1,0 +1,10 @@
+model,clean,drop_random,drop_attested,drop_multi,mean_drop,val_hate_pct,epochs,min_train_ce,minutes,collapsed
+xlmr_base_seed42,0.7737,0.0377,0.0019,0.0509,0.0302,29.6842,,,,
+xlmr_base_seed43,0.7767,0.0433,0.0103,0.0521,0.0352,28.9882,,,,
+xlmr_base_seed44,0.7624,0.0471,0.0134,0.0516,0.0374,28.5064,,,,
+aug_xlmr_base_seed42,0.7662,0.0331,0.0054,0.0426,0.027,31.4507,,,,
+aug_xlmr_base_seed43,0.7793,0.0491,0.0129,0.0538,0.0386,29.1221,,,,
+aug_xlmr_base_seed44,0.7681,0.0379,0.0066,0.0436,0.0294,31.1831,,,,
+cons_xlmr_base_l1_seed42,0.7761,0.0378,0.0072,0.037,0.0274,26.1777,4.0,0.3864,60.0,False
+cons_xlmr_base_l1_seed43,0.7783,0.0487,0.0064,0.0414,0.0322,25.9636,4.0,0.3893,60.5,False
+cons_xlmr_base_l1_seed44,0.7693,0.0413,0.0111,0.0395,0.0306,30.5942,3.0,0.4508,45.1,False

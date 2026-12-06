@@ -90,6 +90,16 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
    lower hate precision, and no clear reduction of the extra flips on unseen spellings (F17.6-F17.7).
    *Source:* 05 §17, `m5_alpha_choice_val.csv`, `m5_collapse_check.csv`, `m5_seed42_obs_clean.csv`,
    `m5_seed42_obs_extra_flips.csv`. *Status:* confirmed (M5 final result, approved 2026-12-06).
+10. **Consistency training adds accuracy, not much robustness (M4).** Training on each comment and
+   its re-spelled copy with a consistency term (same copies as augmentation) raises clean macro-F1
+   (BiLSTM +0.006 [+0.001, +0.012]; XLM-R +0.005 [-0.001, +0.011], threshold matched +0.006
+   [+0.000, +0.013]) with higher hate precision, and no run collapsed. Robustness gains are small:
+   none for the BiLSTM; for XLM-R only on the attested part of key-word noise (100%: -0.004) and
+   on weaker rules-based tests, not on random or attested noise. It is never more robust than
+   augmentation with the same copies, and fails the success rule for both models. Unlike the
+   earlier XLM-R methods, it did not cost XLM-R clean accuracy (open question, Section 5).
+   *Source:* 05 §18, `m4_bilstm_clean.csv`, `m4_bilstm_success.csv`, `m4_xlmr_clean.csv`,
+   `m4_xlmr_vs_reference.csv`, `m4_xlmr_success.csv`. *Status:* draft (M4 final result, 2026-12-06).
 
 ---
 
@@ -567,7 +577,7 @@ social media) or both; they cannot be separated with these data (see C11).
   random 50%: original 6.53% -> 9.08% (+2.55), sr2 6.53% -> 8.73% (+2.21). *Source:* 05 §17.3,
   `m5_seed42_obs_seen_unseen.csv`, `m5_seed42_obs_extra_flips.csv`. *Status:* confirmed (2026-12-06).
 
-### Section 18: M4 consistency training (notebook 05; Stage 1 = BiLSTM)
+### Section 18: M4 consistency training (notebook 05; done)
 
 - **F18.1 Method:** each training step uses a comment and its re-spelled copy: loss = cross-entropy
   on both + lambda x KL(p_original || p_copy), with no gradient through p_original; comments without
@@ -607,8 +617,64 @@ social media) or both; they cannot be separated with these data (see C11).
   [-0.0087, +0.0008] matched; as in F12.8). *Source:* `m4_bilstm_vs_reference.csv`,
   `m4_bilstm_thresholds.csv`. *Status:* draft (2026-12-06).
 - **F18.6 Success rule for the BiLSTM: fails** (0 of 3 fair types significant vs the original and
-  vs the augmented model, at 0.5 and threshold matched; clean check passes). XLM-R (lambda 1.0) is
-  Stage 2. *Source:* `m4_bilstm_success.csv`. *Status:* draft (2026-12-06).
+  vs the augmented model, at 0.5 and threshold matched; clean check passes). XLM-R: F18.11.
+  *Source:* `m4_bilstm_success.csv`. *Status:* draft (2026-12-06).
+- **F18.7 XLM-R runs (lambda 1.0, fixed in advance):** batches of 9 originals + their copies (15.9
+  rows and 3,320 steps per epoch vs 16 and 3,292 for the augmented XLM-R), schedule B, class
+  weights from the augmented labels. No run collapsed (lowest train cross-entropy 0.386 / 0.389 /
+  0.451 for seeds 42 / 43 / 44); 60.0 / 60.5 / 45.1 min (4 / 4 / 3 epochs), in low-RAM mode (2.0-3.5
+  GB free). Pre-registered check: seed 42 clean val 0.7761 vs 0.7737 for the original (passes, so
+  seeds 43 and 44 were trained). Clean val 0.7761 / 0.7783 / 0.7693 (original 0.7737 / 0.7767 /
+  0.7624; augmented 0.7662 / 0.7793 / 0.7681); mean val drop 0.0274 / 0.0322 / 0.0306 (original
+  0.0302 / 0.0352 / 0.0374; augmented 0.0270 / 0.0386 / 0.0294). *Source:* 05 §18.3, `m4_xlmr_val.csv`,
+  `m4_xlmr_training_curves.csv`, `m4_xlmr_history_l1_seed{42,43,44}.csv`. *Status:* draft (2026-12-06).
+- **F18.8 Consistency XLM-R is at least as accurate as the original:** clean test 0.7753 ± 0.0068
+  vs 0.7703 ± 0.0036 (+0.0049 [-0.0011, +0.0109]; threshold matched +0.0063 [+0.0003, +0.0128]) and
+  vs 0.7677 for the augmented XLM-R (+0.0076 [+0.0009, +0.0140]). It predicts slightly less hate
+  (28.4% vs 29.2%) with higher hate precision (0.681 vs 0.665; augmented 0.643). Per seed: 0.7817 /
+  0.7759 / 0.7682 vs 0.7733 / 0.7713 / 0.7663. *Source:* 05 §18.4, `m4_xlmr_clean.csv`,
+  `m4_xlmr_summary.csv`. *Status:* draft (2026-12-06).
+- **F18.9 ...and more robust than the original only on the attested part of key-word noise:**
+  targeted attested part 50%: -0.0026 [-0.0047, -0.0007] (matched -0.0026 [-0.0045, -0.0007]);
+  100%: -0.0036 [-0.0068, -0.0002] (matched -0.0045 [-0.0078, -0.0012]). Not on random (50%:
+  -0.0027 [-0.0084, +0.0030]; matched -0.0045 [-0.0103, +0.0014]) or attested noise (50%: -0.0024
+  [-0.0062, +0.0016]; matched -0.0029 [-0.0069, +0.0008]). Weaker (rules-based) tests: full targeted
+  100% -0.0062 [-0.0110, -0.0014] (matched -0.0105 [-0.0155, -0.0059]), multi-change 50% -0.0056
+  [-0.0111, -0.0002], calib 25% -0.0039 [-0.0079, -0.0002]; calib2 not significant. It flips fewer
+  predictions (random 50%: 9.7% vs 11.0%), mostly fewer non-hate -> hate flips (2.6% vs 3.7%; hate
+  -> non-hate 7.1% vs 7.2%), so its hate recall drop is not smaller on random noise (0.116 vs 0.107).
+  *Source:* `m4_xlmr_vs_reference.csv`, `m4_xlmr_summary.csv`. *Status:* draft (2026-12-06).
+- **F18.10 Compared with augmentation (same copies, different loss), XLM-R:** consistency is never
+  significantly more robust; it is less robust on attested 50% (+0.0044 [+0.0003, +0.0085]; matched
+  25% +0.0036 [+0.0009, +0.0064], 50% +0.0041 [+0.0003, +0.0086]) and, at threshold 0.5 only, on
+  targeted noise (100%: +0.0073 [+0.0023, +0.0121]; matched -0.0014 [-0.0067, +0.0035]). In the same
+  evaluation the augmented XLM-R is more robust than the original on attested (50%: -0.0068
+  [-0.0112, -0.0024]), calib, targeted and its attested part (100%: -0.0066 [-0.0104, -0.0026];
+  matched -0.0053 [-0.0090, -0.0010]), with clean -0.0026 [-0.0093, +0.0044]. Observation only:
+  with M4's fair types (random, attested, targeted attested part) the augmented XLM-R has 2
+  significant types and a clean loss within 0.005; Section 9 was judged with a different fair-type
+  set, before the success rule existed. *Source:* `m4_xlmr_vs_reference.csv`, `m4_xlmr_clean.csv`.
+  *Status:* draft (2026-12-06).
+- **F18.11 Success rule for XLM-R: fails** (1 of 3 fair types vs the original: targeted attested
+  part, at 0.5 and threshold matched; 0 of 3 vs the augmented model; clean check passes). M4 fails
+  for both models. *Source:* `m4_xlmr_success.csv`, `m4_bilstm_success.csv`. *Status:* draft (2026-12-06).
+- **F18.12 Mechanism test (Section 8 seen vs unseen, XLM-R, mean over 3 seeds):** extra flips on
+  comments with an unseen spelling (has unseen minus all seen) are slightly smaller for consistency
+  training in 7 of 8 settings, but on the fair random sets every CI includes 0 (consistency minus
+  original: random 25% -0.32 [-1.35, +0.72], 50% -0.76 [-2.20, +0.61] points; one changed word
+  -0.62 and -0.85, CIs include 0). Only rules 50% (a weaker test: the copies come from the rules
+  generator) has a CI below 0 (-1.00 [-2.02, -0.04]). Consistency minus augmented: every CI
+  includes 0. *Source:* 05 §18.5, `m4_xlmr_seen_unseen.csv`, `m4_xlmr_extra_flips.csv`.
+  *Status:* draft (2026-12-06).
+- **F18.13 M10 rule (written before the XLM-R results; PLAN.md):** M10 is built for a model only if
+  M1 and M4 both show some gain (at least one fair type significantly more robust than the original,
+  clean not lower by more than 0.005, at threshold 0.5 or matched). BiLSTM: M1 yes (targeted;
+  matched also attested), M4 no, so no M10. XLM-R: M1 yes, only in the threshold-matched version
+  (targeted, clean -0.0045, seed 43 collapsed), M4 yes (targeted attested part), so **M10 will be
+  built for XLM-R only** (models pcons_xlmr_*; not started). Both XLM-R gains are limited to
+  key-word noise and the M1 one is close to the clean limit (C23). 68 rows in
+  `method_comparison.csv` (method M4_consistency: BiLSTM and XLM-R, threshold 0.5 and matched).
+  *Source:* 05 §18.5, `m10_decision.csv`, `method_comparison.csv`. *Status:* draft (2026-12-06).
 
 ---
 
@@ -714,6 +780,15 @@ social media) or both; they cannot be separated with these data (see C11).
   lambda was chosen on val noise that includes multi-change noise (rules-based, a weaker test for
   M4). The targeted attested part leaves 56% of targeted comment-runs unchanged, which lowers its
   power (as in C14).
+- **C23 M4 XLM-R and the M10 decision:** the user's message pointed to an earlier message for the
+  M4 XLM-R and M10 rules that did not reach the session; the rules were written into PLAN.md from
+  the current message, the pre-registered M4 plan and the CLAUDE.md M10 condition, before any XLM-R
+  training. The M1 results and the M4 BiLSTM result were already known when the M10 rule was
+  written. The original seed 42 clean val is 0.7737 in the M4 val table and 0.7740 in the M5 table
+  (one val comment differs; fp16 output depends on batch shape, as in C13); the decision is the same
+  with either. The XLM-R M4 gain rests on one fair type (targeted attested part, low power, C22),
+  and consistency XLM-R varies more across seeds on clean test (std 0.0068 vs 0.0036). The XLM-R
+  pair batches can hold up to 18 rows (16 for augmentation).
 
 ---
 
@@ -728,12 +803,12 @@ social media) or both; they cannot be separated with these data (see C11).
   matching on targeted noise; F12.5-F12.8.)
 - **Step 7 follow-up (open):** whether BanTH-weighted rules (F13.3) would give more realistic noise;
   whether region or writing style drives the differences (needs a careful-style Bangladeshi source).
-- **Phase 2b:** robustness methods M4 (consistency training; XLM-R next) and M10 (combined, if justified),
+- **Phase 2b:** robustness method M10 (combined phonetic-consistency training; the M10 rule says build it for XLM-R only, F18.13),
   each scored with `src/method_eval.py` against the reference results of
   F14.3 (test suite and evaluation done; M0 ensemble done and does not work, F15.5; M1 phonetic
   key done, F16.13: helps word TF-IDF and the BiLSTM, not XLM-R; only the keyed BiLSTM passes,
-  narrowly; M5 subword regularization done, failed on val, F17.5; M4 Stage 1, BiLSTM: more
-  accurate, not more robust, F18.6).
+  narrowly; M5 subword regularization done, failed on val, F17.5; M4 consistency training done:
+  more accurate, little robustness, fails for both models, F18.11).
 - **Should the target message mention the phonetic key? (open)** The draft says "lookup
   normalization does not help" (Section 9.2); the phonetic key (a different normalization) helps
   models trained from scratch on key-word noise and passes the success rule only for the BiLSTM,
@@ -742,6 +817,9 @@ social media) or both; they cannot be separated with these data (see C11).
   have so far cost clean accuracy, precision or stability (augmentation, keyed XLM-R, M5), while
   the phonetic key improved word TF-IDF and the BiLSTM without a clean loss. Is there a
   robustness-accuracy trade-off for the pretrained model?
+  M4 note (2026-12-06): consistency training did not cost XLM-R clean accuracy (+0.005, matched
+  +0.006, F18.8), but its robustness gain was also small (one fair type, F18.9), so M4 neither
+  confirms nor rules out a trade-off.
 - **Phase 3:** TB-OLID, cross-dataset test, Romanized-pretrained encoder, LLM check.
 - **Target message:** the current draft (header) is to be confirmed after the human realism tests.
 
@@ -850,7 +928,7 @@ social media) or both; they cannot be separated with these data (see C11).
 - `calib2_rules.csv`: calib2 rule table (Dakshina rules with BanTH weights + kept BanTH-only rules); testing only.
 - `calib2_checks.csv`: odd forms, digraph-splitting forms, same-word check, % seen in train, letters changed, distance to real, words left unchanged (rules, multi-change, calibrated, calib2; 25%).
 - `calib2_realism_train.csv`: % of new spellings found in BanTH train, including calib2.
-- `method_comparison.csv`: all Phase 2b results, one row per method, model, noise and rate (originals, M0_ensemble, M1_phonetic_key and M5_subword_reg so far; column `collapsed_runs_excluded` names excluded collapsed runs, F16.11; column `note` marks the M5 rows as a one-seed observation, F17.6).
+- `method_comparison.csv`: all Phase 2b results, one row per method, model, noise and rate (originals, M0_ensemble, M1_phonetic_key, M5_subword_reg and M4_consistency so far; column `collapsed_runs_excluded` names excluded collapsed runs, F16.11; column `note` marks the M5 rows as a one-seed observation, F17.6).
 
 **M0 ensemble baseline (05 §15)**
 - `m0_weights_val.csv`: val macro-F1 per weight and seed pairing for each ensemble, and the mean.
@@ -899,6 +977,11 @@ social media) or both; they cannot be separated with these data (see C11).
 - `m4_lambda_choice_val.csv`: clean and noisy val macro-F1, val % predicted hate and mean drop (lambda choice, seed 42).
 - `m4_bilstm_collapse_check.csv`, `m4_bilstm_training_curves.csv`: collapse check and all training curves of the consistency BiLSTM runs.
 - `m4_bilstm_thresholds.csv`, `m4_bilstm_summary.csv`, `m4_bilstm_drops.csv`, `m4_bilstm_vs_reference.csv`, `m4_bilstm_clean.csv`, `m4_bilstm_success.csv`: consistency BiLSTM vs original and augmented BiLSTM on the 43 sets + the targeted attested part (noise `targeted_att`).
+- `m4_xlmr_history_l1_seed42.csv`, `m4_xlmr_history_l1_seed43.csv`, `m4_xlmr_history_l1_seed44.csv`: consistency XLM-R training curves (loss, cross-entropy part, KL per pair, val macro-F1, minutes, free RAM and GPU memory per epoch and before each save).
+- `m4_xlmr_val.csv`, `m4_xlmr_training_curves.csv`: clean val macro-F1, val drops, val % predicted hate and collapse check of the original, augmented and consistency XLM-R; training curves.
+- `m4_xlmr_thresholds.csv`, `m4_xlmr_summary.csv`, `m4_xlmr_drops.csv`, `m4_xlmr_vs_reference.csv`, `m4_xlmr_clean.csv`, `m4_xlmr_success.csv`: consistency XLM-R vs original and augmented XLM-R on the 43 sets + the targeted attested part.
+- `m4_xlmr_seen_unseen.csv`, `m4_xlmr_extra_flips.csv`: Section 8 seen vs unseen analysis for the original, augmented and consistency XLM-R (mean over 3 seeds; extra flips with bootstrap CI).
+- `m10_decision.csv`: M10 rule per model (some gain from M1 and from M4; build M10 or not).
 
 **Figures (`results/figures/`)**
 - `class_balance.png`, `text_length_distribution.png`, `top30_words_per_class.png`: data exploration (01 §2).
@@ -914,7 +997,7 @@ social media) or both; they cannot be separated with these data (see C11).
 Not tracked (gitignored): files with comment text (`bilstm_val_errors.csv`, `char_types_train.csv`,
 `label_check_sample.csv`, `results/human/`), prediction caches (`noisy_predictions*.csv`,
 `noisy_probabilities.csv`, `noisy_probabilities_targeted.csv`, `method_eval_predictions.csv`,
-`method_eval_probabilities.csv`, `m1_val_probabilities.csv`, `m5_val_probabilities.csv`,
-`m5_rules_probabilities.csv`, `m4_val_probabilities.csv`), and
+`method_eval_probabilities.csv`, `m1_val_probabilities.csv`, `m5_val_probabilities.csv`,
+`m5_rules_probabilities.csv`, `m4_val_probabilities.csv`, `m4_rules_probabilities.csv`), and
 `tfidf_word_top_tokens.csv`
 (caught by the `*token*` secrets pattern).

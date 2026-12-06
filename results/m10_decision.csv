@@ -1,0 +1,3 @@
+model,m1_some_gain,m1_which,m4_some_gain,m4_which,build_m10
+bilstm_fasttext,True,"key_bilstm_fasttext_K2: targeted; key_bilstm_fasttext_K2: attested, targeted",False,none,False
+xlmr_base,True,key_xlmr_base_K2: targeted,True,cons_xlmr_base_l1: targeted_att; cons_xlmr_base_l1_tm: targeted_att,True

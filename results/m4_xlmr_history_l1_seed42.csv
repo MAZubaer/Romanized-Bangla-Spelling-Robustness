@@ -1,0 +1,5 @@
+epoch,train_loss,train_ce,train_kl,val_macro_f1,minutes,ram_free_gb_start,gpu_free_mb_start,ram_free_gb_before_save,gpu_free_mb_before_save,sharded_save,low_ram_mode
+1,0.6483,0.6377,0.0242,0.7406,13.8,2.39,4014,2.48,556.0,True,True
+2,0.5425,0.5231,0.044,0.7582,13.5,2.26,556,2.87,554.0,True,True
+3,0.4738,0.4501,0.0539,0.7756,15.7,2.62,554,2.77,0.0,True,True
+4,0.4165,0.3864,0.0685,0.7486,17.0,2.87,0,,,,True
