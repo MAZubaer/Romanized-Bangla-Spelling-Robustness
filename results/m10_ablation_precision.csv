@@ -1,0 +1,9 @@
+model,reference,metric,value,value_ref,diff,ci_low,ci_high
+pcons_xlmr_base_l1,pcons0_xlmr_base,hate_precision,0.6958,0.6956,0.0002,-0.0101,0.009
+pcons_xlmr_base_l1,pcons0_xlmr_base,hate_recall,0.6911,0.6792,0.0119,0.0006,0.0227
+pcons_xlmr_base_l1_tm,pcons0_xlmr_base_tm,hate_precision,0.6824,0.6749,0.0076,-0.0015,0.0162
+pcons_xlmr_base_l1_tm,pcons0_xlmr_base_tm,hate_recall,0.7137,0.7006,0.0132,0.0028,0.0231
+pcons0_xlmr_base,xlmr_base,hate_precision,0.6956,0.6645,0.0312,0.0199,0.0426
+pcons0_xlmr_base,xlmr_base,hate_recall,0.6792,0.6817,-0.0025,-0.0157,0.0114
+pcons0_xlmr_base_tm,xlmr_base,hate_precision,0.6749,0.6645,0.0104,-0.0001,0.0212
+pcons0_xlmr_base_tm,xlmr_base,hate_recall,0.7006,0.6817,0.0188,0.0061,0.0308

@@ -1,0 +1,3 @@
+version,clean_macro_f1,hate_precision,keyword_robustness,keyword_significant
+threshold 0.5,from the extra views,from the extra views,consistency term adds,"targeted 100%, targeted_att 100%"
+threshold matched,consistency term adds,unclear,consistency term adds,targeted 100%

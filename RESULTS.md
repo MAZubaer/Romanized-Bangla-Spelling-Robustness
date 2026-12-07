@@ -111,9 +111,13 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
    the original only on key-word noise (targeted 100%: -0.009; attested part -0.006; hate recall
    drop 0.089 vs 0.119), not on random, attested, multi-change or calibrated noise, and never
    significantly more robust than M4. It fails the success rule (1 of 3 fair types). Like M4 and
-   the ensembles, it adds accuracy rather than robustness. *Source:* 05 §19, `m10_xlmr_clean.csv`,
-   `m10_xlmr_vs_reference.csv`, `m10_xlmr_success.csv`, `m10_xlmr_summary.csv`.
-   *Status:* draft (M10 final result, 2026-12-07).
+   the ensembles, it adds accuracy rather than robustness. An ablation with the same views and no
+   consistency term (lambda 0) shows that most of the clean gain comes from the extra training views
+   (ablation +0.012 over the original; M10 +0.004 over the ablation, not significant, +0.007 threshold
+   matched), while the consistency term adds key-word robustness (targeted 100%: -0.007 vs the
+   ablation). *Source:* 05 §19, `m10_xlmr_clean.csv`, `m10_xlmr_vs_reference.csv`,
+   `m10_xlmr_success.csv`, `m10_xlmr_summary.csv`, `m10_ablation_clean.csv`, `m10_ablation_reading.csv`.
+   *Status:* confirmed (M10 result, approved 2026-12-07); ablation sentence draft (2026-12-07).
 
 ---
 
@@ -706,7 +710,7 @@ social media) or both; they cannot be separated with these data (see C11).
     fixed after the Section 9 results were known (C24). 136 rows in `method_comparison.csv`
     (method augmentation_posthoc, column note "post-hoc ..."). *Source:* 05 §18.6,
     `posthoc_aug_success.csv`, `posthoc_aug_vs_original.csv`, `posthoc_aug_clean.csv`,
-    `posthoc_aug_summary.csv`. *Status:* draft (2026-12-07).
+    `posthoc_aug_summary.csv`. *Status:* confirmed (approved 2026-12-07).
 
 ### Section 19: M10 phonetic-consistency training for XLM-R (notebook 05; done)
 
@@ -716,20 +720,20 @@ social media) or both; they cannot be separated with these data (see C11).
   class-weighted cross-entropy on all rows + lambda x KL(original || view), original detached;
   lambda 1.0, no search; 6 originals + their views per batch (77,110 rows per epoch); normal
   (unkeyed) text at val and test time; Section 6 schedule B. *Source:* 05 §19.1,
-  `m10_xlmr_val.csv`. *Status:* draft (2026-12-07).
+  `m10_xlmr_val.csv`. *Status:* confirmed (approved 2026-12-07).
 - **F19.2 Training and val:** no run collapsed (min train cross-entropy 0.4099 / 0.4025 / 0.4049
   for seeds 42 / 43 / 44), no crash, 4 epochs each, 90.4 / 88.6 / 88.7 min. Seed 42 clean val
   0.7794 vs original 0.7737, so the rule gave "passed" and seeds 43 and 44 were trained. Clean
   val 0.7794 / 0.7840 / 0.7786 vs original 0.7737 / 0.7767 / 0.7624; mean val drop 0.0258 /
   0.0316 / 0.0245 vs 0.0302 / 0.0352 / 0.0374. *Source:* `m10_xlmr_val.csv`,
-  `m10_xlmr_training_curves.csv`. *Status:* draft (2026-12-07).
+  `m10_xlmr_training_curves.csv`. *Status:* confirmed (approved 2026-12-07).
 - **F19.3 Clean test: more accurate.** 0.7860 ± 0.0064 vs original 0.7703: +0.0157 [+0.0081,
   +0.0225]; threshold matched 0.7868, +0.0165 [+0.0095, +0.0231]; vs M4 consistency 0.7753:
   +0.0108 [+0.0040, +0.0168] (matched +0.0102 [+0.0038, +0.0159]). Every seed is above its
   original (0.7807 / 0.7931 / 0.7842 vs 0.7733 / 0.7713 / 0.7663). Hate precision 0.696 vs
   0.665, hate recall 0.691 vs 0.682, predicted hate 28.3% vs 29.2%. As a single model it equals
   the all-four ensemble (0.7860 vs 0.7857; not paired-tested). *Source:* `m10_xlmr_clean.csv`,
-  `m10_xlmr_summary.csv`, `method_comparison.csv`. *Status:* draft (2026-12-07).
+  `m10_xlmr_summary.csv`, `method_comparison.csv`. *Status:* confirmed (approved 2026-12-07).
 - **F19.4 Robustness vs the original: only key-word noise.** Significant on the targeted attested
   part (50%: -0.0034 [-0.0061, -0.0010]; 100%: -0.0055 [-0.0098, -0.0012]; matched -0.0041
   [-0.0069, -0.0015] and -0.0070 [-0.0113, -0.0027]) and on targeted noise (weaker test; 100%:
@@ -739,14 +743,14 @@ social media) or both; they cannot be separated with these data (see C11).
   hate recall drop 0.089 vs 0.119 (matched 0.078), flips 4.6% vs 6.1%, mostly fewer hate to
   non-hate flips (4.3% vs 5.6%). Random 50%: drop 0.040 vs 0.042, hate recall drop 0.103 vs
   0.107, flips 9.5% vs 11.0%. *Source:* `m10_xlmr_vs_reference.csv`, `m10_xlmr_summary.csv`,
-  `m10_xlmr_drops.csv`. *Status:* draft (2026-12-07).
+  `m10_xlmr_drops.csv`. *Status:* confirmed (approved 2026-12-07).
 - **F19.5 Vs M4 consistency: no robustness difference.** At threshold 0.5 every CI includes 0
   (targeted 100%: -0.0030 [-0.0075, +0.0018]); threshold matched, only targeted 100% is
   significant (-0.0048 [-0.0093, -0.0003]). Adding the key view raised clean accuracy over M4, not
-  robustness. *Source:* `m10_xlmr_vs_reference.csv`. *Status:* draft (2026-12-07).
+  robustness. *Source:* `m10_xlmr_vs_reference.csv`. *Status:* confirmed (approved 2026-12-07).
 - **F19.6 Success rule: fails** (1 of 3 fair types vs the original, the targeted attested part, at
   0.5 and threshold matched; 0 of 3 vs M4; clean check passes). *Source:* `m10_xlmr_success.csv`.
-  *Status:* draft (2026-12-07).
+  *Status:* confirmed (approved 2026-12-07).
 - **F19.7 Mechanism test (Section 8 seen vs unseen, mean over 3 seeds):** extra flips on comments
   with an unseen spelling, M10 minus original, on the fair random sets: 25% -0.45 [-1.57, +0.62],
   50% +0.67 [-0.86, +2.27] points; one changed word -0.98 [-2.15, +0.31] and -0.33 [-2.08,
@@ -754,10 +758,49 @@ social media) or both; they cannot be separated with these data (see C11).
   than M4), all others include 0. Only rules 50% (a weaker test) vs the original has a CI below 0
   (-1.00 [-1.99, -0.01]). The phonetic view does not reduce XLM-R's extra flips on unseen
   spellings. *Source:* 05 §19.3, `m10_xlmr_seen_unseen.csv`, `m10_xlmr_extra_flips.csv`.
-  *Status:* draft (2026-12-07).
+  *Status:* confirmed (approved 2026-12-07).
 - **F19.8 Method comparison rows:** 34 rows in `method_comparison.csv` (method
   M10_phonetic_consistency, threshold 0.5 and matched, 3 seeds, no collapsed run excluded, empty
-  note = method result). *Status:* draft (2026-12-07).
+  note = method result). *Status:* confirmed (approved 2026-12-07).
+- **F19.9 Ablation (lambda 0), design and training:** XLM-R trained on exactly the same views,
+  batches, class weights and seeds as M10 with lambda 0 (cross-entropy only, no KL term);
+  pre-registered in PLAN.md on 2026-12-07 before training; new models pcons0_xlmr_base_seed42/43/44.
+  No run collapsed (min train cross-entropy 0.4384 / 0.4895 / 0.4412), no crash, 4 / 3 / 4 epochs,
+  110.6 / 70.9 / 97.0 min. Clean val 0.7764 / 0.7768 / 0.7755 (M10: 0.7794 / 0.7840 / 0.7786); mean
+  val drop 0.0335 / 0.0319 / 0.0282 (M10: 0.0258 / 0.0316 / 0.0245). Seed 42 clean test vs M10 seed
+  42: -0.0004 [-0.009, +0.008] (recorded only; the rule gave 3 seeds in every case but collapse).
+  *Source:* 05 §19.4, `m10_ablation_val.csv`, `m10_ablation_seed42.csv`,
+  `m10_ablation_history_seed{42,43,44}.csv`. *Status:* draft (2026-12-07).
+- **F19.10 Clean test: most of M10's gain comes without the consistency term.** Ablation 0.7819 vs
+  original 0.7703: +0.0116 [+0.0044, +0.0186] (threshold matched 0.7798, +0.0095 [+0.0028,
+  +0.0161]). M10 vs ablation: +0.0041 [-0.0015, +0.0096] at threshold 0.5; +0.0070 [+0.0014,
+  +0.0126] threshold matched. About three quarters of M10's clean gain at 0.5 (0.012 of 0.016) is
+  reached by training on the same views without the consistency term. *Source:*
+  `m10_ablation_clean.csv`. *Status:* draft (2026-12-07).
+- **F19.11 Hate precision and recall (clean test):** precision ablation 0.6956 vs M10 0.6958
+  (M10 minus ablation +0.0002 [-0.0101, +0.0090]); ablation minus original +0.0312 [+0.0199,
+  +0.0426]. Threshold matched: M10 minus ablation +0.0076 [-0.0015, +0.0162], ablation minus
+  original +0.0104 [-0.0001, +0.0212]. Hate recall, M10 minus ablation: +0.0119 [+0.0006, +0.0227]
+  (matched +0.0132 [+0.0028, +0.0231]). The precision gain comes from the extra views; the
+  consistency term adds hate recall. *Source:* `m10_ablation_precision.csv`. *Status:* draft (2026-12-07).
+- **F19.12 Robustness: the consistency term adds key-word robustness.** M10 vs ablation at
+  threshold 0.5: more robust on targeted 100% (-0.0067 [-0.0120, -0.0014]) and the targeted
+  attested part 100% (-0.0038 [-0.0076, -0.0002]), and on rules-based weaker tests (multi-change
+  50% -0.0075 [-0.0129, -0.0028]; calib 50% -0.0093; calib2 50% -0.0075); not on random (50%:
+  -0.0052 [-0.0107, +0.0002]) or attested. Threshold matched: only targeted 100% (-0.0050 [-0.0092,
+  -0.0006]). Ablation vs original: at 0.5 never more robust (less robust on multi-change 25%,
+  +0.0051 [+0.0006, +0.0098]); threshold matched, more robust on targeted (100%: -0.0103 [-0.0156,
+  -0.0054]) and the attested part (100%: -0.0064 [-0.0099, -0.0030]), not on random or attested.
+  Targeted 100% hate recall drop: original 0.119, ablation 0.105, M10 0.089. *Source:*
+  `m10_ablation_vs_reference.csv`, `m10_ablation_summary.csv`. *Status:* draft (2026-12-07).
+- **F19.13 Pre-registered reading (PLAN.md):** clean macro-F1: "from the extra views" at 0.5,
+  "consistency term adds" threshold matched; hate precision: "from the extra views" at 0.5,
+  "unclear" matched; key-word robustness: "consistency term adds" (0.5: targeted and attested part
+  100%; matched: targeted 100%). Answer: M10's clean and precision gain comes mostly from training
+  on the extra keyed and re-spelled views; the consistency term adds a smaller clean gain
+  (significant only threshold matched), hate recall and key-word robustness. 34 rows in
+  `method_comparison.csv` (method M10_ablation_lambda0). *Source:* `m10_ablation_reading.csv`.
+  *Status:* draft (2026-12-07).
 
 ---
 
@@ -883,6 +926,13 @@ social media) or both; they cannot be separated with these data (see C11).
   key-only or longer-M4 ablation (stopping rule: planned version only). Lambda 1.0 was fixed with no
   search. M10 was built because M1 XLM-R showed some gain only in the threshold-matched version
   (F18.13). The tie with the all-four ensemble (F19.3) is not paired-tested.
+  Update (2026-12-07), partly resolved by the lambda-0 ablation (F19.9-F19.13): with the same
+  views, batches and steps, most of the clean and precision gain comes from the views, and the
+  consistency term adds key-word robustness and hate recall. Still open: whether the views help
+  through their keyed content or through more rows and steps (the ablation has both; no further
+  ablation planned). The Section 9 augmented XLM-R (copies only, 16 shuffled rows) has clean
+  0.7677 vs 0.7819 for the ablation, a hint that the keyed views or the batch structure matter,
+  but not a controlled comparison.
 
 ---
 
@@ -903,7 +953,8 @@ social media) or both; they cannot be separated with these data (see C11).
   narrowly; M5 subword regularization done, failed on val, F17.5; M4 consistency training done:
   more accurate, little robustness, fails for both models, F18.11; M10 phonetic-consistency
   training done for XLM-R only, F18.13: most accurate single model, robust only to key-word
-  noise, fails, F19.6). No pre-registered method passes for XLM-R (post-hoc augmentation does,
+  noise, fails, F19.6; its lambda-0 ablation: the clean gain comes mostly from the extra views,
+  the consistency term adds key-word robustness, F19.13). No pre-registered method passes for XLM-R (post-hoc augmentation does,
   F18.14).
 - **Should the target message mention the phonetic key? (open)** The draft says "lookup
   normalization does not help" (Section 9.2); the phonetic key (a different normalization) helps
@@ -919,7 +970,8 @@ social media) or both; they cannot be separated with these data (see C11).
   significant clean loss but lower hate precision (F18.14). M10 gives the largest clean gain of
   any XLM-R method (+0.016, higher hate precision, F19.3), but again robustness only on key-word
   noise (F19.4-F19.6): for XLM-R, accuracy gains without a cost are possible, broad robustness
-  gains have not been found.
+  gains have not been found. The M10 ablation (F19.10) suggests that this clean gain comes mostly
+  from training on more (keyed and re-spelled) views, not from the consistency term.
 - **Phase 3:** TB-OLID, cross-dataset test, Romanized-pretrained encoder, LLM check.
 - **Target message:** the current draft (header) is to be confirmed after the human realism tests.
 
@@ -1028,7 +1080,7 @@ social media) or both; they cannot be separated with these data (see C11).
 - `calib2_rules.csv`: calib2 rule table (Dakshina rules with BanTH weights + kept BanTH-only rules); testing only.
 - `calib2_checks.csv`: odd forms, digraph-splitting forms, same-word check, % seen in train, letters changed, distance to real, words left unchanged (rules, multi-change, calibrated, calib2; 25%).
 - `calib2_realism_train.csv`: % of new spellings found in BanTH train, including calib2.
-- `method_comparison.csv`: all Phase 2b results, one row per method, model, noise and rate (originals, M0_ensemble, M1_phonetic_key, M5_subword_reg, M4_consistency, augmentation_posthoc and M10_phonetic_consistency; column `collapsed_runs_excluded` names excluded collapsed runs, F16.11; column `note` marks the M5 rows as a one-seed observation, F17.6).
+- `method_comparison.csv`: all Phase 2b results, one row per method, model, noise and rate (originals, M0_ensemble, M1_phonetic_key, M5_subword_reg, M4_consistency, augmentation_posthoc, M10_phonetic_consistency and M10_ablation_lambda0; column `collapsed_runs_excluded` names excluded collapsed runs, F16.11; column `note` marks the M5 rows as a one-seed observation, F17.6).
 
 **M0 ensemble baseline (05 §15)**
 - `m0_weights_val.csv`: val macro-F1 per weight and seed pairing for each ensemble, and the mean.
@@ -1089,6 +1141,12 @@ social media) or both; they cannot be separated with these data (see C11).
 - `m10_xlmr_val.csv`, `m10_xlmr_training_curves.csv`: clean val macro-F1, val drops, val % predicted hate and collapse check of the original, M4 and M10 XLM-R; training curves.
 - `m10_xlmr_thresholds.csv`, `m10_xlmr_summary.csv`, `m10_xlmr_drops.csv`, `m10_xlmr_vs_reference.csv`, `m10_xlmr_clean.csv`, `m10_xlmr_success.csv`: M10 XLM-R vs the original and the M4 consistency XLM-R on the 43 sets + the targeted attested part.
 - `m10_xlmr_seen_unseen.csv`, `m10_xlmr_extra_flips.csv`: Section 8 seen vs unseen analysis for the original, M4 and M10 XLM-R (mean over 3 seeds; extra flips with bootstrap CI).
+- `m10_ablation_history_seed42.csv`, `m10_ablation_history_seed43.csv`, `m10_ablation_history_seed44.csv`: training curves of the M10 ablation (lambda 0, same views; KL logged, not used).
+- `m10_ablation_val.csv`: clean val macro-F1, val drops, val % predicted hate and collapse check of M10 and its ablation.
+- `m10_ablation_seed42.csv`: seed 42 clean test, M10 vs ablation (recorded only).
+- `m10_ablation_thresholds.csv`, `m10_ablation_summary.csv`, `m10_ablation_drops.csv`, `m10_ablation_vs_reference.csv`, `m10_ablation_clean.csv`: M10 vs ablation and ablation vs original XLM-R on the 43 sets + the targeted attested part.
+- `m10_ablation_precision.csv`: clean test hate precision and recall differences (paired bootstrap).
+- `m10_ablation_reading.csv`: pre-registered reading (consistency term vs extra views), threshold 0.5 and matched.
 
 **Figures (`results/figures/`)**
 - `class_balance.png`, `text_length_distribution.png`, `top30_words_per_class.png`: data exploration (01 §2).

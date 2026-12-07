@@ -1,0 +1,5 @@
+model,reference,clean_f1,clean_f1_ref,clean_diff,ci_low,ci_high
+pcons_xlmr_base_l1,pcons0_xlmr_base,0.786,0.7819,0.0041,-0.0015,0.0096
+pcons_xlmr_base_l1_tm,pcons0_xlmr_base_tm,0.7868,0.7798,0.007,0.0014,0.0126
+pcons0_xlmr_base,xlmr_base,0.7819,0.7703,0.0116,0.0044,0.0186
+pcons0_xlmr_base_tm,xlmr_base,0.7798,0.7703,0.0095,0.0028,0.0161
