@@ -1,6 +1,6 @@
 # Results record: Robustness of Romanized Bangla Hate Speech Classification to Spelling Variation
 
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-08
 
 **Current DRAFT target message** (draft, to confirm after the human realism tests):
 "Romanized Bangla hate classifiers look robust to random spelling variation, but re-spelling
@@ -139,6 +139,17 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
    no gain on random noise on TB-OLID. As on BanTH, the methods add accuracy (augmented XLM-R +0.036)
    more often than robustness. *Source:* 06 §24-27, `tbolid_xlmr_long_audit.csv`,
    `tbolid_long_pairwise.csv`, `tbolid_stage5_success.csv`. *Status:* confirmed (approved 2026-12-07).
+14. **Romanized pre-training helps XLM-R on TB-OLID but not on BanTH; English hate pre-training does
+   not help.** tlit (XLM-R further pre-trained on Romanized Bangla) ties with XLM-R on BanTH, clean
+   (0.770 vs 0.770) and under every noise type, but on TB-OLID it is clearly more accurate (0.732 vs
+   0.690, +0.042 [0.021, 0.063]) and level with char TF-IDF (+0.010 [-0.017, +0.036]). HateBERT
+   (English hate-domain BERT) ties on clean BanTH (0.766) but drops more than XLM-R under realistic
+   multi-change and calib2 noise at 50% (+0.009). Neither transformer reacts differently from XLM-R
+   to unseen spellings. On BanTH, char TF-IDF stays significantly more robust than both new models
+   (random 50%, calib2, key words); on TB-OLID, tlit is more robust than char TF-IDF only in the two
+   key-word sensitivity settings (68 and 300 key words at 100%), not with the main 100 key words.
+   *Source:* 06 §28, `step11_clean_pairwise.csv`, `step11_banth_vs_reference.csv`,
+   `step11_tbolid_vs_reference.csv`, `step11_seen_unseen.csv`. *Status:* draft (step 11a checkpoint).
 
 ---
 
@@ -1089,6 +1100,66 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
 - **F27.3 Stage 5 overview:** 35 verdict rows, none passes (`tbolid_stage5_success.csv`); all
   method rows in `tbolid_method_comparison.csv`. *Status:* confirmed (approved 2026-12-07).
 
+### Section 28: Two more transformers, tlit and HateBERT (notebook 06; step 11a, measurement)
+tlit = aplycaebous/tb-XLM-R-fpt (Fahim et al., "BanglaTLit: A Benchmark Dataset for
+Back-Transliteration of Romanized Bangla", Findings of EMNLP 2024): xlm-roberta-base further
+pre-trained on BanglaTLit-PT (245,727 Romanized Bangla texts). HateBERT = GroNLP/hateBERT (Caselli
+et al., WOAH 2021). Both fine-tuned exactly as our XLM-R (schedule B), 3 seeds, on BanTH and TB-OLID.
+- **F28.1 Training:** 12 runs, none collapsed, none crashed (all first attempts); 2-4 epochs, best
+  epoch 1-4; lowest train loss 0.267-0.436. Peak GPU memory of one training step (batch 16, length
+  128, fp16): tlit 5.24 GB, HateBERT 2.10 GB of 6 GB. *Source:* `step11_collapse_check.csv`,
+  `step11_memory_probe.csv`, `tlit_history_seed*.csv`, `hatebert_history_seed*.csv`,
+  `tbolid_tlit_history_seed*.csv`, `tbolid_hatebert_history_seed*.csv`. *Status:* draft.
+- **F28.2 Tokenizers:** tlit's tokenizer is identical to XLM-R's (same vocabulary). On clean BanTH,
+  XLM-R/tlit use 1.88 tokens per word and HateBERT 2.11 (random 50%: 2.02 vs 2.21); HateBERT has
+  0.94% unknown tokens on BanTH (XLM-R 0.08%; both 0 on TB-OLID); at most 0.72% of comments are cut
+  at 128 tokens (TB-OLID 0.10%). *Source:* `step11_subword_diagnosis.csv`. *Status:* draft.
+- **F28.3 Clean BanTH:** tlit 0.770 ± 0.007 [0.757, 0.784], HateBERT 0.766 ± 0.006 [0.752, 0.780]
+  (XLM-R 0.770, char TF-IDF 0.770). Paired: tlit - XLM-R -0.000 [-0.009, +0.008], tlit - char
+  +0.000 [-0.011, +0.011], HateBERT - XLM-R -0.004 [-0.013, +0.005], HateBERT - char -0.004
+  [-0.014, +0.006]; threshold matched to XLM-R's val share: tlit 0.772, HateBERT 0.770, all CIs
+  include 0. ROC-AUC: char 0.870, tlit 0.864, XLM-R 0.856, HateBERT 0.853. *Source:*
+  `step11_clean_scores.csv`, `step11_clean_pairwise.csv`, `step11_thresholds.csv`. *Status:* draft.
+- **F28.4 Clean TB-OLID:** tlit 0.732 ± 0.019 [0.706, 0.756], above the 4-epoch XLM-R (+0.042
+  [0.021, 0.063]; matched +0.031 [0.011, 0.049]), the long XLM-R (+0.060 [0.037, 0.081]) and
+  HateBERT (+0.053 [0.026, 0.079]); level with char TF-IDF (+0.010 [-0.017, +0.036]); ROC-AUC 0.823
+  (char 0.815, XLM-R 0.764). HateBERT 0.679 ± 0.006, below char TF-IDF (-0.044 [-0.068, -0.019]),
+  level with XLM-R (-0.011 [-0.033, +0.011]). The direction matches the BanglaTLit paper (TB-OLID:
+  tb-XLM-R above XLM-R), whose split and metric differ from ours (C32). *Source:*
+  `step11_clean_scores.csv`, `step11_clean_pairwise.csv`. *Status:* draft.
+- **F28.5 BanTH robustness:** tlit vs XLM-R: no significant drop gap in any of the 14 noise settings
+  at threshold 0.5 or matched (closest: attested 25% -0.003 [-0.007, -0.000], upper bound rounds to
+  0). HateBERT drops more than XLM-R under multi-change 50% (+0.009 [0.001, 0.017]) and calib2 50%
+  (+0.009 [0.001, 0.018]); matched also calib2 25% (+0.006). Char TF-IDF is more robust than tlit on
+  random 50% (+0.017 [0.007, 0.026]), calib2 25%/50% (+0.010), targeted 50% (+0.007) and 100%
+  (+0.013 [0.004, 0.021]), and more robust than HateBERT in 8 settings; neither new model is
+  significantly more robust than char TF-IDF anywhere. Hate recall drop, random 50%: char 0.076,
+  XLM-R 0.107, tlit 0.110, HateBERT 0.123; targeted 100%: 0.093, 0.119, 0.124, 0.113. Key words vs
+  control (100%): tlit +0.033 [0.024, 0.041], HateBERT +0.029 [0.022, 0.037]. *Source:*
+  `step11_banth_vs_reference.csv`, `step11_banth_summary.csv`, `step11_banth_targeted_vs_control.csv`.
+  *Status:* draft.
+- **F28.6 TB-OLID robustness:** tlit is more robust than the 4-epoch XLM-R on random 25% (-0.017
+  [-0.030, -0.004]) and calib2 25% (-0.017 [-0.029, -0.004]) (also matched), not at 50% and not
+  against the long XLM-R. Against char TF-IDF, tlit is more robust with 68 key words (100%: -0.019
+  [-0.036, -0.003]) and 300 key words (100%: -0.027 [-0.049, -0.005]; matched also 50%), but not with
+  the main 100 key words (-0.014 [-0.032, +0.004]). HateBERT drops more than XLM-R with 68 key words
+  at 100% (+0.015 [0.002, 0.029]) and less than XLM-R on rules 25% (weaker test). Offensive recall drop with
+  100 key words at 100%: tlit 0.070, XLM-R 0.080, char 0.097, HateBERT 0.105; key words vs control
+  stays significant for every model (tlit +0.029 [0.017, 0.042]). *Source:*
+  `step11_tbolid_vs_reference.csv`, `step11_tbolid_summary.csv`, `step11_tbolid_targeted_vs_control.csv`.
+  *Status:* draft.
+- **F28.7 Seen vs unseen spellings (BanTH, rules and random 25/50%):** extra flips on comments with an
+  unseen new spelling (vs all seen in train) do not differ from XLM-R: tlit - XLM-R -0.24 to +0.01
+  points, HateBERT - XLM-R +0.32 to +0.70, every CI includes 0. Secondary split by BanglaTLit-PT
+  (49.5% of rules and 66.7% of random new spellings are not in the corpus vs 56.7% and 75.4% not in
+  BanTH train): tlit - XLM-R -0.49 to +0.41 points, all CIs include 0, so spellings seen in
+  pre-training do not make tlit more stable. *Source:* `step11_seen_unseen.csv`. *Status:* draft.
+- **F28.8 Overlap sensitivity:** 57 BanTH test comments (25 hate) match a BanglaTLit-PT text. Without
+  them, tlit - XLM-R clean -0.000 [-0.009, +0.008] and no tlit vs XLM-R robustness result changes; vs
+  char TF-IDF, 4 settings become significant in the same direction (char more robust: calib 25% and
+  50%; matched calib 50% and calib2 50%). *Source:* `step11_overlap_sensitivity.csv`,
+  `tlit_pretraining_overlap.csv`. *Status:* draft.
+
 ---
 
 ## 3. Superseded findings
@@ -1286,6 +1357,24 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
   without saying which (its majority-class row, 0.57, equals that baseline's accuracy, 0.573),
   gives no seeds or settings, and its XLM-R (0.41) is below the majority class. Our numbers are
   shown next to theirs (`tbolid_paper_baselines.csv`), not claimed as better or worse.
+- **C36 tlit license and use (step 11):** the model card of aplycaebous/tb-XLM-R-fpt states no
+  license (the BanglaTLit code and dataset are MIT, base XLM-R is MIT). User decision (2026-12-07):
+  research use only; its weights and our fine-tuned tlit_* weights are never shared; our release has
+  ids, labels and code only; cite Fahim et al. (Findings of EMNLP 2024) and the model. The user may
+  email the authors to confirm the license.
+- **C37 tlit pre-training overlap:** 57 BanTH test comments (1.5%; 435 train, 57 val) also appear,
+  unlabelled, in BanglaTLit-PT (TB-OLID: 1 train, 0 test). Removing them changes no tlit vs XLM-R
+  result (F28.8). Not verified: whether the corpus's 4,170 Aksharantar/Wikipedia texts (Madhani et al.
+  2023) include Dakshina material, the source of our noise rules; if so, tlit may have seen some
+  Dakshina-style spellings (far fewer than MuRIL, which was excluded for this reason).
+- **C38 tlit tokenizer loaded from xlm-roberta-base:** with transformers 5.24 the tb-XLM-R-fpt
+  repository's tokenizer files fail to load (no tokenizer class in its config); its sentencepiece
+  file is byte-identical to xlm-roberta-base's (same SHA-256), so the xlm-roberta-base tokenizer was
+  used. Same vocabulary (F28.2), so the model is unchanged.
+- **C39 Step 11 uses XLM-R's settings unchanged:** nothing was re-tuned for tlit or HateBERT
+  (pre-registered); some runs stopped at epoch 2 or 3 by patience 1, and tlit's TB-OLID scores vary
+  more across seeds (std 0.019). Results describe each model under our fixed setup, not its best
+  possible score.
 - **C33 Threshold matching uses TB-OLID labels:** the matched threshold for BanTH models is set
   on TB-OLID val labels (500 comments, never test), so those results are not zero-shot; results
   at threshold 0.5 (no TB-OLID information) are always shown next to them.
@@ -1330,11 +1419,13 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
   from training on more (keyed and re-spelled) views, not from the consistency term.
 - **Phase 3:** TB-OLID Stages 1-4 done (data F20.1-F20.5, in-domain models F21.1-F21.3, noise
   F22.1-F22.5, cross-dataset test F23.1-F23.6); XLM-R training length tested (F24.1-F24.5) and
-  Stage 5 done (F25.1-F27.3: no method passes on TB-OLID; approved 2026-12-07). Step 11 (two more
-  transformers: the BanglaTLit encoder tb-XLM-R-fpt as tlit_*, and HateBERT as hatebert_*) is
-  pre-registered in PLAN.md, not started. Pre-check: 57 of 3,735 BanTH test comments (1.5%) also
-  appear, unlabelled, in the encoder's pre-training corpus; TB-OLID test 0 (`tlit_pretraining_overlap.csv`).
-  Later: LLM check.
+  Stage 5 done (F25.1-F27.3: no method passes on TB-OLID; approved 2026-12-07). Step 11a done
+  (F28.1-F28.8, awaiting review): tlit and HateBERT measured on both datasets. Step 11b/11c
+  (augmentation, M10 and M0 for tlit and HateBERT on BanTH) not started. Later: LLM check.
+- **Why does Romanized pre-training help on TB-OLID but not on BanTH? (open)** tlit gains +0.042 over
+  XLM-R on TB-OLID (4,000 training comments) and nothing on BanTH (29,879). One reading: further
+  pre-training matters when fine-tuning data are small; another: BanglaTLit-PT texts are closer to
+  TB-OLID's style. Not tested.
 - **Does TB-OLID change the target message? (open)** It supports the key-word part (F22.3, up to
   0.18 offensive recall) and "word TF-IDF least robust"; "a simple character n-gram model is never
   significantly worse than a large transformer" holds on clean TB-OLID (char better) and on all
@@ -1342,7 +1433,11 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
   fragility follows the model's own training key words (F23.4). Stage 5 (F25-F27): no method passes
   on TB-OLID, consistent with "lookup normalization does not help" and with augmentation giving only
   model-specific gains; char TF-IDF stays the most accurate TB-OLID model also against the long XLM-R
-  (+0.050, F24.3).
+  (+0.050, F24.3). Step 11a (F28.4, F28.6): tlit is level with char TF-IDF on clean TB-OLID and more
+  robust than char TF-IDF in the two key-word sensitivity settings (68 and 300 key words at 100%), so
+  on TB-OLID "never significantly worse than a large transformer" fails in the key-word sensitivity
+  settings (68 and 300 key words at 100%; 300 also against XLM-R, F22.4), never with the main 100
+  key words; on BanTH it still holds against all transformers.
 - **Target message:** the current draft (header) is to be confirmed after the human realism tests.
 
 ---
@@ -1569,6 +1664,19 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
 **Step 11 pre-registration checks**
 - `tlit_pretraining_overlap.csv`: comments of each BanTH and TB-OLID split that also appear in BanglaTLit-PT, the pre-training corpus of the tlit encoder (exact match after cleaning, and letters-only match for texts of 15+ letters).
 
+**Step 11a: two more transformers (06 §28)**
+- `step11_memory_probe.csv`: peak GPU memory of one training step per model.
+- `tlit_history_seed42.csv`, `tlit_history_seed43.csv`, `tlit_history_seed44.csv`, `hatebert_history_seed42.csv`, `hatebert_history_seed43.csv`, `hatebert_history_seed44.csv`, `tbolid_tlit_history_seed42.csv`, `tbolid_tlit_history_seed43.csv`, `tbolid_tlit_history_seed44.csv`, `tbolid_hatebert_history_seed42.csv`, `tbolid_hatebert_history_seed43.csv`, `tbolid_hatebert_history_seed44.csv`: training histories.
+- `step11_subword_diagnosis.csv`: tokens per word, % of comments cut at 128 tokens and % unknown tokens, clean vs noisy, XLM-R/tlit and HateBERT tokenizers.
+- `step11_collapse_check.csv`: collapse rule per run.
+- `step11_thresholds.csv`: thresholds matched to XLM-R's val share (same seed).
+- `step11_clean_seeds.csv`, `step11_clean_scores.csv`: clean test scores per run and mean ± std with bootstrap CI (BanTH and TB-OLID, with the original models).
+- `step11_clean_pairwise.csv`: clean macro-F1 gaps vs XLM-R, char TF-IDF and each other (paired bootstrap).
+- `step11_banth_summary.csv`, `step11_banth_drops.csv`, `step11_banth_vs_reference.csv`, `step11_banth_targeted_vs_control.csv`: shared evaluation on the BanTH suite.
+- `step11_tbolid_summary.csv`, `step11_tbolid_drops.csv`, `step11_tbolid_vs_reference.csv`, `step11_tbolid_targeted_vs_control.csv`: shared evaluation on the TB-OLID suite.
+- `step11_seen_unseen.csv`: flips on seen vs unseen new spellings (BanTH train and BanglaTLit-PT splits), extra flips vs XLM-R with bootstrap CI.
+- `step11_overlap_sensitivity.csv`: tlit gaps on the full BanTH test and without the 57 comments that appear in BanglaTLit-PT.
+
 **TB-OLID robustness methods (06 §25-27)**
 - `tbolid_aug_bilstm_history_seed42.csv`, `tbolid_aug_bilstm_history_seed43.csv`, `tbolid_aug_bilstm_history_seed44.csv`, `tbolid_aug_xlmr_long_history_seed42.csv`, `tbolid_aug_xlmr_long_history_seed43.csv`, `tbolid_aug_xlmr_long_history_seed44.csv`, `tbolid_m1_bilstm_history_seed42.csv`, `tbolid_m1_bilstm_history_seed43.csv`, `tbolid_m1_bilstm_history_seed44.csv`, `tbolid_m10_history_l1_seed42.csv`: training histories.
 - `tbolid_s5_collapse_check.csv`, `tbolid_m10_collapse_check.csv`: collapse rule per augmented, keyed and M10 run.
@@ -1590,6 +1698,7 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
 - `multi_edit_distance_match.png`: real target vs multi-change vs single rules (04 §11).
 - `romanization_habits.png`: alternations most typical of BanTH vs Dakshina (04 §13).
 - `tbolid_confusion_matrices.png`: clean TB-OLID test confusion matrices of the 4 in-domain models (06 §21).
+- `step11_confusion_matrices.png`: clean BanTH and TB-OLID confusion matrices of tlit and HateBERT, seed 42 (06 §28).
 
 Not tracked (gitignored): files with comment text (`bilstm_val_errors.csv`, `char_types_train.csv`,
 `label_check_sample.csv`, `results/human/`), prediction caches (`noisy_predictions*.csv`,
@@ -1597,6 +1706,7 @@ Not tracked (gitignored): files with comment text (`bilstm_val_errors.csv`, `cha
 `method_eval_probabilities.csv`, `m1_val_probabilities.csv`, `m5_val_probabilities.csv`,
 `m5_rules_probabilities.csv`, `m4_val_probabilities.csv`, `m4_rules_probabilities.csv`,
 `m10_val_probabilities.csv`, `tbolid_probabilities.csv`, `tbolid_val_probabilities.csv`,
-`tbolid_reverse_probabilities.csv`), and
+`tbolid_reverse_probabilities.csv`, `step11_banth_probabilities.csv`, `step11_banth_val_probabilities.csv`,
+`step11_rules_probabilities.csv`), and
 `tfidf_word_top_tokens.csv`
 (caught by the `*token*` secrets pattern).

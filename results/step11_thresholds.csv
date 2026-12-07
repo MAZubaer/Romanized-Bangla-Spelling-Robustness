@@ -1,0 +1,13 @@
+model,column,reference,threshold,val_pos_pct,val_pos_pct_reference,dataset
+tlit_base,tlit_base_seed42,xlmr_base_seed42,0.5073,30.0321,29.6574,BanTH
+tlit_base,tlit_base_seed43,xlmr_base_seed43,0.2968,25.2409,28.9615,BanTH
+tlit_base,tlit_base_seed44,xlmr_base_seed44,0.4663,27.5161,28.5332,BanTH
+hatebert_base,hatebert_base_seed42,xlmr_base_seed42,0.609,32.4411,29.6574,BanTH
+hatebert_base,hatebert_base_seed43,xlmr_base_seed43,0.4785,28.1852,28.9615,BanTH
+hatebert_base,hatebert_base_seed44,xlmr_base_seed44,0.5346,29.8448,28.5332,BanTH
+tbolid_tlit_base,tbolid_tlit_base_seed42,tbolid_xlmr_base_seed42,0.6778,45.8,38.0,TB-OLID
+tbolid_tlit_base,tbolid_tlit_base_seed43,tbolid_xlmr_base_seed43,0.4712,51.0,52.2,TB-OLID
+tbolid_tlit_base,tbolid_tlit_base_seed44,tbolid_xlmr_base_seed44,0.4936,57.4,58.2,TB-OLID
+tbolid_hatebert_base,tbolid_hatebert_base_seed42,tbolid_xlmr_base_seed42,0.4269,36.6,38.0,TB-OLID
+tbolid_hatebert_base,tbolid_hatebert_base_seed43,tbolid_xlmr_base_seed43,0.5427,53.8,52.2,TB-OLID
+tbolid_hatebert_base,tbolid_hatebert_base_seed44,tbolid_xlmr_base_seed44,0.4164,51.4,58.2,TB-OLID

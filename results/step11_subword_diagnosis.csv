@@ -1,0 +1,21 @@
+tokenizer,set,tokens_per_word,pct_cut_at_128,pct_unknown_tokens
+XLM-R and tlit,BanTH clean,1.88,0.535,0.077
+XLM-R and tlit,BanTH random_50,2.015,0.643,0.071
+XLM-R and tlit,BanTH attested_50,1.904,0.535,0.076
+XLM-R and tlit,BanTH multi_50,2.011,0.643,0.072
+XLM-R and tlit,BanTH calib2_50,1.997,0.643,0.072
+XLM-R and tlit,BanTH targeted_100,1.887,0.535,0.076
+XLM-R and tlit,TB-OLID clean,1.643,0.1,0.0
+XLM-R and tlit,TB-OLID random_50,1.761,0.1,0.0
+XLM-R and tlit,TB-OLID lexicon_50,1.67,0.1,0.0
+XLM-R and tlit,TB-OLID targeted_100,1.651,0.1,0.0
+HateBERT,BanTH clean,2.108,0.669,0.943
+HateBERT,BanTH random_50,2.21,0.696,0.899
+HateBERT,BanTH attested_50,2.116,0.669,0.94
+HateBERT,BanTH multi_50,2.21,0.723,0.9
+HateBERT,BanTH calib2_50,2.204,0.723,0.902
+HateBERT,BanTH targeted_100,2.113,0.669,0.941
+HateBERT,TB-OLID clean,1.905,0.1,0.0
+HateBERT,TB-OLID random_50,1.994,0.1,0.0
+HateBERT,TB-OLID lexicon_50,1.911,0.1,0.0
+HateBERT,TB-OLID targeted_100,1.916,0.1,0.0

@@ -24,6 +24,20 @@ for folder in [PROCESSED_DIR, NOISY_DIR, RESULTS_DIR, FIG_DIR, MODEL_DIR]:
     folder.mkdir(parents=True, exist_ok=True)
 
 
+# Saved models deleted to free disk space (user decision 2026-12-07; each logged in PLAN.md with size and date).
+# Their predictions are cached in results/, so training cells skip them instead of retraining.
+DELETED_MODELS = frozenset({
+    "xlmr_base",                          # first single 7-epoch run (Section 6), superseded by the 3 seeds
+    "key_xlmr_base_K2_seed43",            # collapsed (M1, Section 16)
+    "sr_xlmr_base_a0.1_seed42",           # collapsed (M5 version 1, Section 17)
+    "sr2_xlmr_base_a0.1_seed42",          # M5 failed on val (Section 17)
+    "sr2_xlmr_base_a0.3_seed42",          # collapsed (M5, Section 17)
+    "tbolid_xlmr_long_seed42",            # collapsed (Section 24)
+    "tbolid_aug_xlmr_long_seed42",        # collapsed (Section 25)
+    "tbolid_pcons_xlmr_long_l1_seed42",   # collapsed (Section 26)
+})
+
+
 def set_seed(seed=SEED):
     """Same random numbers on every run (Python, NumPy, PyTorch)."""
     random.seed(seed)

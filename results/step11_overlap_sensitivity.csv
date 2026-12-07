@@ -1,0 +1,151 @@
+test,model,reference,noise,rate,gap,ci_low,ci_high
+full,tlit_base,xlmr_base,clean,0,-0.0001,-0.0087,0.0077
+full,tlit_base,tfidf_char,clean,0,0.0,-0.0108,0.0112
+full,tlit_base_tm,xlmr_base,clean,0,0.0015,-0.0073,0.0098
+full,tlit_base_tm,tfidf_char,clean,0,0.0016,-0.0092,0.0125
+full,tlit_base,hatebert_base,clean,0,0.0038,-0.0058,0.013
+without overlap,tlit_base,xlmr_base,clean,0,-0.0001,-0.009,0.0081
+without overlap,tlit_base,tfidf_char,clean,0,0.0012,-0.0094,0.0124
+without overlap,tlit_base_tm,xlmr_base,clean,0,0.0016,-0.0069,0.0101
+without overlap,tlit_base_tm,tfidf_char,clean,0,0.0028,-0.008,0.0142
+without overlap,tlit_base,hatebert_base,clean,0,0.0051,-0.0039,0.015
+full,tlit_base,xlmr_base,random,25,-0.0013,-0.0064,0.0041
+full,tlit_base,xlmr_base,random,50,0.0006,-0.0065,0.0077
+full,tlit_base,xlmr_base,attested,25,-0.0034,-0.0067,-0.0
+full,tlit_base,xlmr_base,attested,50,-0.0027,-0.0076,0.0018
+full,tlit_base,xlmr_base,multi,25,0.0033,-0.0018,0.0083
+full,tlit_base,xlmr_base,multi,50,0.0036,-0.0036,0.0105
+full,tlit_base,xlmr_base,calib,25,0.0016,-0.0039,0.0067
+full,tlit_base,xlmr_base,calib,50,0.0014,-0.0059,0.0088
+full,tlit_base,xlmr_base,calib2,25,0.0027,-0.0025,0.0076
+full,tlit_base,xlmr_base,calib2,50,0.0035,-0.0042,0.0107
+full,tlit_base,xlmr_base,targeted,50,0.0007,-0.0031,0.0045
+full,tlit_base,xlmr_base,targeted,100,0.0025,-0.0044,0.0093
+full,tlit_base,xlmr_base,control,50,0.0007,-0.0014,0.0025
+full,tlit_base,xlmr_base,control,100,0.0016,-0.0013,0.0047
+full,tlit_base,tfidf_char,random,25,0.0047,-0.0027,0.0116
+full,tlit_base,tfidf_char,random,50,0.0167,0.0071,0.026
+full,tlit_base,tfidf_char,attested,25,-0.0009,-0.0058,0.0043
+full,tlit_base,tfidf_char,attested,50,0.0021,-0.005,0.0088
+full,tlit_base,tfidf_char,multi,25,0.0056,-0.002,0.0131
+full,tlit_base,tfidf_char,multi,50,0.0067,-0.0035,0.016
+full,tlit_base,tfidf_char,calib,25,0.0067,-0.0003,0.0137
+full,tlit_base,tfidf_char,calib,50,0.0095,-0.0002,0.0196
+full,tlit_base,tfidf_char,calib2,25,0.0099,0.0028,0.0164
+full,tlit_base,tfidf_char,calib2,50,0.0098,0.0002,0.0198
+full,tlit_base,tfidf_char,targeted,50,0.0068,0.0018,0.0116
+full,tlit_base,tfidf_char,targeted,100,0.0126,0.0044,0.0206
+full,tlit_base,tfidf_char,control,50,0.0012,-0.0011,0.0036
+full,tlit_base,tfidf_char,control,100,0.0006,-0.0032,0.0044
+full,tlit_base_tm,xlmr_base,random,25,-0.0017,-0.0071,0.0037
+full,tlit_base_tm,xlmr_base,random,50,0.0009,-0.0064,0.0081
+full,tlit_base_tm,xlmr_base,attested,25,-0.0028,-0.0064,0.0007
+full,tlit_base_tm,xlmr_base,attested,50,-0.0025,-0.0075,0.0023
+full,tlit_base_tm,xlmr_base,multi,25,0.0027,-0.0029,0.008
+full,tlit_base_tm,xlmr_base,multi,50,0.0021,-0.0053,0.0095
+full,tlit_base_tm,xlmr_base,calib,25,0.0026,-0.003,0.0079
+full,tlit_base_tm,xlmr_base,calib,50,0.0008,-0.007,0.008
+full,tlit_base_tm,xlmr_base,calib2,25,0.0031,-0.0023,0.0081
+full,tlit_base_tm,xlmr_base,calib2,50,0.0022,-0.0058,0.0094
+full,tlit_base_tm,xlmr_base,targeted,50,-0.0017,-0.0056,0.0021
+full,tlit_base_tm,xlmr_base,targeted,100,-0.0016,-0.0082,0.005
+full,tlit_base_tm,xlmr_base,control,50,0.0004,-0.0016,0.0022
+full,tlit_base_tm,xlmr_base,control,100,0.0016,-0.0012,0.0045
+full,tlit_base_tm,tfidf_char,random,25,0.0043,-0.0033,0.0111
+full,tlit_base_tm,tfidf_char,random,50,0.017,0.0077,0.0262
+full,tlit_base_tm,tfidf_char,attested,25,-0.0003,-0.0052,0.005
+full,tlit_base_tm,tfidf_char,attested,50,0.0023,-0.0046,0.0092
+full,tlit_base_tm,tfidf_char,multi,25,0.005,-0.002,0.0123
+full,tlit_base_tm,tfidf_char,multi,50,0.0052,-0.005,0.0145
+full,tlit_base_tm,tfidf_char,calib,25,0.0078,0.0005,0.0152
+full,tlit_base_tm,tfidf_char,calib,50,0.0089,-0.0009,0.0186
+full,tlit_base_tm,tfidf_char,calib2,25,0.0103,0.0031,0.0174
+full,tlit_base_tm,tfidf_char,calib2,50,0.0086,-0.0017,0.0185
+full,tlit_base_tm,tfidf_char,targeted,50,0.0043,-0.0005,0.009
+full,tlit_base_tm,tfidf_char,targeted,100,0.0085,0.0008,0.0166
+full,tlit_base_tm,tfidf_char,control,50,0.0009,-0.0016,0.0034
+full,tlit_base_tm,tfidf_char,control,100,0.0006,-0.0033,0.0044
+full,tlit_base,hatebert_base,random,25,0.0007,-0.0051,0.0062
+full,tlit_base,hatebert_base,random,50,0.0015,-0.0066,0.0103
+full,tlit_base,hatebert_base,attested,25,-0.0029,-0.0065,0.0007
+full,tlit_base,hatebert_base,attested,50,-0.0049,-0.0101,0.0002
+full,tlit_base,hatebert_base,multi,25,0.0009,-0.0053,0.0067
+full,tlit_base,hatebert_base,multi,50,-0.0057,-0.0138,0.002
+full,tlit_base,hatebert_base,calib,25,-0.0004,-0.0062,0.0056
+full,tlit_base,hatebert_base,calib,50,-0.0023,-0.011,0.0059
+full,tlit_base,hatebert_base,calib2,25,-0.0026,-0.0083,0.0032
+full,tlit_base,hatebert_base,calib2,50,-0.006,-0.0144,0.002
+full,tlit_base,hatebert_base,targeted,50,0.002,-0.0028,0.0064
+full,tlit_base,hatebert_base,targeted,100,0.0041,-0.0039,0.012
+full,tlit_base,hatebert_base,control,50,0.0012,-0.0009,0.0032
+full,tlit_base,hatebert_base,control,100,0.0005,-0.0025,0.0036
+without overlap,tlit_base,xlmr_base,random,25,-0.0012,-0.0067,0.0042
+without overlap,tlit_base,xlmr_base,random,50,0.0009,-0.0069,0.0083
+without overlap,tlit_base,xlmr_base,attested,25,-0.0037,-0.0073,-0.0
+without overlap,tlit_base,xlmr_base,attested,50,-0.0033,-0.0084,0.0021
+without overlap,tlit_base,xlmr_base,multi,25,0.0035,-0.0016,0.0088
+without overlap,tlit_base,xlmr_base,multi,50,0.0033,-0.0038,0.0104
+without overlap,tlit_base,xlmr_base,calib,25,0.0019,-0.0035,0.0072
+without overlap,tlit_base,xlmr_base,calib,50,0.0008,-0.0064,0.0082
+without overlap,tlit_base,xlmr_base,calib2,25,0.003,-0.0026,0.0083
+without overlap,tlit_base,xlmr_base,calib2,50,0.0034,-0.0041,0.0107
+without overlap,tlit_base,xlmr_base,targeted,50,0.0006,-0.0032,0.0043
+without overlap,tlit_base,xlmr_base,targeted,100,0.0023,-0.0048,0.0095
+without overlap,tlit_base,xlmr_base,control,50,0.0004,-0.0018,0.0023
+without overlap,tlit_base,xlmr_base,control,100,0.0012,-0.0018,0.004
+without overlap,tlit_base,tfidf_char,random,25,0.0055,-0.0014,0.0127
+without overlap,tlit_base,tfidf_char,random,50,0.0176,0.0078,0.0275
+without overlap,tlit_base,tfidf_char,attested,25,-0.0009,-0.0062,0.0043
+without overlap,tlit_base,tfidf_char,attested,50,0.0019,-0.0054,0.009
+without overlap,tlit_base,tfidf_char,multi,25,0.0067,-0.0008,0.014
+without overlap,tlit_base,tfidf_char,multi,50,0.0068,-0.0033,0.017
+without overlap,tlit_base,tfidf_char,calib,25,0.0076,0.0002,0.0149
+without overlap,tlit_base,tfidf_char,calib,50,0.0104,0.0002,0.0208
+without overlap,tlit_base,tfidf_char,calib2,25,0.0109,0.0042,0.018
+without overlap,tlit_base,tfidf_char,calib2,50,0.0112,0.0015,0.0209
+without overlap,tlit_base,tfidf_char,targeted,50,0.007,0.0017,0.0119
+without overlap,tlit_base,tfidf_char,targeted,100,0.0131,0.0048,0.0221
+without overlap,tlit_base,tfidf_char,control,50,0.0009,-0.0017,0.0034
+without overlap,tlit_base,tfidf_char,control,100,0.0003,-0.0036,0.0041
+without overlap,tlit_base_tm,xlmr_base,random,25,-0.0012,-0.0067,0.0041
+without overlap,tlit_base_tm,xlmr_base,random,50,0.0013,-0.0063,0.0088
+without overlap,tlit_base_tm,xlmr_base,attested,25,-0.0031,-0.0065,0.0003
+without overlap,tlit_base_tm,xlmr_base,attested,50,-0.003,-0.0081,0.0019
+without overlap,tlit_base_tm,xlmr_base,multi,25,0.0031,-0.0021,0.0086
+without overlap,tlit_base_tm,xlmr_base,multi,50,0.0021,-0.0047,0.0093
+without overlap,tlit_base_tm,xlmr_base,calib,25,0.0029,-0.0022,0.0085
+without overlap,tlit_base_tm,xlmr_base,calib,50,0.0008,-0.0068,0.0085
+without overlap,tlit_base_tm,xlmr_base,calib2,25,0.0034,-0.0019,0.0088
+without overlap,tlit_base_tm,xlmr_base,calib2,50,0.0024,-0.0049,0.0101
+without overlap,tlit_base_tm,xlmr_base,targeted,50,-0.0018,-0.0057,0.0021
+without overlap,tlit_base_tm,xlmr_base,targeted,100,-0.0016,-0.0084,0.0053
+without overlap,tlit_base_tm,xlmr_base,control,50,0.0002,-0.0019,0.002
+without overlap,tlit_base_tm,xlmr_base,control,100,0.0013,-0.0016,0.0039
+without overlap,tlit_base_tm,tfidf_char,random,25,0.0055,-0.0013,0.0132
+without overlap,tlit_base_tm,tfidf_char,random,50,0.0181,0.008,0.0277
+without overlap,tlit_base_tm,tfidf_char,attested,25,-0.0003,-0.0057,0.0048
+without overlap,tlit_base_tm,tfidf_char,attested,50,0.0022,-0.0049,0.0093
+without overlap,tlit_base_tm,tfidf_char,multi,25,0.0063,-0.0014,0.0139
+without overlap,tlit_base_tm,tfidf_char,multi,50,0.0056,-0.0048,0.0156
+without overlap,tlit_base_tm,tfidf_char,calib,25,0.0087,0.0016,0.0158
+without overlap,tlit_base_tm,tfidf_char,calib,50,0.0103,0.0004,0.0203
+without overlap,tlit_base_tm,tfidf_char,calib2,25,0.0113,0.0041,0.018
+without overlap,tlit_base_tm,tfidf_char,calib2,50,0.0102,0.0001,0.0202
+without overlap,tlit_base_tm,tfidf_char,targeted,50,0.0046,-0.0004,0.0092
+without overlap,tlit_base_tm,tfidf_char,targeted,100,0.0092,0.0012,0.0172
+without overlap,tlit_base_tm,tfidf_char,control,50,0.0007,-0.0019,0.0032
+without overlap,tlit_base_tm,tfidf_char,control,100,0.0005,-0.0035,0.004
+without overlap,tlit_base,hatebert_base,random,25,0.0013,-0.0047,0.0073
+without overlap,tlit_base,hatebert_base,random,50,0.0024,-0.0062,0.0107
+without overlap,tlit_base,hatebert_base,attested,25,-0.0031,-0.007,0.0008
+without overlap,tlit_base,hatebert_base,attested,50,-0.0053,-0.0108,0.0001
+without overlap,tlit_base,hatebert_base,multi,25,0.0016,-0.0042,0.0073
+without overlap,tlit_base,hatebert_base,multi,50,-0.0052,-0.0135,0.0031
+without overlap,tlit_base,hatebert_base,calib,25,-0.0002,-0.006,0.0062
+without overlap,tlit_base,hatebert_base,calib,50,-0.0014,-0.0095,0.0067
+without overlap,tlit_base,hatebert_base,calib2,25,-0.0021,-0.0077,0.0036
+without overlap,tlit_base,hatebert_base,calib2,50,-0.0053,-0.0134,0.0033
+without overlap,tlit_base,hatebert_base,targeted,50,0.002,-0.0025,0.0064
+without overlap,tlit_base,hatebert_base,targeted,100,0.0047,-0.0029,0.0128
+without overlap,tlit_base,hatebert_base,control,50,0.001,-0.0013,0.0031
+without overlap,tlit_base,hatebert_base,control,100,0.0003,-0.0028,0.0034

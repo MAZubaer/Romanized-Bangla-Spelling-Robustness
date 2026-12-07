@@ -1,0 +1,13 @@
+model,column,epochs,best_epoch,min_train_loss,best_val_macro_f1,val_pos_pct,collapsed
+tlit_base,tlit_base_seed42,2,1,0.4362,0.7701,30.0321,False
+tlit_base,tlit_base_seed43,4,3,0.2754,0.7866,25.2409,False
+tlit_base,tlit_base_seed44,3,2,0.3423,0.7815,27.5161,False
+hatebert_base,hatebert_base_seed42,4,3,0.2957,0.7592,32.4411,False
+hatebert_base,hatebert_base_seed43,4,3,0.2897,0.7754,28.1852,False
+hatebert_base,hatebert_base_seed44,3,2,0.3688,0.7627,29.8448,False
+tbolid_tlit_base,tbolid_tlit_base_seed42,3,2,0.3169,0.7854,45.8,False
+tbolid_tlit_base,tbolid_tlit_base_seed43,3,2,0.312,0.782,51.0,False
+tbolid_tlit_base,tbolid_tlit_base_seed44,2,1,0.435,0.745,57.4,False
+tbolid_hatebert_base,tbolid_hatebert_base_seed42,4,4,0.2666,0.7587,36.6,False
+tbolid_hatebert_base,tbolid_hatebert_base_seed43,4,3,0.2959,0.7538,53.8,False
+tbolid_hatebert_base,tbolid_hatebert_base_seed44,3,2,0.3917,0.758,51.4,False

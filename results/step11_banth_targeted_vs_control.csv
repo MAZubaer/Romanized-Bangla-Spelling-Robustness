@@ -1,0 +1,13 @@
+model,noise_a,noise_b,rate,drop_a,drop_b,gap,ci_low,ci_high,recall_drop_a,recall_drop_b
+tfidf_char,targeted,control,50,0.0107,0.0011,0.0097,0.0054,0.0142,0.0449,0.0041
+tfidf_char,targeted,control,100,0.0236,0.0028,0.0207,0.0133,0.0283,0.0932,0.0044
+xlmr_base,targeted,control,50,0.0168,0.0015,0.0152,0.0108,0.02,0.0597,0.0023
+xlmr_base,targeted,control,100,0.0337,0.0018,0.0319,0.0238,0.0396,0.1188,0.0037
+tlit_base,targeted,control,50,0.0175,0.0022,0.0153,0.0104,0.02,0.0598,0.0048
+tlit_base,targeted,control,100,0.0362,0.0034,0.0327,0.0241,0.0405,0.1237,0.0076
+tlit_base_tm,targeted,control,50,0.0151,0.0019,0.0131,0.0085,0.0175,0.0559,0.0041
+tlit_base_tm,targeted,control,100,0.0321,0.0034,0.0287,0.0209,0.0363,0.1165,0.0072
+hatebert_base,targeted,control,50,0.0155,0.001,0.0145,0.01,0.0192,0.0542,0.0014
+hatebert_base,targeted,control,100,0.0321,0.003,0.0292,0.0215,0.0367,0.1131,0.0041
+hatebert_base_tm,targeted,control,50,0.0174,0.0013,0.0161,0.0115,0.0207,0.0572,0.002
+hatebert_base_tm,targeted,control,100,0.036,0.0034,0.0325,0.0244,0.0406,0.1192,0.0041
