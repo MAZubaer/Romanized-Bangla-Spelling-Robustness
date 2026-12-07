@@ -1,0 +1,7 @@
+split,comments,exact_match,letters_only_match,pct_letters_only_match
+banth_train,29879,440,435,1.46
+banth_val,3736,58,57,1.53
+banth_test,3735,54,57,1.53
+tbolid_train,3500,1,1,0.03
+tbolid_val,500,0,0,0.0
+tbolid_test,1000,0,0,0.0
