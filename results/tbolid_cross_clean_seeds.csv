@@ -1,0 +1,25 @@
+model,trained_on,threshold,column,accuracy,macro_f1,f1_non_hate,f1_hate,precision_hate,recall_hate,tn,fp,fn,tp,weighted_f1,roc_auc,pr_auc,pred_pos_pct
+tfidf_word,TB-OLID,0.5,tbolid_tfidf_word,0.72,0.7093,0.7651,0.6535,0.6929,0.6183,456,117,163,264,0.7174,0.7763,0.7459,38.1
+tfidf_char,TB-OLID,0.5,tbolid_tfidf_char,0.746,0.7223,0.8034,0.6412,0.8078,0.5316,519,54,200,227,0.7342,0.815,0.79,28.1
+bilstm_fasttext,TB-OLID,0.5,tbolid_bilstm_fasttext_seed42,0.667,0.6431,0.7355,0.5506,0.6497,0.4778,463,110,223,204,0.6566,0.716,0.6598,31.4
+bilstm_fasttext,TB-OLID,0.5,tbolid_bilstm_fasttext_seed43,0.649,0.641,0.6945,0.5875,0.5896,0.5855,399,174,177,250,0.6488,0.7115,0.6488,42.4
+bilstm_fasttext,TB-OLID,0.5,tbolid_bilstm_fasttext_seed44,0.657,0.649,0.702,0.596,0.5995,0.5925,404,169,174,253,0.6567,0.7094,0.6464,42.2
+xlmr_base,TB-OLID,0.5,tbolid_xlmr_base_seed42,0.715,0.6858,0.7816,0.5899,0.7649,0.4801,510,63,222,205,0.6998,0.7637,0.7348,26.8
+xlmr_base,TB-OLID,0.5,tbolid_xlmr_base_seed43,0.707,0.6933,0.7581,0.6286,0.6851,0.5808,459,114,179,248,0.7028,0.762,0.7205,36.2
+xlmr_base,TB-OLID,0.5,tbolid_xlmr_base_seed44,0.698,0.6907,0.7383,0.643,0.6492,0.637,426,147,155,272,0.6976,0.7651,0.7249,41.9
+tfidf_word,BanTH,0.5,tfidf_word,0.724,0.6907,0.7922,0.5893,0.8082,0.4637,526,47,229,198,0.7055,0.7763,0.7603,24.5
+tfidf_char,BanTH,0.5,tfidf_char,0.736,0.7067,0.7994,0.614,0.8171,0.4918,526,47,217,210,0.7202,0.8067,0.7843,25.7
+bilstm_fasttext,BanTH,0.5,bilstm_fasttext_seed42,0.734,0.6969,0.803,0.5908,0.861,0.4496,542,31,235,192,0.7124,0.8037,0.7937,22.3
+bilstm_fasttext,BanTH,0.5,bilstm_fasttext_seed43,0.704,0.6442,0.7901,0.4983,0.9018,0.3443,557,16,280,147,0.6655,0.7923,0.7843,16.3
+bilstm_fasttext,BanTH,0.5,bilstm_fasttext_seed44,0.737,0.7033,0.8033,0.6033,0.8475,0.4684,537,36,227,200,0.7179,0.7957,0.7868,23.6
+xlmr_base,BanTH,0.5,xlmr_base_seed42,0.739,0.7102,0.8015,0.619,0.8217,0.4965,527,46,215,212,0.7236,0.7937,0.7812,25.8
+xlmr_base,BanTH,0.5,xlmr_base_seed43,0.723,0.6856,0.7941,0.5771,0.8289,0.4426,534,39,238,189,0.7014,0.7853,0.7702,22.8
+xlmr_base,BanTH,0.5,xlmr_base_seed44,0.729,0.6914,0.7991,0.5837,0.8482,0.445,539,34,237,190,0.7071,0.7805,0.7637,22.4
+tfidf_word,BanTH,matched on TB-OLID val,tfidf_word,0.707,0.704,0.7339,0.6741,0.6419,0.7096,404,169,124,303,0.7083,0.7763,0.7603,47.2
+tfidf_char,BanTH,matched on TB-OLID val,tfidf_char,0.721,0.7189,0.7433,0.6944,0.6523,0.7424,404,169,110,317,0.7224,0.8067,0.7843,48.6
+bilstm_fasttext,BanTH,matched on TB-OLID val,bilstm_fasttext_seed42,0.734,0.7309,0.7599,0.7018,0.6731,0.733,421,152,114,313,0.7351,0.8037,0.7937,46.5
+bilstm_fasttext,BanTH,matched on TB-OLID val,bilstm_fasttext_seed43,0.713,0.71,0.7393,0.6808,0.6483,0.7166,407,166,121,306,0.7143,0.7923,0.7843,47.2
+bilstm_fasttext,BanTH,matched on TB-OLID val,bilstm_fasttext_seed44,0.714,0.7111,0.74,0.6822,0.649,0.719,407,166,120,307,0.7153,0.7957,0.7868,47.3
+xlmr_base,BanTH,matched on TB-OLID val,xlmr_base_seed42,0.718,0.7133,0.75,0.6766,0.6629,0.6909,423,150,132,295,0.7187,0.7937,0.7812,44.5
+xlmr_base,BanTH,matched on TB-OLID val,xlmr_base_seed43,0.72,0.7142,0.7548,0.6737,0.6705,0.6768,431,142,138,289,0.7202,0.7853,0.7702,43.1
+xlmr_base,BanTH,matched on TB-OLID val,xlmr_base_seed44,0.697,0.6934,0.7268,0.6599,0.6336,0.6885,403,170,133,294,0.6982,0.7805,0.7637,46.4

@@ -1,0 +1,4 @@
+top_k,min_log_odds,min_comments,on_english_list,changeable,in_banth_top300,in_banth_top100,pct_in_banth_top300,changeable_with_banth_attested_spelling
+68,1.006,10,1,67,31,17,45.6,29
+100,0.741,10,4,96,33,17,33.0,44
+300,0.021,10,16,284,34,17,11.3,169

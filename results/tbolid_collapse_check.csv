@@ -1,0 +1,7 @@
+model,column,epochs,best_epoch,min_train_loss,best_val_macro_f1,val_pos_pct,collapsed
+tbolid_bilstm_fasttext,tbolid_bilstm_fasttext_seed42,8,5,0.5983,0.6862,37.6,False
+tbolid_bilstm_fasttext,tbolid_bilstm_fasttext_seed43,6,3,0.6024,0.671,45.6,False
+tbolid_bilstm_fasttext,tbolid_bilstm_fasttext_seed44,6,3,0.6115,0.6876,47.6,False
+tbolid_xlmr_base,tbolid_xlmr_base_seed42,4,4,0.4918,0.7313,38.0,False
+tbolid_xlmr_base,tbolid_xlmr_base_seed43,4,4,0.5561,0.73,52.2,False
+tbolid_xlmr_base,tbolid_xlmr_base_seed44,4,4,0.53,0.7367,58.2,False

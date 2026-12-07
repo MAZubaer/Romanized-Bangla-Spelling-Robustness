@@ -65,3 +65,6 @@ results/m5_rules_probabilities.csv
 results/m4_val_probabilities.csv
 results/m4_rules_probabilities.csv
 results/m10_val_probabilities.csv
+results/tbolid_probabilities.csv
+results/tbolid_val_probabilities.csv
+results/tbolid_reverse_probabilities.csv

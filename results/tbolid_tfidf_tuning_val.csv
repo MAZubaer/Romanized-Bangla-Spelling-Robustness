@@ -1,0 +1,11 @@
+model,C,val_macro_f1
+tbolid_tfidf_word,0.1,0.721
+tbolid_tfidf_word,0.3,0.7197
+tbolid_tfidf_word,1.0,0.7208
+tbolid_tfidf_word,3.0,0.7291
+tbolid_tfidf_word,10.0,0.7132
+tbolid_tfidf_char,0.1,0.7757
+tbolid_tfidf_char,0.3,0.7722
+tbolid_tfidf_char,1.0,0.7787
+tbolid_tfidf_char,3.0,0.779
+tbolid_tfidf_char,10.0,0.7573

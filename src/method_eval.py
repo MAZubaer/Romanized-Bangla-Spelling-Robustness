@@ -198,3 +198,22 @@ def save_method_rows(path, rows, method):
         rows = pd.concat([rows[rows["method"] == "original"], rows[rows["method"] != "original"]], ignore_index=True)
     rows.to_csv(path, index=False)
     return rows
+
+
+# ---------------------------------------------------------------- Phase 3: comparing two noise types
+def noise_vs_noise(preds, model_groups, comparisons, n_boot=1000, seed=42, noise_seeds=NOISE_SEEDS):
+    """Paired bootstrap of drop(noise a) - drop(noise b) for the same model on the same resampled test sets,
+    e.g. targeted key-word noise vs its matched control (positive = noise a costs more macro-F1).
+    comparisons: list of (noise a, noise b, rate)."""
+    y = preds.loc[preds["set"] == "clean", "label"].to_numpy()
+    idx = np.random.default_rng(seed).integers(0, len(y), size=(n_boot, len(y)))
+    by_set = dict(tuple(preds.groupby("set")))
+    rows = []
+    for m, cols in model_groups.items():
+        for a, b, r in comparisons:
+            d_a = bootstrap_drop(y, by_set, cols, a, r, noise_seeds, idx)
+            d_b = bootstrap_drop(y, by_set, cols, b, r, noise_seeds, idx)
+            gap = d_a - d_b
+            rows.append({"model": m, "noise_a": a, "noise_b": b, "rate": r, "drop_a": d_a.mean(), "drop_b": d_b.mean(),
+                         "gap": gap.mean(), "ci_low": np.percentile(gap, 2.5), "ci_high": np.percentile(gap, 97.5)})
+    return pd.DataFrame(rows).round(4)

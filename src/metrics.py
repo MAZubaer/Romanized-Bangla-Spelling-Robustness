@@ -42,3 +42,15 @@ def plot_confusion_matrix(y_true, y_pred, ax=None, title=""):
     ax.set_ylabel("true")
     ax.set_title(title)
     return ax
+
+
+def score_probabilities(y_true, p, threshold=0.5):
+    """evaluate() at a decision threshold (label 1 if p > threshold), plus scores that need no threshold:
+    ROC-AUC and PR-AUC (average precision) of the positive class, weighted F1 and % predicted positive."""
+    from sklearn.metrics import average_precision_score, roc_auc_score
+
+    y_true, p = np.asarray(y_true), np.asarray(p)
+    pred = (p > threshold).astype(int)
+    return {**evaluate(y_true, pred), "weighted_f1": round(f1_score(y_true, pred, average="weighted", zero_division=0), 4),
+            "roc_auc": round(roc_auc_score(y_true, p), 4), "pr_auc": round(average_precision_score(y_true, p), 4),
+            "pred_pos_pct": round(100 * pred.mean(), 2)}

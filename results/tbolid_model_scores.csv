@@ -1,0 +1,7 @@
+,accuracy,accuracy,macro_f1,macro_f1,weighted_f1,weighted_f1,f1_hate,f1_hate,precision_hate,precision_hate,recall_hate,recall_hate,roc_auc,roc_auc,pr_auc,pr_auc,pred_pos_pct,pred_pos_pct
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+model,,,,,,,,,,,,,,,,,,
+tbolid_tfidf_word,0.72,,0.7093,,0.7174,,0.6535,,0.6929,,0.6183,,0.7763,,0.7459,,38.1,
+tbolid_tfidf_char,0.746,,0.7223,,0.7342,,0.6412,,0.8078,,0.5316,,0.815,,0.79,,28.1,
+tbolid_bilstm_fasttext,0.6577,0.009,0.6444,0.0041,0.654,0.0045,0.578,0.0241,0.6129,0.0322,0.5519,0.0643,0.7123,0.0034,0.6517,0.0071,38.6667,6.2939
+tbolid_xlmr_base,0.7067,0.0085,0.6899,0.0038,0.7001,0.0026,0.6205,0.0275,0.6997,0.0592,0.566,0.0795,0.7636,0.0016,0.7267,0.0073,34.9667,7.6252

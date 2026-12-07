@@ -1,0 +1,6 @@
+model,reference,clean_f1,clean_f1_ref,clean_diff,ci_low,ci_high
+tbolid_tfidf_char,tbolid_xlmr_base,0.7223,0.6899,0.0324,0.0068,0.0563
+tbolid_bilstm_fasttext,tbolid_xlmr_base,0.6444,0.6899,-0.0456,-0.0751,-0.015
+tbolid_tfidf_word,tbolid_xlmr_base,0.7093,0.6899,0.0194,-0.0078,0.0502
+tbolid_tfidf_char,tbolid_tfidf_word,0.7223,0.7093,0.013,-0.0171,0.0422
+tbolid_tfidf_char,tbolid_bilstm_fasttext,0.7223,0.6444,0.078,0.0496,0.1064

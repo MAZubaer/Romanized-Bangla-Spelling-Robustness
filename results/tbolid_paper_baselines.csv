@@ -1,0 +1,16 @@
+model,paper_f1_all,source,accuracy,macro_f1,weighted_f1
+fBERT,0.72,"Raihan et al. 2023, Table 3",,,
+HateBERT,0.72,"Raihan et al. 2023, Table 3",,,
+BERT,0.71,"Raihan et al. 2023, Table 3",,,
+m-BERT,0.69,"Raihan et al. 2023, Table 3",,,
+GPT 3.5,0.64,"Raihan et al. 2023, Table 3",,,
+Majority Class Baseline,0.57,"Raihan et al. 2023, Table 3",,,
+Perspective API,0.51,"Raihan et al. 2023, Table 3",,,
+Bangla-BERT,0.42,"Raihan et al. 2023, Table 3",,,
+xlm-roBERTa,0.41,"Raihan et al. 2023, Table 3",,,
+roBERTa,0.41,"Raihan et al. 2023, Table 3",,,
+tbolid_tfidf_word,,this project (mean over seeds),0.72,0.7093,0.7174
+tbolid_tfidf_char,,this project (mean over seeds),0.746,0.7223,0.7342
+tbolid_bilstm_fasttext,,this project (mean over seeds),0.6577,0.6444,0.654
+tbolid_xlmr_base,,this project (mean over seeds),0.7067,0.6899,0.7001
+majority class (computed),,this project,0.573,0.3643,0.4175
