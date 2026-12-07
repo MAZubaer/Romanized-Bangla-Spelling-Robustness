@@ -1,0 +1,13 @@
+ensemble,version,best_clean_member,fair_types_significant,which,clean_diff,clean_ok,works
+tbolid_ens_char_xlmr,weight chosen on val,tbolid_tfidf_char,0,none,-0.0095,False,False
+tbolid_ens_char_xlmr,equal weights (0.5),tbolid_tfidf_char,2,"multi, calib2",-0.0245,False,False
+tbolid_ens_char_xlmr,threshold matched,tbolid_tfidf_char,0,none,-0.0132,False,False
+tbolid_ens_char_bilstm,weight chosen on val,tbolid_tfidf_char,0,none,-0.0064,False,False
+tbolid_ens_char_bilstm,equal weights (0.5),tbolid_tfidf_char,0,none,-0.0199,False,False
+tbolid_ens_char_bilstm,threshold matched,tbolid_tfidf_char,0,none,-0.0061,False,False
+tbolid_ens_bilstm_xlmr,weight chosen on val,tbolid_xlmr_long,1,targeted,0.0018,True,False
+tbolid_ens_bilstm_xlmr,equal weights (0.5),tbolid_xlmr_long,0,none,0.0033,True,False
+tbolid_ens_bilstm_xlmr,threshold matched,tbolid_xlmr_long,0,none,0.005,True,False
+tbolid_ens_all4,weight chosen on val,tbolid_tfidf_char,0,none,-0.012,False,False
+tbolid_ens_all4,equal weights (0.5),tbolid_tfidf_char,0,none,-0.0097,False,False
+tbolid_ens_all4,threshold matched,tbolid_tfidf_char,0,none,-0.0121,False,False

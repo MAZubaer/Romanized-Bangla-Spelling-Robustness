@@ -1,0 +1,5 @@
+model,column,original,threshold,val_pos_pct,val_pos_pct_original
+tbolid_key_tfidf_word_K2,tbolid_key_tfidf_word_K2,tbolid_tfidf_word,0.4855,42.8,45.4
+tbolid_key_bilstm_fasttext_K2,tbolid_key_bilstm_fasttext_K2_seed42,tbolid_bilstm_fasttext_seed42,0.5033,38.0,37.6
+tbolid_key_bilstm_fasttext_K2,tbolid_key_bilstm_fasttext_K2_seed43,tbolid_bilstm_fasttext_seed43,0.4314,32.4,45.6
+tbolid_key_bilstm_fasttext_K2,tbolid_key_bilstm_fasttext_K2_seed44,tbolid_bilstm_fasttext_seed44,0.4748,42.6,47.6

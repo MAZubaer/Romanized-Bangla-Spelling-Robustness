@@ -1,0 +1,4 @@
+model,target,offensive_comments,recall
+tbolid_xlmr_long,individual,236,0.5106
+tbolid_xlmr_long,group,148,0.652
+tbolid_xlmr_long,untargeted,43,0.4419

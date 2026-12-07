@@ -1,0 +1,7 @@
+model,schedule_epochs,max_epochs,epochs_run,best_epoch,best_val_macro_f1,stop,hit_cap_while_improving,last_epoch_val_change,lr_fraction_at_stop,lr_fraction_at_best,minutes
+tbolid_xlmr_base_seed42,7,4,4,4,0.7313,cap,True,0.0211,0.4762,0.4762,3.5
+tbolid_xlmr_base_seed43,7,4,4,4,0.73,cap,True,0.0239,0.4762,0.4762,3.6
+tbolid_xlmr_base_seed44,7,4,4,4,0.7367,cap,True,0.0027,0.4762,0.4762,4.7
+tbolid_xlmr_long_seed42,10,10,2,1,0.3856,patience,False,-0.047,0.8889,1.0,1.5
+tbolid_xlmr_long_seed43,10,10,5,4,0.7401,patience,False,-0.0001,0.5556,0.6667,4.1
+tbolid_xlmr_long_seed44,10,10,4,3,0.7299,patience,False,-0.0202,0.6667,0.7778,4.0

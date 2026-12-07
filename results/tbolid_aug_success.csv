@@ -1,0 +1,9 @@
+model,reference,version,fair_types_significant,which,clean_diff,clean_ok,works,weaker_tests_significant,fair_types_worse
+tbolid_aug_tfidf_word,tbolid_tfidf_word,threshold 0.5,0,none,-0.0095,False,False,"rules, calib2, targeted300",none
+tbolid_aug_tfidf_word_tm,tbolid_tfidf_word,threshold matched,0,none,-0.0074,False,False,none,none
+tbolid_aug_tfidf_char,tbolid_tfidf_char,threshold 0.5,2,"random, lexicon",-0.0124,False,False,"multi, targeted68, targeted300",none
+tbolid_aug_tfidf_char_tm,tbolid_tfidf_char,threshold matched,2,"random, lexicon",-0.0111,False,False,"multi, targeted68, targeted300",none
+tbolid_aug_bilstm_fasttext,tbolid_bilstm_fasttext,threshold 0.5,1,targeted_att,0.005,True,False,"targeted, targeted68",none
+tbolid_aug_bilstm_fasttext_tm,tbolid_bilstm_fasttext,threshold matched,0,none,0.008,True,False,none,none
+tbolid_aug_xlmr_long,tbolid_xlmr_long,threshold 0.5,0,none,0.0356,True,False,none,none
+tbolid_aug_xlmr_long_tm,tbolid_xlmr_long,threshold matched,0,none,0.037,True,False,none,none

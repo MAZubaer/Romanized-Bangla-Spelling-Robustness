@@ -1,0 +1,3 @@
+model,reference,clean_f1,clean_f1_ref,clean_diff,ci_low,ci_high
+xlmr_base,tbolid_xlmr_long,0.6957,0.6723,0.0234,-0.0074,0.0531
+xlmr_base_tm,tbolid_xlmr_long,0.707,0.6723,0.0346,0.0084,0.0615

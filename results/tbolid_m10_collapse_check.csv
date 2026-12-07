@@ -1,0 +1,2 @@
+column,epochs,best_epoch,min_train_ce,best_val_macro_f1,val_pos_pct,minutes,collapsed
+tbolid_pcons_xlmr_long_l1_seed42,2,1,0.6972,0.4038,94.2,5.9,True

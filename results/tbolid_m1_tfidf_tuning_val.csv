@@ -1,0 +1,6 @@
+model,C,val_macro_f1
+tbolid_key_tfidf_word_K2,0.1,0.7221
+tbolid_key_tfidf_word_K2,0.3,0.7312
+tbolid_key_tfidf_word_K2,1.0,0.7422
+tbolid_key_tfidf_word_K2,3.0,0.7327
+tbolid_key_tfidf_word_K2,10.0,0.7152

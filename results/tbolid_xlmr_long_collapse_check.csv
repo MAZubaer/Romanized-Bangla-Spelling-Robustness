@@ -1,0 +1,4 @@
+model,column,epochs,min_train_loss,best_val_macro_f1,val_macro_f1_saved_model,val_pos_pct,collapsed
+tbolid_xlmr_long,tbolid_xlmr_long_seed42,2,0.6822,0.3856,0.3856,3.4,True
+tbolid_xlmr_long,tbolid_xlmr_long_seed43,5,0.4838,0.7401,0.7401,42.6,False
+tbolid_xlmr_long,tbolid_xlmr_long_seed44,4,0.5371,0.7299,0.7299,53.4,False

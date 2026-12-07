@@ -1,0 +1,9 @@
+model,reference,clean_f1,clean_f1_ref,clean_diff,ci_low,ci_high
+tbolid_aug_tfidf_word,tbolid_tfidf_word,0.6998,0.7093,-0.0095,-0.0268,0.0059
+tbolid_aug_tfidf_word_tm,tbolid_tfidf_word,0.7018,0.7093,-0.0074,-0.0246,0.0092
+tbolid_aug_tfidf_char,tbolid_tfidf_char,0.7099,0.7223,-0.0124,-0.0254,0.0012
+tbolid_aug_tfidf_char_tm,tbolid_tfidf_char,0.7112,0.7223,-0.0111,-0.0241,0.0025
+tbolid_aug_bilstm_fasttext,tbolid_bilstm_fasttext,0.6494,0.6444,0.005,-0.0078,0.0176
+tbolid_aug_bilstm_fasttext_tm,tbolid_bilstm_fasttext,0.6524,0.6444,0.008,-0.0025,0.0187
+tbolid_aug_xlmr_long,tbolid_xlmr_long,0.7079,0.6723,0.0356,0.0139,0.057
+tbolid_aug_xlmr_long_tm,tbolid_xlmr_long,0.7093,0.6723,0.037,0.0165,0.0573

@@ -1,0 +1,5 @@
+model,reference,version,fair_types_significant,which,clean_diff,clean_ok,works,weaker_tests_significant,fair_types_worse
+tbolid_key_tfidf_word_K2,tbolid_tfidf_word,threshold 0.5,1,targeted,-0.0064,False,False,"random, targeted_att, targeted68, targeted300",none
+tbolid_key_tfidf_word_K2_tm,tbolid_tfidf_word,threshold matched,1,targeted,-0.0097,False,False,"targeted_att, targeted68, targeted300",none
+tbolid_key_bilstm_fasttext_K2,tbolid_bilstm_fasttext,threshold 0.5,0,none,-0.022,False,False,none,none
+tbolid_key_bilstm_fasttext_K2_tm,tbolid_bilstm_fasttext,threshold matched,1,targeted,-0.0147,False,False,"targeted_att, targeted68, targeted300",none

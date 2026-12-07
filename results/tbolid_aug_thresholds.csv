@@ -1,0 +1,8 @@
+model,column,original,threshold,val_pos_pct,val_pos_pct_original
+tbolid_aug_tfidf_word,tbolid_aug_tfidf_word,tbolid_tfidf_word,0.5074,45.8,45.4
+tbolid_aug_tfidf_char,tbolid_aug_tfidf_char,tbolid_tfidf_char,0.4988,44.4,44.4
+tbolid_aug_bilstm_fasttext,tbolid_aug_bilstm_fasttext_seed42,tbolid_bilstm_fasttext_seed42,0.5375,46.2,37.6
+tbolid_aug_bilstm_fasttext,tbolid_aug_bilstm_fasttext_seed43,tbolid_bilstm_fasttext_seed43,0.5105,47.2,45.6
+tbolid_aug_bilstm_fasttext,tbolid_aug_bilstm_fasttext_seed44,tbolid_bilstm_fasttext_seed44,0.499,47.4,47.6
+tbolid_aug_xlmr_long,tbolid_aug_xlmr_long_seed43,tbolid_xlmr_long_seed43,0.6231,46.4,42.6
+tbolid_aug_xlmr_long,tbolid_aug_xlmr_long_seed44,tbolid_xlmr_long_seed44,0.354,47.4,53.4

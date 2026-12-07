@@ -1,0 +1,45 @@
+model,reference,noise,rate,gap,ci_low,ci_high,share_more_robust,test
+xlmr_base,tbolid_xlmr_long,random,25,0.0029,-0.0104,0.0164,0.341,fair
+xlmr_base,tbolid_xlmr_long,random,50,0.0205,0.0014,0.0404,0.019,fair
+xlmr_base,tbolid_xlmr_long,rules,25,-0.0019,-0.0146,0.0106,0.611,weaker (rules)
+xlmr_base,tbolid_xlmr_long,rules,50,0.0048,-0.0147,0.0241,0.332,weaker (rules)
+xlmr_base,tbolid_xlmr_long,multi,25,0.003,-0.0119,0.0166,0.345,fair
+xlmr_base,tbolid_xlmr_long,multi,50,0.0138,-0.0062,0.0342,0.098,fair
+xlmr_base,tbolid_xlmr_long,calib2,25,0.0023,-0.0115,0.0152,0.379,fair
+xlmr_base,tbolid_xlmr_long,calib2,50,0.0224,0.0028,0.0427,0.013,fair
+xlmr_base,tbolid_xlmr_long,lexicon,25,-0.0045,-0.0138,0.005,0.823,weaker (BanTH models saw these spellings)
+xlmr_base,tbolid_xlmr_long,lexicon,50,-0.0023,-0.015,0.0114,0.637,weaker (BanTH models saw these spellings)
+xlmr_base,tbolid_xlmr_long,targeted,50,0.0068,-0.0017,0.0159,0.064,fair
+xlmr_base,tbolid_xlmr_long,targeted,100,0.0162,-0.0011,0.034,0.037,fair
+xlmr_base,tbolid_xlmr_long,control,50,0.0007,-0.0031,0.0048,0.369,fair
+xlmr_base,tbolid_xlmr_long,control,100,-0.0005,-0.0062,0.0051,0.563,fair
+xlmr_base,tbolid_xlmr_long,targeted68,50,0.0055,-0.0022,0.0137,0.083,fair
+xlmr_base,tbolid_xlmr_long,targeted68,100,0.0059,-0.0084,0.021,0.211,fair
+xlmr_base,tbolid_xlmr_long,control68,50,-0.0003,-0.0031,0.0025,0.584,fair
+xlmr_base,tbolid_xlmr_long,control68,100,-0.0006,-0.0049,0.0039,0.6,fair
+xlmr_base,tbolid_xlmr_long,targeted300,50,0.0016,-0.0099,0.0138,0.408,fair
+xlmr_base,tbolid_xlmr_long,targeted300,100,0.0036,-0.0164,0.0233,0.37,fair
+xlmr_base,tbolid_xlmr_long,control300,50,0.0027,-0.006,0.0114,0.279,fair
+xlmr_base,tbolid_xlmr_long,control300,100,0.0103,-0.0033,0.0235,0.07,fair
+xlmr_base_tm,tbolid_xlmr_long,random,25,0.0017,-0.013,0.0149,0.383,fair
+xlmr_base_tm,tbolid_xlmr_long,random,50,0.007,-0.0131,0.026,0.232,fair
+xlmr_base_tm,tbolid_xlmr_long,rules,25,-0.0,-0.0128,0.0121,0.48,weaker (rules)
+xlmr_base_tm,tbolid_xlmr_long,rules,50,-0.0056,-0.0236,0.0111,0.728,weaker (rules)
+xlmr_base_tm,tbolid_xlmr_long,multi,25,0.0005,-0.014,0.015,0.465,fair
+xlmr_base_tm,tbolid_xlmr_long,multi,50,0.0024,-0.0174,0.0211,0.404,fair
+xlmr_base_tm,tbolid_xlmr_long,calib2,25,0.0048,-0.009,0.0176,0.235,fair
+xlmr_base_tm,tbolid_xlmr_long,calib2,50,0.0057,-0.012,0.0238,0.274,fair
+xlmr_base_tm,tbolid_xlmr_long,lexicon,25,-0.0045,-0.0145,0.0057,0.819,weaker (BanTH models saw these spellings)
+xlmr_base_tm,tbolid_xlmr_long,lexicon,50,-0.0051,-0.0192,0.0089,0.773,weaker (BanTH models saw these spellings)
+xlmr_base_tm,tbolid_xlmr_long,targeted,50,-0.0045,-0.0126,0.0036,0.867,fair
+xlmr_base_tm,tbolid_xlmr_long,targeted,100,-0.0144,-0.0285,-0.0001,0.975,fair
+xlmr_base_tm,tbolid_xlmr_long,control,50,0.0034,-0.0006,0.0073,0.047,fair
+xlmr_base_tm,tbolid_xlmr_long,control,100,0.0025,-0.0033,0.0084,0.2,fair
+xlmr_base_tm,tbolid_xlmr_long,targeted68,50,-0.0036,-0.01,0.0028,0.864,fair
+xlmr_base_tm,tbolid_xlmr_long,targeted68,100,-0.019,-0.031,-0.0069,1.0,fair
+xlmr_base_tm,tbolid_xlmr_long,control68,50,0.0009,-0.0012,0.0032,0.212,fair
+xlmr_base_tm,tbolid_xlmr_long,control68,100,-0.0004,-0.0047,0.0038,0.575,fair
+xlmr_base_tm,tbolid_xlmr_long,targeted300,50,-0.0063,-0.0187,0.0058,0.848,fair
+xlmr_base_tm,tbolid_xlmr_long,targeted300,100,-0.0254,-0.0461,-0.006,0.995,fair
+xlmr_base_tm,tbolid_xlmr_long,control300,50,0.0086,-0.0016,0.0186,0.044,fair
+xlmr_base_tm,tbolid_xlmr_long,control300,100,0.0137,-0.0007,0.027,0.029,fair

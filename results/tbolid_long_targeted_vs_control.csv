@@ -1,0 +1,7 @@
+model,noise_a,noise_b,rate,drop_a,drop_b,gap,ci_low,ci_high,recall_drop_a,recall_drop_b
+tbolid_xlmr_long,targeted,control,50,0.0116,-0.0013,0.0129,0.0051,0.0209,0.0312,-0.0043
+tbolid_xlmr_long,targeted,control,100,0.0344,-0.0006,0.035,0.0218,0.0488,0.0816,-0.0063
+tbolid_xlmr_long,targeted68,control68,50,0.0109,-0.0005,0.0114,0.0044,0.0185,0.0285,-0.002
+tbolid_xlmr_long,targeted68,control68,100,0.0337,-0.0005,0.0341,0.0214,0.0475,0.0781,-0.002
+tbolid_xlmr_long,targeted300,control300,50,0.0104,-0.0007,0.0111,0.0004,0.0223,0.0176,-0.0183
+tbolid_xlmr_long,targeted300,control300,100,0.0365,-0.0044,0.0408,0.024,0.0576,0.0581,-0.0367

@@ -217,3 +217,43 @@ def noise_vs_noise(preds, model_groups, comparisons, n_boot=1000, seed=42, noise
             rows.append({"model": m, "noise_a": a, "noise_b": b, "rate": r, "drop_a": d_a.mean(), "drop_b": d_b.mean(),
                          "gap": gap.mean(), "ci_low": np.percentile(gap, 2.5), "ci_high": np.percentile(gap, 97.5)})
     return pd.DataFrame(rows).round(4)
+
+
+def matched_method_labels(probs, val_probs, methods, originals):
+    """0/1 labels (P > 0.5) of every original and method column, plus a threshold-matched copy of every method
+    column: its threshold gives, on val, the same share of positive predictions as the original run of the
+    same seed (or the single original column), as in Phase 2b.
+    methods: {method group: (original group, [method columns])}; originals: {original group: [columns]}.
+    Returns (labels, groups with the "<method>_tm" groups added, thresholds table)."""
+    from src.augment import matched_threshold
+
+    tm = lambda c, g: c.replace(g, f"{g}_tm")
+    cols = sum(originals.values(), []) + [c for _, mcols in methods.values() for c in mcols]
+    labels = pd.concat([probs[["set", "id", "label"]], (probs[cols] > 0.5).astype(int)], axis=1)
+    groups, extra, rows = dict(originals), {}, []
+    for m, (orig, mcols) in methods.items():
+        groups[m], groups[f"{m}_tm"] = mcols, [tm(c, m) for c in mcols]
+        for i, c in enumerate(mcols):
+            o = originals[orig][i] if len(originals[orig]) > 1 else originals[orig][0]
+            target = (val_probs[o] > 0.5).mean()
+            t = matched_threshold(val_probs[c], target)
+            extra[tm(c, m)] = (probs[c] > t).astype(int)
+            rows.append({"model": m, "column": c, "original": o, "threshold": t, "val_pos_pct": 100 * (val_probs[c] > 0.5).mean(),
+                         "val_pos_pct_original": 100 * target})
+    return pd.concat([labels, pd.DataFrame(extra)], axis=1), groups, pd.DataFrame(rows).round(4)
+
+
+def method_success(vs_reference, clean, pairs, fair, weaker=()):
+    """Success rule for every (model, reference) pair: significantly more robust (gap CI below 0) on >= 2 of
+    the `fair` noise types and clean macro-F1 not lower by more than 0.005; also lists the weaker tests
+    where it is significant and the fair types where it is significantly LESS robust."""
+    vs = vs_reference.assign(significant=lambda d: d["ci_high"] < 0, worse=lambda d: d["ci_low"] > 0)
+    rows = []
+    for m, ref in pairs:
+        g = vs[(vs["model"] == m) & (vs["reference"] == ref)]
+        diff = clean.loc[(clean["model"] == m) & (clean["reference"] == ref), "clean_diff"].iloc[0]
+        rows.append({"model": m, "reference": ref, "version": "threshold matched" if m.endswith("_tm") else "threshold 0.5",
+                     **success_rule(g, diff, fair=fair),
+                     "weaker_tests_significant": ", ".join(n for n in weaker if g.loc[g["noise"] == n, "significant"].any()) or "none",
+                     "fair_types_worse": ", ".join(n for n in fair if g.loc[g["noise"] == n, "worse"].any()) or "none"})
+    return pd.DataFrame(rows)

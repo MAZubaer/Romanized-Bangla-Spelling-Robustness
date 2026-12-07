@@ -1,0 +1,6 @@
+model,column,accuracy,macro_f1,f1_non_hate,f1_hate,precision_hate,recall_hate,tn,fp,fn,tp,weighted_f1,roc_auc,pr_auc,pred_pos_pct
+tbolid_xlmr_base,tbolid_xlmr_base_seed42,0.715,0.6858,0.7816,0.5899,0.7649,0.4801,510,63,222,205,0.6998,0.7637,0.7348,26.8
+tbolid_xlmr_base,tbolid_xlmr_base_seed43,0.707,0.6933,0.7581,0.6286,0.6851,0.5808,459,114,179,248,0.7028,0.762,0.7205,36.2
+tbolid_xlmr_base,tbolid_xlmr_base_seed44,0.698,0.6907,0.7383,0.643,0.6492,0.637,426,147,155,272,0.6976,0.7651,0.7249,41.9
+tbolid_xlmr_long,tbolid_xlmr_long_seed43,0.693,0.6698,0.7573,0.5823,0.6948,0.5012,479,94,213,214,0.6826,0.7366,0.6862,30.8
+tbolid_xlmr_long,tbolid_xlmr_long_seed44,0.684,0.6748,0.7295,0.6202,0.637,0.6042,426,147,169,258,0.6828,0.7319,0.6994,40.5

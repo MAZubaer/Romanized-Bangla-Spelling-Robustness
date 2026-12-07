@@ -129,6 +129,16 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
    than in-domain models, so the fragility follows each model's own training key words.
    *Source:* 06 §21-23, `tbolid_targeted_vs_control.csv`, `tbolid_indomain_vs_xlmr.csv`,
    `tbolid_cross_clean_gaps.csv`, `tbolid_cross_vs_reference.csv`. *Status:* draft (2026-12-07).
+13. **No robustness method passes on TB-OLID, and longer XLM-R training does not help.** The
+   pre-registered long XLM-R schedule (at most 10 epochs) never reached its cap, but it is not better
+   on clean test (0.672 vs 0.690 for 4 epochs, -0.018 [-0.035, -0.002]) and not more robust, so C30
+   (under-training) does not explain XLM-R's weaker TB-OLID score. With the Phase 2b methods on
+   TB-OLID, no method meets the success rule: augmentation helps char TF-IDF on 2 fair types but
+   costs 0.011-0.012 clean macro-F1; the phonetic key (M1) helps word TF-IDF and the BiLSTM only on
+   key-word noise; no ensemble passes; M10 collapsed on seed 42 and stopped; the BanTH methods show
+   no gain on random noise on TB-OLID. As on BanTH, the methods add accuracy (augmented XLM-R +0.036)
+   more often than robustness. *Source:* 06 §24-27, `tbolid_xlmr_long_audit.csv`,
+   `tbolid_long_pairwise.csv`, `tbolid_stage5_success.csv`. *Status:* draft (2026-12-07).
 
 ---
 
@@ -907,7 +917,7 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
   patience 3 (stopped after 8 / 6 / 6 epochs); XLM-R schedule B (at most 4 epochs, patience 1).
   No run collapsed (lowest train loss 0.49-0.61) and no run crashed. All 3 XLM-R runs had their
   best val epoch at the 4-epoch cap (val 0.731 / 0.730 / 0.737), so XLM-R is probably
-  under-trained here (C30). *Source:* 06 §21.1-21.4, `tbolid_tfidf_tuning_val.csv`,
+  under-trained here (C30; tested in Section 24: longer training does not help, F24.3). *Source:* 06 §21.1-21.4, `tbolid_tfidf_tuning_val.csv`,
   `tbolid_collapse_check.csv`, `tbolid_bilstm_history_seed*.csv`, `tbolid_xlmr_history_seed*.csv`.
   *Status:* draft (2026-12-07).
 - **F21.2 Clean test:** macro-F1 char TF-IDF 0.722, word TF-IDF 0.709, XLM-R 0.690 ± 0.004,
@@ -995,6 +1005,90 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
   0.579-0.638 at 0.5 and 0.599-0.701 with the threshold matched on BanTH val (char best), vs
   0.746-0.770 for the BanTH models. *Source:* `tbolid_reverse_clean.csv`. *Status:* draft (2026-12-07).
 
+### Section 24: XLM-R training length on TB-OLID (notebook 06; pre-registered fix of C30)
+- **F24.1 Setup and collapse:** schedule over 10 epochs, at most 10, patience 1, all other settings
+  unchanged (PLAN.md, pre-registered before training). Seed 42 collapsed: patience 1 stopped it at
+  epoch 2 (val 0.386 -> 0.339; min train loss 0.682; 3.4% of val predicted offensive); reported and
+  excluded, not replaced. Seeds 43 and 44 trained normally (min train loss 0.484 / 0.537).
+  *Source:* `tbolid_xlmr_long_collapse_check.csv`, `tbolid_xlmr_long_history_seed*.csv`.
+  *Status:* draft (2026-12-07).
+- **F24.2 Training-length audit:** no long run hit the 10-epoch cap while improving: seeds 43 / 44
+  had their best val at epoch 4 / 3 (0.740 / 0.730) and were stopped by patience at epoch 5 / 4
+  (learning rate left at the best epoch: 67% / 78% of the peak). All three 4-epoch runs had stopped
+  at their cap while improving (C30). *Source:* `tbolid_xlmr_long_audit.csv`. *Status:* draft (2026-12-07).
+- **F24.3 Decision and clean test:** mean clean val (non-collapsed seeds) 0.735 vs 0.733 for the
+  4-epoch runs, so by the pre-registered rule the long version is the main TB-OLID XLM-R. On clean
+  test it is lower: macro-F1 0.672 ± 0.004 vs 0.690 ± 0.004 (-0.018 [-0.035, -0.002]); ROC-AUC
+  0.734 vs 0.764. Char TF-IDF minus long XLM-R: +0.050 [0.022, 0.080]; word TF-IDF +0.037 [0.005,
+  0.071]; BiLSTM -0.028 [-0.059, +0.005]. Training longer does not close XLM-R's gap on TB-OLID.
+  *Source:* `tbolid_xlmr_long_decision.csv`, `tbolid_xlmr_long_scores.csv`, `tbolid_long_pairwise.csv`.
+  *Status:* draft (2026-12-07).
+- **F24.4 Stage 2-4 comparisons with the long XLM-R:** robustness is unchanged: long vs 4-epoch,
+  no significant drop gap on random, multi-change, calib2, lexicon or targeted noise. Key words
+  still cost 0.034 at 100% (control -0.001; targeted minus control +0.035 [0.022, 0.049]; recall
+  drop 0.082). Word TF-IDF is again less robust to key words (+0.035 [0.014, 0.055] at 100%). Drops
+  match BanTH XLM-R (random 50%: 0.043 vs 0.042; targeted 100%: 0.034 vs 0.034). *Source:*
+  `tbolid_long_indomain_vs_xlmr.csv`, `tbolid_long_targeted_vs_control.csv`,
+  `tbolid_long_vs_banth_drops.csv`. *Status:* draft (2026-12-07).
+- **F24.5 Cross-dataset with the long XLM-R:** the BanTH XLM-R beats it on clean TB-OLID with the
+  matched threshold (+0.035 [0.008, 0.062]; at 0.5: +0.023 [-0.007, +0.053]) and loses less to
+  key words (matched, targeted 100%: -0.014 [-0.029, -0.000]; 300 key words: -0.025), as in F23.4.
+  Recall by target: individual 0.511, group 0.652, untargeted 0.442. Reverse (clean BanTH test):
+  0.588 at 0.5, 0.657 matched (4-epoch: 0.579 / 0.658). *Source:* `tbolid_long_cross_clean_gaps.csv`,
+  `tbolid_long_cross_vs_reference.csv`, `tbolid_long_recall_by_target.csv`,
+  `tbolid_long_reverse_clean.csv`. *Status:* draft (2026-12-07).
+
+### Section 25: Robustness methods on TB-OLID, Part 1: augmentation and M1 (notebook 06; Stage 5)
+- **F25.1 Training:** augmented train set: 3,500 originals + 2,950 re-spelled copies (2.82 words
+  changed per copy); class weights from the augmented labels. No BiLSTM run collapsed (augmented
+  val 0.685 / 0.704 / 0.690; keyed val 0.683 / 0.668 / 0.696). Augmented XLM-R (long setup): seed 42
+  collapsed (min train loss 0.689, stopped at epoch 2), seeds 43 / 44 val 0.759 / 0.754 (best epoch 4
+  / 3, stopped by patience). Keyed word TF-IDF: C = 1 on keyed val (0.742). Targeted attested part:
+  770 of 1,743 changed comment-runs keep only attested re-spellings (1.1-1.75% of words).
+  *Source:* `tbolid_s5_collapse_check.csv`, `tbolid_aug_xlmr_long_history_seed*.csv`,
+  `tbolid_m1_tfidf_tuning_val.csv`. *Status:* draft (2026-12-07).
+- **F25.2 Augmentation, clean test:** char TF-IDF -0.012 [-0.025, +0.001], word TF-IDF -0.010
+  [-0.027, +0.006], BiLSTM +0.005 [-0.008, +0.018], XLM-R (long) +0.036 [0.014, 0.057] (offensive
+  precision 0.756 vs 0.666); threshold-matched versions similar (-0.011 to +0.037). *Source:*
+  `tbolid_aug_clean.csv`, `tbolid_aug_summary.csv`. *Status:* draft (2026-12-07).
+- **F25.3 Augmentation, robustness:** no model passes the success rule. Char TF-IDF is significantly
+  more robust on 2 fair types (random 50%: -0.019 [-0.033, -0.007]; lexicon 50%: -0.014 [-0.028,
+  -0.000]; both thresholds) but loses 0.011-0.012 clean macro-F1 (limit 0.005). BiLSTM: only the
+  targeted attested part at 0.5 (100%: -0.008 [-0.015, -0.001]), nothing matched. XLM-R and word
+  TF-IDF: no fair type. No model is significantly less robust on a fair type. *Source:*
+  `tbolid_aug_vs_original.csv`, `tbolid_aug_success.csv`. *Status:* draft (2026-12-07).
+- **F25.4 M1 phonetic key (K2):** clean: word TF-IDF -0.006 [-0.024, +0.010], BiLSTM -0.022
+  [-0.037, -0.006] (matched -0.015). Robustness only on key-word noise: word TF-IDF targeted 100%
+  -0.035 [-0.050, -0.019] (matched -0.046), BiLSTM matched -0.016 [-0.026, -0.006]; 1 fair type
+  each, so neither passes (on BanTH the keyed BiLSTM passed narrowly, F16.13). *Source:*
+  `tbolid_m1_clean.csv`, `tbolid_m1_vs_original.csv`, `tbolid_m1_success.csv`. *Status:* draft (2026-12-07).
+
+### Section 26: Robustness methods on TB-OLID, Part 2: M10 and M0 (notebook 06; Stage 5)
+- **F26.1 M10 failed (collapse):** the first seed (42) of M10 with the long setup collapsed (min
+  train CE 0.697, 94.2% of val predicted offensive, stopped at epoch 2); as pre-registered, M10
+  stopped and was not evaluated. *Source:* `tbolid_m10_collapse_check.csv`,
+  `tbolid_m10_history_l1_seed42.csv`, `tbolid_m10_success.csv`. *Status:* draft (2026-12-07).
+- **F26.2 M0 ensembles:** chosen weights (part A) 0.7 char + XLM-R, 0.7 char + BiLSTM, 0.3 BiLSTM +
+  XLM-R, 0.4 all four (long XLM-R, seeds 43 and 44 paired by seed). No ensemble passes: char +
+  XLM-R with equal weights is significant on 2 fair types (multi-change, calib2) but loses 0.025
+  clean; BiLSTM + XLM-R (chosen weight) only on targeted (clean +0.002). Every ensemble with char
+  TF-IDF is below char TF-IDF alone on clean test (-0.006 to -0.025). *Source:* `tbolid_m0_weights_val.csv`,
+  `tbolid_m0_clean.csv`, `tbolid_m0_vs_best_member.csv`, `tbolid_m0_success.csv`. *Status:* draft (2026-12-07).
+
+### Section 27: BanTH robustness methods on TB-OLID (notebook 06; Stage 5a, no training)
+- **F27.1 Transfer of the BanTH methods:** the saved BanTH augmented and M10 models vs their BanTH
+  originals on the TB-OLID suite: no significant gain on random noise (the only fair type here;
+  lexicon and the targeted attested part are BanTH spellings both models saw), so this test can
+  only be descriptive. Augmented BanTH XLM-R is more robust on key-word noise at 0.5 (targeted
+  100%: -0.018 [-0.030, -0.006]; attested part -0.009). *Source:* `tbolid_transfer_vs_original.csv`,
+  `tbolid_transfer_success.csv`. *Status:* draft (2026-12-07).
+- **F27.2 Clean TB-OLID:** with thresholds matched on TB-OLID val, BanTH M10 is better than BanTH
+  XLM-R (+0.029 [0.014, 0.044]); augmented XLM-R +0.014 [-0.000, +0.028]; other methods -0.015 to
+  +0.006. *Source:* `tbolid_transfer_clean.csv`, `tbolid_transfer_thresholds.csv`.
+  *Status:* draft (2026-12-07).
+- **F27.3 Stage 5 overview:** 35 verdict rows, none passes (`tbolid_stage5_success.csv`); all
+  method rows in `tbolid_method_comparison.csv`. *Status:* draft (2026-12-07).
+
 ---
 
 ## 3. Superseded findings
@@ -1016,6 +1110,7 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
 | Rule order in `extract_rules()` and Section 7 realism counts (2026-11-30) | Tie-break fix: same 391 rules; realism per-type counts changed by up to 10, totals and percentages identical (42.9%) | Ties in rule counts were ordered by Python's set order; the saved noisy sets stay official | 2026-11-30 |
 | "The all-four ensemble is our most accurate classifier" (headline 7, 2026-12-01) | The single M10 XLM-R reaches the same clean macro-F1: 0.7860 vs 0.7857 (`method_comparison.csv` clean rows, F19.3) | A single model now ties the ensemble (no paired test between them); wording changed to "together with the single M10 XLM-R" | 2026-12-07 |
 | "A BanTH-trained model is expected to miss individual and untargeted offence" on TB-OLID (C28, 2026-12-07) | At threshold 0.5, BanTH models' recall: group 0.39-0.49, individual 0.45-0.51, untargeted 0.37-0.50 (`tbolid_recall_by_target.csv`, F23.2) | The models miss offence of all target types about equally; the gap is mostly the decision threshold (F23.1) | 2026-12-07 |
+| "TB-OLID XLM-R is probably under-trained; its weak clean score partly reflects the 4-epoch cap" (C30, F21.1, 2026-12-07) | Long schedule (at most 10 epochs): no run hits the cap; clean test 0.672 vs 0.690 (-0.018 [-0.035, -0.002]); robustness unchanged (`tbolid_xlmr_long_audit.csv`, `tbolid_long_pairwise.csv`, F24.2-F24.4) | Longer training was tested (pre-registered) and does not raise the clean score, so the cap is not the reason | 2026-12-07 |
 | "Part of the M5 alpha 0.1 clean loss may come from the 4-epoch cap" (C21, 2026-12-06) | Val macro-F1 fell at epoch 4 (0.7361 -> 0.7348), so patience 1 ends the run there (`m5_sr2_history_a0.1_seed42.csv`) | Only the train loss was still falling; with a 7-epoch cap the run would stop at the same epoch, so the cap did not limit it | 2026-12-06 |
 
 ---
@@ -1168,6 +1263,18 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
   gains +0.021, +0.024, +0.003), and the BiLSTM's FastText knows only 3,383 words. The weak
   TB-OLID XLM-R and BiLSTM (F21.2) partly reflect a setup made for 29,879 comments, not the
   architectures; the setup was kept on purpose so that results compare directly with BanTH.
+  Update (2026-12-07): tested with a pre-registered long schedule (F24.2-F24.3): the runs stop by
+  patience at epoch 3-4 and the clean test score does not rise, so under-training is not the
+  explanation for XLM-R (claim moved to Section 3). The small FastText vocabulary remains.
+- **C34 Patience 1 with a longer schedule is fragile:** with the schedule planned over 10 epochs,
+  the learning rate is still at about its peak at epoch 2, and one val drop there ends the run.
+  Seed 42 collapsed this way in all three long-setup XLM-R runs (plain, augmented, M10), while no
+  4-epoch TB-OLID run collapsed. Results of the long setup rest on 2 seeds (plain, augmented) or none
+  (M10). A minimum number of epochs before early stopping would avoid this, but was not
+  pre-registered, so it was not used.
+- **C35 Stage 5 on TB-OLID is underpowered:** 1,000 test comments (C29) and, after collapses, 2
+  XLM-R seeds; method gains as small as those found on BanTH (F18.14, F19.4) cannot be detected here,
+  so "no method passes" means no large gain, not proof of no gain.
 - **C31 TB-OLID noise comes from BanTH and Dakshina:** TB-OLID has no Bangla-script column, so
   no noise type is measured on TB-OLID itself: rules, multi-change and calib2 use the Dakshina rules
   and BanTH's letter-change target and letter triples, the lexicon type uses BanTH spellings, and
@@ -1221,13 +1328,17 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
   gains have not been found. The M10 ablation (F19.10) suggests that this clean gain comes mostly
   from training on more (keyed and re-spelled) views, not from the consistency term.
 - **Phase 3:** TB-OLID Stages 1-4 done (data F20.1-F20.5, in-domain models F21.1-F21.3, noise
-  F22.1-F22.5, cross-dataset test F23.1-F23.6); Stage 5 (Phase 2b methods on TB-OLID) is
-  pre-registered in PLAN.md and waits for approval. Later: Romanized-pretrained encoder, LLM check.
+  F22.1-F22.5, cross-dataset test F23.1-F23.6); XLM-R training length tested (F24.1-F24.5) and
+  Stage 5 done (F25.1-F27.3: no method passes on TB-OLID; awaiting review). Later:
+  Romanized-pretrained encoder, LLM check.
 - **Does TB-OLID change the target message? (open)** It supports the key-word part (F22.3, up to
   0.18 offensive recall) and "word TF-IDF least robust"; "a simple character n-gram model is never
   significantly worse than a large transformer" holds on clean TB-OLID (char better) and on all
   noise types except one sensitivity setting (300 key words at 100%, F22.4). New: key-word
-  fragility follows the model's own training key words (F23.4).
+  fragility follows the model's own training key words (F23.4). Stage 5 (F25-F27): no method passes
+  on TB-OLID, consistent with "lookup normalization does not help" and with augmentation giving only
+  model-specific gains; char TF-IDF stays the most accurate TB-OLID model also against the long XLM-R
+  (+0.050, F24.3).
 - **Target message:** the current draft (header) is to be confirmed after the human realism tests.
 
 ---
@@ -1439,6 +1550,27 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
 - `tbolid_cross_summary.csv`, `tbolid_cross_drops.csv`, `tbolid_cross_vs_reference.csv`: shared evaluation of all models on the TB-OLID suite; BanTH vs TB-OLID model and vs BanTH XLM-R; column `test` marks weaker tests.
 - `tbolid_cross_targeted_vs_control.csv`: targeted minus control for the BanTH models.
 - `tbolid_reverse_clean.csv`: TB-OLID models on the clean BanTH test (threshold 0.5 and matched on BanTH val), BanTH models for comparison.
+
+**TB-OLID XLM-R training length (06 §24)**
+- `tbolid_xlmr_long_history_seed42.csv`, `tbolid_xlmr_long_history_seed43.csv`, `tbolid_xlmr_long_history_seed44.csv`: long-schedule training histories.
+- `tbolid_xlmr_long_audit.csv`: epochs run, best epoch, stop reason, cap hit while improving, learning-rate fraction (4-epoch and long runs).
+- `tbolid_xlmr_long_collapse_check.csv`, `tbolid_xlmr_long_decision.csv`: collapse rule per long run; mean clean val, 4 epochs vs long, and the main TB-OLID XLM-R.
+- `tbolid_xlmr_long_scores.csv`: clean TB-OLID test scores per run, 4-epoch and long.
+- `tbolid_long_pairwise.csv`: clean macro-F1, other models vs long XLM-R and long vs 4-epoch (paired bootstrap).
+- `tbolid_long_indomain_summary.csv`, `tbolid_long_indomain_drops.csv`, `tbolid_long_indomain_vs_xlmr.csv`: shared evaluation with the long XLM-R as reference.
+- `tbolid_long_targeted_vs_control.csv`, `tbolid_long_vs_banth_drops.csv`: long XLM-R key words vs control; drops on BanTH vs TB-OLID.
+- `tbolid_long_cross_clean_gaps.csv`, `tbolid_long_cross_vs_reference.csv`: BanTH XLM-R minus long TB-OLID XLM-R, clean and drops.
+- `tbolid_long_recall_by_target.csv`, `tbolid_long_reverse_clean.csv`: long XLM-R recall by target; on the clean BanTH test.
+
+**TB-OLID robustness methods (06 §25-27)**
+- `tbolid_aug_bilstm_history_seed42.csv`, `tbolid_aug_bilstm_history_seed43.csv`, `tbolid_aug_bilstm_history_seed44.csv`, `tbolid_aug_xlmr_long_history_seed42.csv`, `tbolid_aug_xlmr_long_history_seed43.csv`, `tbolid_aug_xlmr_long_history_seed44.csv`, `tbolid_m1_bilstm_history_seed42.csv`, `tbolid_m1_bilstm_history_seed43.csv`, `tbolid_m1_bilstm_history_seed44.csv`, `tbolid_m10_history_l1_seed42.csv`: training histories.
+- `tbolid_s5_collapse_check.csv`, `tbolid_m10_collapse_check.csv`: collapse rule per augmented, keyed and M10 run.
+- `tbolid_m1_tfidf_tuning_val.csv`: keyed word TF-IDF val macro-F1 per C.
+- `tbolid_aug_*.csv`, `tbolid_m1_*.csv` (`thresholds`, `summary`, `drops`, `vs_original`, `clean`, `success`): augmentation and M1 vs the original TB-OLID models.
+- `tbolid_m10_success.csv`: M10 status (not evaluated: seed 42 collapsed).
+- `tbolid_m0_weights_val.csv`, `tbolid_m0_thresholds.csv`, `tbolid_m0_summary.csv`, `tbolid_m0_drops.csv`, `tbolid_m0_vs_members.csv`, `tbolid_m0_vs_best_member.csv`, `tbolid_m0_clean.csv`, `tbolid_m0_success.csv`: M0 ensembles on TB-OLID.
+- `tbolid_transfer_thresholds.csv`, `tbolid_transfer_summary.csv`, `tbolid_transfer_drops.csv`, `tbolid_transfer_vs_original.csv`, `tbolid_transfer_clean.csv`, `tbolid_transfer_success.csv`: BanTH augmented and M10 models vs their BanTH originals on TB-OLID.
+- `tbolid_stage5_success.csv`: every Stage 5 success verdict; `tbolid_method_comparison.csv`: all Stage 5 method rows (as `method_comparison.csv`).
 
 **Figures (`results/figures/`)**
 - `class_balance.png`, `text_length_distribution.png`, `top30_words_per_class.png`: data exploration (01 §2).
