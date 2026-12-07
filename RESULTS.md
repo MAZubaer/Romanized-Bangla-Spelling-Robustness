@@ -36,7 +36,7 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
    in both sensitivity checks (recall drop 0.089-0.149 with equal word counts, 0.084-0.145 without
    odd forms; all extra drops significant). *Source:* 04 §12.4, 12.6, `targeted_runs.csv`,
    `targeted_vs_control_bootstrap.csv`, `sensitivity_equal_counts.csv`, `sensitivity_no_odd_targeted.csv`.
-   *Status:* draft.
+   *Status:* confirmed (status updated 2026-12-07).
 3. **Average spelling noise mostly costs hate recall.** With about half of the words re-spelled
    (46%), hate recall falls 0.053-0.126 and 8.7-14.7% of predictions flip, while macro-F1 falls
    only 0.023-0.053. *Source:* 02 §8.4, `bias_summary.csv`.
@@ -83,7 +83,7 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
    gain is limited to key-word noise, and it fails the success rule. *Source:* 05 §16, `m1_clean.csv`,
    `m1_vs_original.csv`, `m1_success.csv`, `m1_k25_success.csv`, `m1_xlmr_clean.csv`,
    `m1_xlmr_vs_original.csv`, `m1_xlmr_success.csv`, `m1_xlmr_collapse_check.csv`.
-   *Status:* draft (M1 final result, 2026-12-02).
+   *Status:* confirmed (M1 final result, 2026-12-02; status updated 2026-12-07).
 9. **Subword regularization costs XLM-R accuracy and fails on val (M5).** Fine-tuning XLM-R on
    sampled subword splits (alpha 0.1, chosen on val) lowers clean val macro-F1 from 0.774 to 0.737
    (-0.037, seed 42), more than the 0.005 limit, so M5 fails on val; its smaller val drops (mean
@@ -117,7 +117,7 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
    matched), while the consistency term adds key-word robustness (targeted 100%: -0.007 vs the
    ablation). *Source:* 05 §19, `m10_xlmr_clean.csv`, `m10_xlmr_vs_reference.csv`,
    `m10_xlmr_success.csv`, `m10_xlmr_summary.csv`, `m10_ablation_clean.csv`, `m10_ablation_reading.csv`.
-   *Status:* confirmed (M10 result, approved 2026-12-07); ablation sentence draft (2026-12-07).
+   *Status:* confirmed (M10 result and ablation, approved 2026-12-07).
 
 ---
 
@@ -245,14 +245,14 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
 - **F11.2 Realism of multi-change spellings:** 100% pass the same-word check (single rules 98.5%),
   but only 31.3% already occur in BanTH train (single rules 42.9%); 10.41% show an odd sign
   (single rules 6.26%, attested noise 0.22%). *Source:* 04 §11.3, 11.8, `multi_realism.csv`,
-  `multi_odd_forms.csv`. *Status:* F11.2 realism confirmed (2026-12-01); odd-form count draft.
+  `multi_odd_forms.csv`. *Status:* F11.2 realism confirmed (2026-12-01); odd-form count draft (pending the human realism test).
 - **F11.3 Realistic noise hurts letter-level models more:** extra drop (multi - single, 50%):
   char +0.010 [0.004, 0.017], BiLSTM +0.012 [0.007, 0.017], XLM-R +0.005 [-0.000, +0.011],
   word +0.001 [-0.005, +0.008]. *Source:* 04 §11.5, `multi_vs_single_bootstrap.csv`. *Status:* confirmed (2026-12-01).
 - **F11.4 Under realistic noise only word TF-IDF stays clearly less robust:** 50% gaps vs word:
   char -0.015 [-0.027, -0.003], BiLSTM -0.014 [-0.025, -0.002], XLM-R -0.012 [-0.024, +0.000];
   XLM-R vs BiLSTM +0.002 [-0.006, +0.010]; char vs XLM-R -0.003 [-0.013, +0.006].
-  *Source:* 04 §11.7, `multi_model_bootstrap.csv`. *Status:* draft. Sensitivity (F12.6): without
+  *Source:* 04 §11.7, `multi_model_bootstrap.csv`. *Status:* confirmed (status updated 2026-12-07). Sensitivity (F12.6): without
   odd forms the three robust models tie even more closely (gaps -0.000 to +0.000) and word TF-IDF
   is significantly less robust only than the BiLSTM.
 - **F11.5 Augmentation on multi-change noise (weaker test):** only word TF-IDF gains (25%: +0.011
@@ -263,12 +263,12 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
 - **F12.1 Setup and coverage:** 283 changeable key words (17 English ones skipped) occur in 969 test
   comments (26%); 50.0% of their occurrences have attested spellings (other words 50.7%), so the
   matched control uses the same mix of real and multi-change spellings.
-  *Source:* 04 §12.1, `targeted_attested_coverage.csv`. *Status:* draft.
+  *Source:* 04 §12.1, `targeted_attested_coverage.csv`. *Status:* confirmed (status updated 2026-12-07).
 - **F12.2 Key-word noise vs matched control:** at 100% (4.16% of words), hate recall drop word
   0.165, BiLSTM 0.122, XLM-R 0.119, char 0.093 vs at most 0.004 for the control; changed comments
   flip 13.9-28.8% vs 3.8-5.7%; all 8 targeted - control gaps significant (e.g. BiLSTM +0.037
   [0.028, 0.045]). *Source:* 04 §12.4, `targeted_runs.csv`, `targeted_changed_comments.csv`,
-  `targeted_vs_control_bootstrap.csv`. *Status:* draft.
+  `targeted_vs_control_bootstrap.csv`. *Status:* confirmed (status updated 2026-12-07).
 - **F12.3 Char TF-IDF is most robust to key-word noise** (gap in macro-F1 drop, char minus the
   other model; negative = char more robust):
 
@@ -290,12 +290,12 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
   [0.007, 0.024], XLM-R +0.013 [0.008, 0.019], BiLSTM +0.010 [0.006, 0.015], char +0.002
   [-0.003, +0.007]; no gain on the control; mostly fewer hate -> non-hate flips; BiLSTM and XLM-R
   precision still about 0.02 lower. *Source:* 04 §12.5, `targeted_aug_bootstrap.csv`,
-  `targeted_aug_comparison.csv`. *Status:* draft; the BiLSTM part is superseded by F12.8.
+  `targeted_aug_comparison.csv`. *Status:* confirmed (status updated 2026-12-07); the BiLSTM part is superseded by F12.8.
 - **F12.5 Sensitivity (a), equal word counts:** treating the 354 comment-runs where the control
   changed fewer words as unchanged, every targeted - control gap stays significant (100%: word
   +0.041 [0.031, 0.052], BiLSTM +0.035 [0.027, 0.043], XLM-R +0.029 [0.022, 0.037], char +0.020
   [0.013, 0.027]); hate recall drop at 100% 0.089-0.149. *Source:* 04 §12.6,
-  `sensitivity_equal_counts.csv`. *Status:* draft.
+  `sensitivity_equal_counts.csv`. *Status:* confirmed (status updated 2026-12-07).
 - **F12.6 Sensitivity (b), without odd forms** (comments with an odd spelling count as unchanged:
   5,416 of 19,111 multi-change and 477 targeted/control comment-runs):
   - Multi-change still hurts char TF-IDF and the BiLSTM more than single rules (50%: +0.008
@@ -307,7 +307,7 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
     +0.020 [0.013, 0.027]); recall drop 0.084-0.145; char TF-IDF still most robust (vs XLM-R
     -0.008 [-0.015, -0.000], vs BiLSTM -0.009 [-0.017, -0.002], vs word -0.022 [-0.032, -0.012]).
   *Source:* 04 §12.6, `sensitivity_no_odd_multi.csv`, `sensitivity_no_odd_multi_pairs.csv`,
-  `sensitivity_no_odd_targeted.csv`, `sensitivity_no_odd_targeted_pairs.csv`. *Status:* draft.
+  `sensitivity_no_odd_targeted.csv`, `sensitivity_no_odd_targeted_pairs.csv`. *Status:* confirmed (status updated 2026-12-07).
 - **F12.7 Sensitivity (c), augmentation gain by spelling source:** keeping only comments whose
   key-word re-spellings are all attested (2,036 comment-runs) or all multi-change (1,969):
   - attested only, 100%: word +0.008 [0.003, 0.014], XLM-R +0.007 [0.003, 0.010], BiLSTM +0.005
@@ -316,12 +316,12 @@ Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
     +0.002 [-0.001, +0.005], char -0.001 [-0.004, +0.002].
   Gains come mainly from real (attested) spellings, which the augmentation never used, so they
   are not just memorized generator patterns. *Source:* 04 §12.6, `sensitivity_aug_gain_by_source.csv`.
-  *Status:* draft.
+  *Status:* confirmed (status updated 2026-12-07).
 - **F12.8 Sensitivity (d), threshold matching on targeted noise** (val thresholds from Section 9;
   original at 0.5): gains at 100%: word +0.018 [0.009, 0.027], XLM-R +0.009 [0.004, 0.015],
   BiLSTM +0.004 [-0.001, +0.009], char +0.002 [-0.003, +0.007]; no control gain. Clean precision
   at matched thresholds: BiLSTM 0.646 -> 0.642, XLM-R 0.664 -> 0.656. *Source:* 04 §12.6,
-  `targeted_aug_bootstrap_matched.csv`, `targeted_aug_comparison_matched.csv`. *Status:* draft.
+  `targeted_aug_bootstrap_matched.csv`, `targeted_aug_comparison_matched.csv`. *Status:* confirmed (status updated 2026-12-07).
 
 ### Section 13: Romanization habits, Dakshina vs BanTH (notebook 04)
 Differences below may reflect region (Indian vs Bangladeshi), writing style (careful vs
@@ -329,49 +329,49 @@ social media) or both; they cannot be separated with these data (see C11).
 - **F13.1 Many habits differ:** with the same pair filter for both sources (210,763 Dakshina and
   2,952 BanTH same-word pairs), 1,603 spelling alternations (direction ignored) were tested with
   Fisher exact tests; 134 differ at FDR 5% (Benjamini-Hochberg): 89 more common in BanTH, 45 in
-  Dakshina. *Source:* 04 §13.1-13.2, `romanization_habits.csv`. *Status:* draft (2026-12-01).
+  Dakshina. *Source:* 04 §13.1-13.2, `romanization_habits.csv`. *Status:* confirmed (2026-12-01; status updated 2026-12-07).
 - **F13.2 Dakshina marks vowel length and alternates a/o far more:** pairs with a vowel-length
   change 20.7% vs 2.2% (q < 0.001); ee <-> i (middle) 67.3 vs 1.4 per 1,000 pairs; oo <-> u 35.8
   vs 0.7; a <-> o (middle) 259.2 vs 32.2. *Source:* 04 §13.2, `romanization_types.csv`,
-  `romanization_habits.csv`. *Status:* draft (2026-12-01).
+  `romanization_habits.csv`. *Status:* confirmed (2026-12-01; status updated 2026-12-07).
 - **F13.3 BanTH writers use habits that Dakshina lacks or rarely shows:** ch <-> s (middle, as in
   kichu / kisu) 16.6 vs 0.1 per 1,000 pairs; o <-> u (middle) 36.2 vs 3.0; c <-> ch (middle) 30.8
   vs 5.2; k <-> kh at the start (khub / kub) 4.1 vs 0 (Dakshina always writes kh at the start; the
   Dakshina rules contain no k <-> kh rule there, so our rules noise never produces it); all q < 0.001.
-  *Source:* 04 §13.2, `romanization_habits.csv`. *Status:* draft (2026-12-01).
+  *Source:* 04 §13.2, `romanization_habits.csv`. *Status:* confirmed (2026-12-01; status updated 2026-12-07).
 - **F13.4 Not a vocabulary effect:** on the 457 Bangla words found in both sources, 71 of 89
   alternations still differ (FDR 5%) and 51 of the 53 alternations significant in both analyses
   keep the same direction. *Source:* 04 §13.3, `romanization_habits_shared_words.csv`.
-  *Status:* draft (2026-12-01).
+  *Status:* confirmed (2026-12-01; status updated 2026-12-07).
 - **F13.5 Link to our noise:** the Dakshina rules over-use vowel length and a/o alternation and
   miss common BanTH habits, which fits why only 42.9% of rule spellings occur in BanTH train (F7.4)
   and why some multi-change forms look odd (F11.2). *Source:* F13.2-F13.3, F7.4, F11.2.
-  *Status:* draft (2026-12-01).
+  *Status:* confirmed (2026-12-01; status updated 2026-12-07).
 
 ### Section 14: Test suite for robustness methods (notebook 05)
 - **F14.1 Calibrated noise (TESTING ONLY):** multi-change noise with the Dakshina rules re-weighted
   by BanTH train habits (135 of 391 rules, significant alternations from Section 13 only, weight
   capped at 10x either way) plus 131 directed BanTH-only rules (66 alternations, e.g. k <-> kh,
   ch <-> s, o <-> oi); odd forms are rejected during generation. *Source:* 05 §14.1,
-  `calib_rules.csv`. *Status:* draft (2026-12-01).
+  `calib_rules.csv`. *Status:* confirmed (2026-12-01; status updated 2026-12-07).
 - **F14.2 Calibrated sets meet the targets:** at 25% (3 seeds), 0.00% odd forms (multi-change
   10.41%, rules 6.26%); 1.58 letters per word (distance to real 0.014; multi-change 0.016, rules
   0.371); 99.92% pass the same-word check; 0.05% of chosen words left unchanged; 36.82% of new
   test spellings occur in train (rules 43.55%, multi-change 31.40%). On train (Section 7.7 method):
   36.4% vs rules 42.9% and multi-change 31.3%. *Source:* 05 §14.2, `calib_checks.csv`,
-  `calib_realism_train.csv`. *Status:* draft (2026-12-01); caveat C15.
+  `calib_realism_train.csv`. *Status:* draft (2026-12-01; realism pending the human realism test); caveat C15.
 - **F14.3 One shared evaluation for every model:** `src/method_eval.py` scores any model on 43 sets
   (clean; random, attested, multi-change, calibrated, calib2 at 25/50%; targeted and control at 50/100%)
   and reports macro-F1 drop with 95% CI, hate recall drop, hate precision, flip rate and
   direction, paired bootstrap vs a reference model and optional threshold matching. Reference
   results for the original models reproduce earlier sections (e.g. 50% random drop: word 0.053,
   char 0.026; 100% targeted char vs XLM-R -0.010 [-0.018, -0.002]). *Source:* 05 §14.3,
-  `method_eval_reference_summary.csv`, `method_eval_reference_drops.csv`. *Status:* draft (2026-12-01).
+  `method_eval_reference_summary.csv`, `method_eval_reference_drops.csv`. *Status:* confirmed (2026-12-01; status updated 2026-12-07).
 - **F14.4 Calibrated noise ranks models like multi-change noise:** 50% drop word 0.048
   [0.038, 0.059], XLM-R 0.038 [0.031, 0.045], BiLSTM 0.030 [0.022, 0.036], char 0.030
   [0.020, 0.038]; vs XLM-R: BiLSTM -0.008 [-0.016, -0.000], char -0.008 [-0.017, +0.001], word
   +0.011 [-0.001, +0.022]. *Source:* 05 §14.3, `method_eval_reference_drops.csv`,
-  `method_eval_reference_vs_xlmr.csv`. *Status:* draft (2026-12-01).
+  `method_eval_reference_vs_xlmr.csv`. *Status:* confirmed (2026-12-01; status updated 2026-12-07).
 
 - **F14.5 calib2 (AUTOMATIC FILTER, NOT YET HUMAN-REVIEWED; testing only):** the calibrated
   generator with two automatic filters: (1) a BanTH-only rule is kept only if at least 3 of its
@@ -389,7 +389,7 @@ social media) or both; they cannot be separated with these data (see C11).
   0.051 [0.041, 0.062], XLM-R 0.035 [0.028, 0.043], BiLSTM 0.030 [0.023, 0.037], char 0.029
   [0.019, 0.037]; vs XLM-R: char 25% -0.007 [-0.013, -0.001] (50%: -0.006 [-0.016, +0.003]),
   BiLSTM not significant, word 50% +0.016 [0.005, 0.028]. *Source:* 05 §14.4,
-  `method_eval_reference_drops.csv`, `method_eval_reference_vs_xlmr.csv`. *Status:* draft (2026-12-01).
+  `method_eval_reference_drops.csv`, `method_eval_reference_vs_xlmr.csv`. *Status:* confirmed (2026-12-01; status updated 2026-12-07).
 
 ### Section 15: M0 ensemble baseline (notebook 05)
 - **F15.1 Setup (no training):** weighted average of the saved models' P(hate), seed paired with
@@ -503,7 +503,7 @@ social media) or both; they cannot be separated with these data (see C11).
   collapsed run included, clean is -0.124 [-0.133, -0.116] and the robustness gaps are not
   meaningful (a constant prediction never flips). *Source:* 05 §16.9, `m1_xlmr_collapse_check.csv`,
   `m1_xlmr_all_seeds.csv`, `m1_xlmr_history_K2_seed43.csv`, `m1_xlmr_history_K2_seed44.csv`.
-  *Status:* draft (2026-12-02).
+  *Status:* confirmed (2026-12-02; status updated 2026-12-07).
 - **F16.12 Keyed XLM-R vs original XLM-R, seeds 42 and 44 (each vs the original of the same
   seed):** clean macro-F1 0.761 ± 0.017 vs 0.770 ± 0.005 (-0.0092 [-0.0177, -0.0006]; per seed
   -0.024 and +0.006); threshold matched 0.765 (-0.0045 [-0.0129, +0.0044], not significant). It
@@ -515,7 +515,7 @@ social media) or both; they cannot be separated with these data (see C11).
   -0.005 [-0.009, -0.001]; 100%: -0.009 [-0.015, -0.002]). Success rule: fails (threshold 0.5: 3
   fair types but clean -0.0092; threshold matched: clean -0.0045 but 1 type). *Source:* 05 §16.9,
   `m1_xlmr_clean.csv`, `m1_xlmr_thresholds.csv`, `m1_xlmr_summary.csv`, `m1_xlmr_vs_original.csv`,
-  `m1_xlmr_success.csv`. *Status:* draft (2026-12-02).
+  `m1_xlmr_success.csv`. *Status:* confirmed (2026-12-02; status updated 2026-12-07).
 - **F16.13 Final M1 result:** the phonetic key helps models trained from scratch (word TF-IDF,
   BiLSTM: more accurate, +0.012 and +0.011, and more robust to key-word re-spelling) but not the
   pretrained transformer. The key does not help XLM-R: no clean gain (-0.009 at threshold 0.5, not
@@ -526,7 +526,7 @@ social media) or both; they cannot be separated with these data (see C11).
   K3 TF-IDF, the K2 BiLSTM and the K2 XLM-R on seeds 42 and 44; new column
   `collapsed_runs_excluded` = seed43 for the keyed XLM-R rows, none elsewhere). *Source:*
   `m1_success.csv`, `m1_k25_success.csv`, `m1_xlmr_success.csv`, `method_comparison.csv`.
-  *Status:* draft (2026-12-02).
+  *Status:* confirmed (2026-12-02; status updated 2026-12-07).
 
 ### Section 17: M5 subword regularization for XLM-R (notebook 05; done: failed on val)
 
@@ -770,19 +770,19 @@ social media) or both; they cannot be separated with these data (see C11).
   val drop 0.0335 / 0.0319 / 0.0282 (M10: 0.0258 / 0.0316 / 0.0245). Seed 42 clean test vs M10 seed
   42: -0.0004 [-0.009, +0.008] (recorded only; the rule gave 3 seeds in every case but collapse).
   *Source:* 05 §19.4, `m10_ablation_val.csv`, `m10_ablation_seed42.csv`,
-  `m10_ablation_history_seed{42,43,44}.csv`. *Status:* draft (2026-12-07).
+  `m10_ablation_history_seed{42,43,44}.csv`. *Status:* confirmed (approved 2026-12-07).
 - **F19.10 Clean test: most of M10's gain comes without the consistency term.** Ablation 0.7819 vs
   original 0.7703: +0.0116 [+0.0044, +0.0186] (threshold matched 0.7798, +0.0095 [+0.0028,
   +0.0161]). M10 vs ablation: +0.0041 [-0.0015, +0.0096] at threshold 0.5; +0.0070 [+0.0014,
   +0.0126] threshold matched. About three quarters of M10's clean gain at 0.5 (0.012 of 0.016) is
   reached by training on the same views without the consistency term. *Source:*
-  `m10_ablation_clean.csv`. *Status:* draft (2026-12-07).
+  `m10_ablation_clean.csv`. *Status:* confirmed (approved 2026-12-07).
 - **F19.11 Hate precision and recall (clean test):** precision ablation 0.6956 vs M10 0.6958
   (M10 minus ablation +0.0002 [-0.0101, +0.0090]); ablation minus original +0.0312 [+0.0199,
   +0.0426]. Threshold matched: M10 minus ablation +0.0076 [-0.0015, +0.0162], ablation minus
   original +0.0104 [-0.0001, +0.0212]. Hate recall, M10 minus ablation: +0.0119 [+0.0006, +0.0227]
   (matched +0.0132 [+0.0028, +0.0231]). The precision gain comes from the extra views; the
-  consistency term adds hate recall. *Source:* `m10_ablation_precision.csv`. *Status:* draft (2026-12-07).
+  consistency term adds hate recall. *Source:* `m10_ablation_precision.csv`. *Status:* confirmed (approved 2026-12-07).
 - **F19.12 Robustness: the consistency term adds key-word robustness.** M10 vs ablation at
   threshold 0.5: more robust on targeted 100% (-0.0067 [-0.0120, -0.0014]) and the targeted
   attested part 100% (-0.0038 [-0.0076, -0.0002]), and on rules-based weaker tests (multi-change
@@ -792,7 +792,7 @@ social media) or both; they cannot be separated with these data (see C11).
   +0.0051 [+0.0006, +0.0098]); threshold matched, more robust on targeted (100%: -0.0103 [-0.0156,
   -0.0054]) and the attested part (100%: -0.0064 [-0.0099, -0.0030]), not on random or attested.
   Targeted 100% hate recall drop: original 0.119, ablation 0.105, M10 0.089. *Source:*
-  `m10_ablation_vs_reference.csv`, `m10_ablation_summary.csv`. *Status:* draft (2026-12-07).
+  `m10_ablation_vs_reference.csv`, `m10_ablation_summary.csv`. *Status:* confirmed (approved 2026-12-07).
 - **F19.13 Pre-registered reading (PLAN.md):** clean macro-F1: "from the extra views" at 0.5,
   "consistency term adds" threshold matched; hate precision: "from the extra views" at 0.5,
   "unclear" matched; key-word robustness: "consistency term adds" (0.5: targeted and attested part
@@ -800,7 +800,65 @@ social media) or both; they cannot be separated with these data (see C11).
   on the extra keyed and re-spelled views; the consistency term adds a smaller clean gain
   (significant only threshold matched), hate recall and key-word robustness. 34 rows in
   `method_comparison.csv` (method M10_ablation_lambda0). *Source:* `m10_ablation_reading.csv`.
-  *Status:* draft (2026-12-07).
+  *Status:* confirmed (approved 2026-12-07).
+- **F19.14 For XLM-R, phonetic-key views help as TRAINING data but hurt as INPUT.** As extra
+  training views next to the normal text (M10 ablation, lambda 0; normal text at test time): clean
+  macro-F1 +0.012 [+0.004, +0.019] and hate precision +0.031 [+0.020, +0.043] vs the original
+  (F19.10-F19.11). As the model's input (M1: keyed text at training and test time): clean -0.009
+  [-0.018, -0.001] at threshold 0.5 (threshold matched -0.005 [-0.013, +0.004]), lower hate
+  precision (0.636 vs 0.662, not paired-tested), and 1 of 3 fine-tuning runs collapsed
+  (F16.11-F16.12). Limits: the ablation also trains on the Section 9 copies, so its gain is not
+  from the keyed views alone (the Section 9 augmented XLM-R, copies only: -0.003 [-0.009, +0.004],
+  F18.14; a hint, not a controlled comparison); the M1 comparison uses seeds 42 and 44 only.
+  *Source:* `m10_ablation_clean.csv`, `m10_ablation_precision.csv`, `m1_xlmr_clean.csv`,
+  `m1_xlmr_summary.csv`, `posthoc_aug_clean.csv`. *Status:* draft (2026-12-07).
+
+### Phase 2b summary (Sections 15-19)
+
+Clean = clean test macro-F1 change vs the original model [95% CI] (M0: vs its best member). Fair
+types: M0, M1, M5 were judged on 5 (random, attested, multi-change, calib2, targeted); M4, M10 and
+the post-hoc check on 3 (random, attested, targeted attested part), because their training copies
+come from the rules generator. Success rule: significant on >= 2 fair types, clean not lower by
+> 0.005. "0.5 / matched" = threshold 0.5 / threshold matched.
+
+| Method | Model | Clean | Fair types significant (0.5 / matched) | Success rule | Main caveat |
+|---|---|---|---|---|---|
+| M0 ensemble | char TF-IDF + XLM-R | +0.012 [+0.006, +0.018] | 0 / 0 | fails | drops fall between the members' drops |
+| M0 ensemble | all four | +0.015 [+0.009, +0.022] | 0 / 1 (targeted) | fails | accuracy, not robustness |
+| M1 phonetic key (K2) | word TF-IDF | +0.012 [+0.004, +0.021] | 1 / 1 (targeted) | fails | K2.5 (not chosen on val) passes on test (C19) |
+| M1 phonetic key (K2) | char TF-IDF | -0.002 [-0.012, +0.007] | 0 / 0 | fails | key adds little to char n-grams |
+| M1 phonetic key (K2) | BiLSTM | +0.011 [+0.003, +0.018] | 1 / 2 (attested, targeted) | passes (matched only) | narrow pass |
+| M1 phonetic key (K2) | XLM-R | -0.009 [-0.018, -0.001] | 3 / 1 (targeted) | fails (clean loss at 0.5) | seed 43 collapsed; 2 seeds |
+| M5 subword regularization | XLM-R | -0.026 [-0.039, -0.013] (seed 42) | 3 / 1 (observation only) | fails on val (clean val -0.037) | 2 of 3 runs collapsed |
+| M4 consistency | BiLSTM | +0.006 [+0.001, +0.012] | 0 / 0 | fails | fewer flips, no smaller drop |
+| M4 consistency | XLM-R | +0.005 [-0.001, +0.011] | 1 / 1 (targeted attested part) | fails | one low-power fair type (C22) |
+| M10 phonetic consistency | XLM-R | +0.016 [+0.008, +0.023] | 1 / 1 (targeted attested part) | fails | clean gain mostly from the extra views (F19.13) |
+| M10 ablation (lambda 0) | XLM-R | +0.012 [+0.004, +0.019] | 0 / 1 (targeted attested part) | not judged (ablation) | same views as M10, no consistency term |
+| Augmentation (post-hoc) | word TF-IDF | +0.002 [-0.006, +0.010] | 2 / 2 (random, targeted attested part) | passes (post-hoc) | rule fixed after Section 9 (C24) |
+| Augmentation (post-hoc) | char TF-IDF | +0.002 [-0.005, +0.008] | 0 / 0 | fails | post-hoc (C24) |
+| Augmentation (post-hoc) | BiLSTM | +0.003 [-0.004, +0.009] | 1 / 0 | fails | gain from predicting more hate (F9.4) |
+| Augmentation (post-hoc) | XLM-R | -0.003 [-0.009, +0.004] | 2 / 2 (attested, targeted attested part) | passes (post-hoc) | lower hate precision (0.643 vs 0.665) |
+
+- **No pre-registered method gives broad robustness.** Only the keyed BiLSTM passes the success rule
+  (narrowly, threshold matched); post-hoc, plain augmentation passes for word TF-IDF and XLM-R. No
+  method is significantly more robust on both random and attested noise.
+- **Accuracy is easier to gain than robustness.** Ensembles (+0.015), M4 (+0.005 to +0.006) and M10
+  (+0.016) raise clean macro-F1 without a smaller drop; the M10 ablation shows that much of this
+  comes from training on more views, not from the method's own mechanism.
+- **Where methods help, it is key-word noise.** Almost every significant robustness gain is on
+  targeted noise or its attested part (M1, M4, M10, augmentation), the noise that hurts most
+  (headline 2); the consistency term adds robustness there (F19.12).
+- **Where the spelling knowledge enters matters.** A phonetic key as input helps models trained from
+  scratch (word TF-IDF, BiLSTM) but costs the pretrained XLM-R accuracy and stability, likely because
+  its pretrained subwords expect normal text; as extra training data the same keyed views help it
+  (F19.14). Changing XLM-R's tokenization (M5) also cost accuracy and stability.
+- **Read with care:** many comparisons, some single-type gains with low power (C22), one post-hoc
+  check (C24); only patterns that repeat across noise types and seeds are trusted.
+  *Source:* `m0_success.csv`, `m0_clean.csv`, `m1_success.csv`, `m1_clean.csv`, `m1_k25_success.csv`,
+  `m1_xlmr_success.csv`, `m1_xlmr_clean.csv`, `m5_seed42_obs_success.csv`, `m5_seed42_obs_clean.csv`,
+  `m4_bilstm_success.csv`, `m4_bilstm_clean.csv`, `m4_xlmr_success.csv`, `m4_xlmr_clean.csv`,
+  `m10_xlmr_success.csv`, `m10_xlmr_clean.csv`, `m10_ablation_clean.csv`, `m10_ablation_vs_reference.csv`,
+  `posthoc_aug_success.csv`, `posthoc_aug_clean.csv`. *Status:* draft (2026-12-07).
 
 ---
 
