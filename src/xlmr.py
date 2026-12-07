@@ -349,29 +349,43 @@ class PairEncodedDataset(Dataset):
         return self.orig[i], self.copy[i], self.labels[i]
 
 
-def make_xlmr_pair_loader(orig_texts, copy_texts, labels, tokenizer, max_len, batch_size, seed=42):
+def make_xlmr_pair_loader(orig_texts, copy_texts, labels, tokenizer, max_len, batch_size, seed=42, extra_views=()):
     """Shuffled batches of originals; the copies of the originals in a batch are added after them
     (copy_texts[i] is None when comment i has no copy). Tokenized once; each batch is padded to its
     longest row. Each batch is a dict with input_ids, attention_mask, labels and with_copy: with_copy[k]
-    is the position of the original whose copy is row (number of originals) + k."""
+    is the position of the original whose copy is row (number of originals) + k.
+    extra_views (M10): more lists like copy_texts (e.g. the Section 9 copies next to keyed versions);
+    their rows follow the copy_texts rows, view by view, and with_copy covers all of them. With no
+    extra views the batches are exactly the M4 batches."""
     tokenize_ids = lambda texts: tokenizer(list(texts), truncation=True, max_length=max_len)["input_ids"]
     orig_ids = tokenize_ids(orig_texts)
-    has_copy = [i for i, c in enumerate(copy_texts) if c is not None]
-    copy_ids = [None] * len(orig_ids)
-    for i, ids in zip(has_copy, tokenize_ids([copy_texts[i] for i in has_copy])):
-        copy_ids[i] = ids
+
+    def encode_view(view):
+        has = [i for i, c in enumerate(view) if c is not None]
+        ids_list = [None] * len(orig_ids)
+        for i, ids in zip(has, tokenize_ids([view[i] for i in has])):
+            ids_list[i] = ids
+        return ids_list
+
+    views = [encode_view(v) for v in [copy_texts, *extra_views]]
+    view_ids = views[0] if not extra_views else list(zip(*views))
     pad = DataCollatorWithPadding(tokenizer)
 
     def collate(batch):
-        origs, copies, y = zip(*batch)
-        with_copy = [i for i, c in enumerate(copies) if c is not None]
-        rows = [{"input_ids": ids} for ids in origs] + [{"input_ids": copies[i]} for i in with_copy]
+        origs, partners, y = zip(*batch)
+        partners = [partners] if not extra_views else list(zip(*partners))
+        rows, labels_out, with_copy = [{"input_ids": ids} for ids in origs], list(y), []
+        for view in partners:
+            has = [i for i, c in enumerate(view) if c is not None]
+            rows += [{"input_ids": view[i]} for i in has]
+            labels_out += [y[i] for i in has]
+            with_copy += has
         out = pad(rows)
-        out["labels"] = torch.tensor(list(y) + [y[i] for i in with_copy], dtype=torch.long)
+        out["labels"] = torch.tensor(labels_out, dtype=torch.long)
         out["with_copy"] = torch.tensor(with_copy, dtype=torch.long)
         return out
 
-    return DataLoader(PairEncodedDataset(orig_ids, copy_ids, labels), batch_size=batch_size, shuffle=True,
+    return DataLoader(PairEncodedDataset(orig_ids, view_ids, labels), batch_size=batch_size, shuffle=True,
                       collate_fn=collate, generator=torch.Generator().manual_seed(seed), num_workers=0, pin_memory=False)
 
 
@@ -405,11 +419,12 @@ def train_one_epoch_consistency(model, loader, class_weights, lam, optimizer, sc
 
 def fine_tune_xlmr_consistency(model_name, tokenizer, orig_texts, copy_texts, labels, class_weights, lam, val_texts,
                                val_labels, out_dir, seed, device, max_len=128, pair_batch=9, lr=2e-5, warmup=0.1,
-                               schedule_epochs=7, max_epochs=4, patience=1, history_path=None):
+                               schedule_epochs=7, max_epochs=4, patience=1, history_path=None, extra_views=()):
     """M4 for XLM-R: fine_tune_xlmr (schedule B, early stopping on clean val macro-F1, best epoch saved,
     memory logging, history after every epoch) with pair batches (make_xlmr_pair_loader) and the
     consistency loss. class_weights: tensor from the augmented labels (as for the augmented XLM-R).
-    History also has train_ce (cross-entropy part, used for the collapse rule) and train_kl."""
+    History also has train_ce (cross-entropy part, used for the collapse rule) and train_kl.
+    extra_views (M10): more partner views per original (see make_xlmr_pair_loader); none for M4."""
     import gc
     import time
 
@@ -420,7 +435,8 @@ def fine_tune_xlmr_consistency(model_name, tokenizer, orig_texts, copy_texts, la
     from src.config import set_seed
 
     set_seed(seed)
-    train_loader = make_xlmr_pair_loader(orig_texts, copy_texts, labels, tokenizer, max_len, pair_batch, seed=seed)
+    train_loader = make_xlmr_pair_loader(orig_texts, copy_texts, labels, tokenizer, max_len, pair_batch, seed=seed,
+                                         extra_views=extra_views)
     val_loader = make_xlmr_loader(val_texts, val_labels, tokenizer, max_len, 16, shuffle=False)
     model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)

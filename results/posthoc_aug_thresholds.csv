@@ -1,0 +1,9 @@
+column,threshold,val_hate_pct,val_hate_pct_original,note
+aug_tfidf_word,0.482,29.0418,30.2195,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_tfidf_char,0.5087,32.6552,31.8522,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_bilstm_fasttext_seed42,0.497,30.5139,30.621,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_bilstm_fasttext_seed43,0.6283,32.7088,23.5278,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_bilstm_fasttext_seed44,0.4466,27.3822,30.4069,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_xlmr_base_seed42,0.545,31.4507,29.6842,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_xlmr_base_seed43,0.5032,29.1221,28.9882,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_xlmr_base_seed44,0.5824,31.1831,28.5064,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types

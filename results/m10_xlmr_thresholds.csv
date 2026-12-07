@@ -1,0 +1,7 @@
+column,threshold,val_hate_pct,val_hate_pct_original,note
+cons_xlmr_base_l1_seed42,0.3872,26.1777,29.6842,
+pcons_xlmr_base_l1_seed42,0.3943,27.061,29.6842,
+cons_xlmr_base_l1_seed43,0.3611,25.9636,28.9882,
+pcons_xlmr_base_l1_seed43,0.3405,27.3287,28.9882,
+cons_xlmr_base_l1_seed44,0.5395,30.5942,28.5064,
+pcons_xlmr_base_l1_seed44,0.4932,28.2655,28.5064,

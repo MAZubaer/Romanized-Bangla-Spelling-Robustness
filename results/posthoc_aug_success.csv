@@ -1,0 +1,9 @@
+model,reference,version,fair_types_significant,which,clean_diff,clean_ok,works,weaker_tests_significant,fair_types_worse,note
+aug_tfidf_word,tfidf_word,threshold 0.5,2,"random, targeted_att",0.0024,True,True,"multi, calib, calib2, targeted",none,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_tfidf_word_tm,tfidf_word,threshold matched,2,"random, targeted_att",-0.0007,True,True,"multi, calib, calib2, targeted",none,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_tfidf_char,tfidf_char,threshold 0.5,0,none,0.0017,True,False,none,none,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_tfidf_char_tm,tfidf_char,threshold matched,0,none,0.0014,True,False,none,none,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_bilstm_fasttext,bilstm_fasttext,threshold 0.5,1,targeted_att,0.0027,True,False,targeted,none,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_bilstm_fasttext_tm,bilstm_fasttext,threshold matched,0,none,0.002,True,False,none,none,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_xlmr_base,xlmr_base,threshold 0.5,2,"attested, targeted_att",-0.0026,True,True,"calib, targeted",none,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types
+aug_xlmr_base_tm,xlmr_base,threshold matched,2,"attested, targeted_att",-0.0002,True,True,"calib, targeted",none,post-hoc: Section 9 augmented model judged with the Phase 2b success rule (defined after Section 9) and the M4 fair types

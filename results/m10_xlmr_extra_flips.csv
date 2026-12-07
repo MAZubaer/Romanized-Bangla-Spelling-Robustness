@@ -1,0 +1,9 @@
+comments_used,noise,rate,fair_test,extra_xlmr_base,extra_cons_xlmr_base_l1,extra_pcons_xlmr_base_l1,m10_minus_xlmr_base,ci_low_xlmr_base,ci_high_xlmr_base,m10_minus_cons_xlmr_base_l1,ci_low_cons_xlmr_base_l1,ci_high_cons_xlmr_base_l1,note
+all changed,random,25,True,2.274,1.958,1.828,-0.446,-1.571,0.623,-0.13,-1.128,0.822,
+all changed,random,50,True,3.456,2.695,4.125,0.669,-0.864,2.27,1.43,0.135,2.783,
+all changed,rules,25,False,1.742,1.48,1.655,-0.087,-0.88,0.771,0.175,-0.5,0.879,
+all changed,rules,50,False,3.615,2.61,2.613,-1.002,-1.99,-0.014,0.002,-0.918,0.882,
+one changed word,random,25,True,1.606,0.982,0.628,-0.977,-2.146,0.314,-0.354,-1.514,0.768,
+one changed word,random,50,True,2.314,1.46,1.984,-0.33,-2.08,1.484,0.524,-1.068,2.294,
+one changed word,rules,25,False,1.276,0.867,0.767,-0.509,-1.597,0.513,-0.1,-0.989,0.764,
+one changed word,rules,50,False,1.1,1.417,0.846,-0.254,-1.853,1.172,-0.571,-1.849,0.797,
