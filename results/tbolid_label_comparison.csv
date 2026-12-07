@@ -1,0 +1,3 @@
+dataset,positive_label,comments,train_pos_pct,test_pos_pct
+BanTH,hate speech (binary Label),37350,28.43,28.43
+TB-OLID,"offensive (O): individual 50.1%, group 40.1%, untargeted 9.9%",5000,48.86,42.7

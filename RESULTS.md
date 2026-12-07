@@ -14,7 +14,7 @@ are in Section 3.)
 
 How to read this file: every number comes from a saved file in `results/` (named under
 *Source*). Notebooks: 01 = `01_model_building`, 02 = `02_spelling_robustness`,
-03 = `03_improvement`, 04 = `04_noise_extensions`, 05 = `05_robustness_methods`. "Drop" = clean score minus noisy score.
+03 = `03_improvement`, 04 = `04_noise_extensions`, 05 = `05_robustness_methods`, 06 = `06_generalization`. "Drop" = clean score minus noisy score.
 Unless stated, values are mean over seeds (3 model seeds for BiLSTM and XLM-R, 3 perturbation
 seeds for noise) and intervals are 95% bootstrap CIs (1,000 resamples of the test set).
 Status: **confirmed** = approved at a checkpoint; **draft** = awaiting review;
@@ -860,6 +860,35 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
   `m10_xlmr_success.csv`, `m10_xlmr_clean.csv`, `m10_ablation_clean.csv`, `m10_ablation_vs_reference.csv`,
   `posthoc_aug_success.csv`, `posthoc_aug_clean.csv`. *Status:* draft (2026-12-07).
 
+### Section 20: TB-OLID, the second dataset (notebook 06; Phase 3 Stage 1, no training)
+- **F20.1 Source and splits:** TB-OLID (Raihan et al. 2023), GitHub LanguageTechnologyLab/TB-OLID,
+  license AGPL-3.0 (C27). 5,000 comments in an official train (4,000) and test (1,000) file, no
+  validation file; validation = 500 comments of the train file, stratified by label (seed 42):
+  train 3,500 / val 500 / test 1,000 (ids in `data/processed/tbolid_split_ids.csv`, not tracked).
+  *Source:* 06 §20.1, §20.4, `tbolid_class_balance.csv`. *Status:* draft (2026-12-07).
+- **F20.2 Labels:** `offensive_gold` O / N (our Label = 1 for O): offensive 48.86% (train), 48.80%
+  (val), 42.70% (test), vs 28.43% hate in every BanTH split. `target_gold` for offensive comments:
+  individual 50.1%, group 40.1%, untargeted 9.9%. `code_mixed_gold` T (transliterated) / C
+  (code-mixed): offensive rate 52.1% vs 41.2%. One non-offensive comment has a target; one label
+  code had a stray space (removed). *Source:* `tbolid_label_counts.csv`, `tbolid_label_comparison.csv`.
+  *Status:* draft (2026-12-07).
+- **F20.3 Script and text quality:** 100% of letters are Latin; 1 comment has Bangla script (in a
+  hashtag) and there is no Bangla-script column, so attested noise cannot be built from TB-OLID
+  itself. 162 comments (124 train, 38 test) contain "???" runs, most likely lost emoji or Bangla
+  characters; only 6 comments have an emoji (BanTH train: 4,632). Words per comment: mean 13.2
+  (train) and 15.1 (test) vs 10.2 and 10.0 in BanTH. *Source:* `tbolid_text_quality.csv`.
+  *Status:* draft (2026-12-07).
+- **F20.4 Cleaning, duplicates, overlap:** the same `clean_text()` as BanTH changes 86.9% of the
+  texts, 86.6% only by case or spaces; 31 comments had an @mention, 1 a URL, none became empty.
+  1 duplicate text (test), no text in two splits, 0 texts shared with BanTH (also after removing
+  punctuation). *Source:* `tbolid_overlap.csv`. *Status:* draft (2026-12-07).
+- **F20.5 Words shared with BanTH:** 89.5% of TB-OLID test word tokens (3+ letters) occur in BanTH
+  train (BanTH test: 89.9%), and 50.9% have a BanTH attested spelling pair (BanTH test: 49.2%), so
+  the BanTH attested pairs can re-spell TB-OLID text about as often as BanTH text. TB-OLID train
+  gives 537 key-word candidates (at least 10 comments), 302 with offensive log-odds > 0 and 68 above
+  1 (BanTH used the top 300). *Source:* `tbolid_vocab_overlap.csv`, `tbolid_keyword_candidates.csv`.
+  *Status:* draft (2026-12-07).
+
 ---
 
 ## 3. Superseded findings
@@ -991,6 +1020,37 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
   ablation planned). The Section 9 augmented XLM-R (copies only, 16 shuffled rows) has clean
   0.7677 vs 0.7819 for the ablation, a hint that the keyed views or the batch structure matter,
   but not a controlled comparison.
+- **C26 Training length (audit from the saved histories, no training; 51 completed runs + 3
+  crashes):** BiLSTM (cap 15 epochs, patience 3): no run hit the cap while val was still improving
+  (original seed 42, the same run as tuning setting 2, stopped at epoch 15 by early stopping, best
+  epoch 12). XLM-R (cap 4 epochs, patience 1): 2 of 21 capped runs hit the cap while val was still
+  improving, original seed 43 (val 0.7745 -> 0.7767) and M10 seed 43 (0.7817 -> 0.7841); all others
+  stopped by early stopping (3 of them collapsed). Cut-short share per method: original 1 of 3,
+  M10 1 of 3, augmentation, M1, M4 and the ablation 0 of 3 (BiLSTM: 0 everywhere), so no method
+  hits the cap clearly more often. The original and M10 are cut short in the same seed, so M10 vs
+  original is balanced; in comparisons with the original, its seed 43 may be slightly
+  underestimated (last-epoch val gain +0.002). Learning rate: the schedule is planned for 7 epochs
+  (linear decay after a 10% warmup), so when the capped XLM-R runs stopped it was still 47.6% of
+  its peak (epoch 4, 12 runs), 63.5% (epoch 3, 8 runs) or 79.4% (epoch 2, 1 run), and at the best
+  epoch mostly 63.5-79.4% (18 of 21 runs); no capped run reached the low-learning-rate end of the schedule.
+  The one full 7-epoch run (Section 6, seed 42, decayed to 0) peaked at epoch 3 (0.7740) and never
+  beat it in epochs 4-7 (0.7579-0.7695): a hint, from one seed, that longer training would change
+  little. *Source:* `training_length_audit.csv`, `xlmr_history.csv`.
+- **C27 TB-OLID license (AGPL-3.0):** a copyleft software license on a dataset. Using it for
+  research is allowed; anything derived from it that we redistribute (e.g. noisy TB-OLID sets in
+  the benchmark release, step 14) may have to carry the same license. Plan: release only ids,
+  labels and code for TB-OLID, and ask the faculty before the release.
+- **C28 Offensive (TB-OLID) is not hate (BanTH):** TB-OLID's positive class is broader: half of
+  its offensive comments target one person, 10% are untargeted profanity, 40% target a group (the
+  part closest to hate speech); its positive rate is 42.7-48.9% vs 28.4%. A BanTH-trained model is
+  expected to miss individual and untargeted offence, so its clean macro-F1 on TB-OLID mixes label
+  shift with domain shift and says little about spelling. For the cross-dataset test we report
+  recall by target type, threshold-free scores (ROC-AUC, PR-AUC), threshold matching on TB-OLID
+  val, and mainly the drop from clean to noisy for the same model (the label shift is the same in
+  both, so the drop still measures spelling robustness).
+- **C29 TB-OLID is small and has lost characters:** test has 1,000 comments (BanTH 3,735), so CIs
+  will be about twice as wide; 162 comments contain "???" runs (lost emoji or Bangla characters)
+  and the text has almost no emoji, unlike BanTH. These are kept as they are (no text repair).
 
 ---
 
@@ -1030,7 +1090,9 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
   noise (F19.4-F19.6): for XLM-R, accuracy gains without a cost are possible, broad robustness
   gains have not been found. The M10 ablation (F19.10) suggests that this clean gain comes mostly
   from training on more (keyed and re-spelled) views, not from the consistency term.
-- **Phase 3:** TB-OLID, cross-dataset test, Romanized-pretrained encoder, LLM check.
+- **Phase 3:** TB-OLID Stage 1 done (data checked and cleaned, F20.1-F20.5); the Stage 2-5 plan
+  (models, noise, cross-dataset test, Phase 2b methods) awaits approval (PLAN.md). Later:
+  Romanized-pretrained encoder, LLM check.
 - **Target message:** the current draft (header) is to be confirmed after the human realism tests.
 
 ---
@@ -1205,6 +1267,18 @@ come from the rules generator. Success rule: significant on >= 2 fair types, cle
 - `m10_ablation_thresholds.csv`, `m10_ablation_summary.csv`, `m10_ablation_drops.csv`, `m10_ablation_vs_reference.csv`, `m10_ablation_clean.csv`: M10 vs ablation and ablation vs original XLM-R on the 43 sets + the targeted attested part.
 - `m10_ablation_precision.csv`: clean test hate precision and recall differences (paired bootstrap).
 - `m10_ablation_reading.csv`: pre-registered reading (consistency term vs extra views), threshold 0.5 and matched.
+
+**Training-length audit (all notebooks, from the saved histories)**
+- `training_length_audit.csv`: every trained BiLSTM and XLM-R run (and 3 crashed tries): max epochs allowed, patience, epoch stopped, best epoch, stop reason, collapse, val in the last 2 epochs, still improving at the stop, cut short, and for XLM-R the learning rate (fraction of peak) at the stop and at the best epoch (C26).
+
+**TB-OLID, second dataset (06 §20)**
+- `tbolid_label_counts.csv`: count and % of every label value (offensive, target, transliterated vs code-mixed) per official file.
+- `tbolid_text_quality.csv`: Latin vs Bangla-script letters, comments with Bangla script, lost characters ("???") or emoji, words per comment, duplicates; TB-OLID and BanTH.
+- `tbolid_class_balance.csv`: comments and offensive % per split (train / val / test).
+- `tbolid_overlap.csv`: duplicates within TB-OLID, texts in two splits, texts shared with BanTH.
+- `tbolid_vocab_overlap.csv`: % of test word tokens in BanTH train and with a BanTH attested spelling pair (TB-OLID vs BanTH).
+- `tbolid_keyword_candidates.csv`: words of TB-OLID train with their offensive log-odds (at least 10 comments; for the targeted-noise plan).
+- `tbolid_label_comparison.csv`: what counts as positive in BanTH and TB-OLID, positive % per split, TB-OLID offensive comments by target.
 
 **Figures (`results/figures/`)**
 - `class_balance.png`, `text_length_distribution.png`, `top30_words_per_class.png`: data exploration (01 §2).

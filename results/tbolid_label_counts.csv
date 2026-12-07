@@ -1,0 +1,17 @@
+file,column,value,meaning,count,pct
+train,offensive_gold,N,not offensive,2046,51.15
+train,offensive_gold,O,offensive,1954,48.85
+train,target_gold,none,no target,2045,51.12
+train,target_gold,I,individual,957,23.93
+train,target_gold,G,group,806,20.15
+train,target_gold,U,untargeted,192,4.8
+train,code_mixed_gold,T,transliterated,2489,62.23
+train,code_mixed_gold,C,code-mixed,1511,37.77
+test,offensive_gold,N,not offensive,573,57.3
+test,offensive_gold,O,offensive,427,42.7
+test,target_gold,none,no target,573,57.3
+test,target_gold,I,individual,236,23.6
+test,target_gold,G,group,148,14.8
+test,target_gold,U,untargeted,43,4.3
+test,code_mixed_gold,C,code-mixed,530,53.0
+test,code_mixed_gold,T,transliterated,470,47.0

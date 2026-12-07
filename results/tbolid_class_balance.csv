@@ -1,0 +1,4 @@
+split,comments,offensive,offensive_pct
+train,3500,1710,48.86
+val,500,244,48.8
+test,1000,427,42.7

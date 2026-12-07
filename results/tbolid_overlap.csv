@@ -1,0 +1,5 @@
+check,count
+duplicate texts within TB-OLID,1
+TB-OLID texts in more than one split,0
+TB-OLID texts also in BanTH (exact),0
+TB-OLID texts also in BanTH (punctuation removed),0

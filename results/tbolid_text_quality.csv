@@ -1,0 +1,5 @@
+,comments,latin_letter_pct,with_bangla_script,with_lost_chars,with_emoji,words_mean,words_median,exact_duplicates
+TB-OLID train,4000.0,100.0,1.0,124.0,6.0,13.2,10.0,0.0
+TB-OLID test,1000.0,100.0,0.0,38.0,0.0,15.1,13.0,0.0
+BanTH train,29879.0,100.0,0.0,330.0,4632.0,10.2,7.0,57.0
+BanTH test,3735.0,100.0,0.0,37.0,605.0,10.0,7.0,3.0

@@ -1,0 +1,3 @@
+set,word_tokens,in_banth_train_vocab_pct,with_banth_attested_pair_pct
+TB-OLID test,10583,89.5,50.9
+BanTH test,32407,89.9,49.2
