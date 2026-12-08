@@ -1,0 +1,7 @@
+ensemble,member,column,threshold,val_hate_pct_member
+ens_char_tlit,tfidf_char,ens_char_tlit_seed42,0.4777,31.8522
+ens_char_tlit,tfidf_char,ens_char_tlit_seed43,0.3861,31.8522
+ens_char_tlit,tfidf_char,ens_char_tlit_seed44,0.4371,31.8522
+ens_char_tlit,tlit_base,ens_char_tlit_seed42,0.5026,30.0321
+ens_char_tlit,tlit_base,ens_char_tlit_seed43,0.5407,25.2409
+ens_char_tlit,tlit_base,ens_char_tlit_seed44,0.5204,27.5161

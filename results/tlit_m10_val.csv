@@ -1,0 +1,4 @@
+model,epochs,best_epoch,min_train_ce,minutes,val_macro_f1,val_macro_f1_tlit,val_hate_pct,val_hate_pct_tlit,collapsed,status_seed42
+tlit_pcons_l1_seed42,4,3,0.2968,82.0,0.792,0.7697,27.061,30.0321,False,passed
+tlit_pcons_l1_seed43,3,2,0.3739,69.1,0.7915,0.7863,27.1146,25.2409,False,passed
+tlit_pcons_l1_seed44,4,3,0.2931,88.2,0.7915,0.7815,28.7473,27.5161,False,passed

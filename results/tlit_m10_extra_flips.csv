@@ -1,0 +1,5 @@
+noise,rate,fair_test,comments_has_unseen,comments_all_seen,flip_pct_unseen_tlit_base,flip_pct_unseen_tlit_pcons_l1,extra_tlit_base,extra_tlit_pcons_l1,m10_minus_tlit,ci_low,ci_high,note
+random,25,True,7677,948,8.471,7.759,2.283,1.957,-0.325,-1.437,0.798,
+random,50,True,9810,647,11.876,10.737,3.375,3.679,0.304,-1.41,1.808,
+rules,25,False,6714,1930,7.651,6.395,1.692,1.99,0.298,-0.561,1.186,
+rules,50,False,9106,1361,10.865,8.888,3.37,3.622,0.252,-0.87,1.395,

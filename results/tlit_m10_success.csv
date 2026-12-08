@@ -1,0 +1,5 @@
+model,reference,version,fair_types_significant,which,clean_diff,clean_ok,works,weaker_tests_significant,fair_types_worse,use,note
+tlit_pcons_l1,tlit_base,threshold 0.5,0,none,0.0124,True,False,"multi, calib, calib2, targeted",none,success rule,
+tlit_pcons_l1_tm,tlit_base,threshold matched,0,none,0.0132,True,False,"multi, calib2, targeted",none,success rule,
+tlit_pcons_l1,pcons_xlmr_base_l1,threshold 0.5,0,none,-0.0033,True,False,none,none,descriptive (tlit M10 vs XLM-R M10),
+tlit_pcons_l1_tm,pcons_xlmr_base_l1_tm,threshold matched,0,none,-0.0034,True,False,none,targeted_att,descriptive (tlit M10 vs XLM-R M10),

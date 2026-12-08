@@ -1,0 +1,4 @@
+ensemble,version,best_clean_member,fair_types_significant,which,clean_diff,clean_ok,works
+ens_char_tlit,weight chosen on val,tlit_base,0,none,0.01,True,False
+ens_char_tlit,equal weights (0.5),tlit_base,0,none,0.0085,True,False
+ens_char_tlit,threshold matched,tlit_base,0,none,0.0105,True,False

@@ -1,0 +1,5 @@
+model,reference,clean_f1,clean_f1_ref,clean_diff,ci_low,ci_high,note
+tlit_pcons_l1,tlit_base,0.7827,0.7703,0.0124,0.0057,0.0197,
+tlit_pcons_l1_tm,tlit_base,0.7834,0.7703,0.0132,0.0065,0.0205,
+tlit_pcons_l1,pcons_xlmr_base_l1,0.7827,0.786,-0.0033,-0.0117,0.0047,
+tlit_pcons_l1_tm,pcons_xlmr_base_l1_tm,0.7834,0.7868,-0.0034,-0.012,0.0051,

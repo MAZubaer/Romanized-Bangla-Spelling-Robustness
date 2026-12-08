@@ -1,0 +1,4 @@
+model,reference,clean_f1,clean_f1_ref,clean_diff,ci_low,ci_high
+ens_char_tlit,tlit_base,0.7803,0.7703,0.01,0.0042,0.016
+ens_char_tlit_equal,tlit_base,0.7788,0.7703,0.0085,0.0038,0.0132
+ens_char_tlit_tm_tlit_base,tlit_base,0.7808,0.7703,0.0105,0.0052,0.0157
