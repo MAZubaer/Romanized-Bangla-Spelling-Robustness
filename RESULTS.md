@@ -1169,10 +1169,10 @@ tlit only; augmentation for tlit and all HateBERT methods (11c) dropped.
   22,778 Section 9 copies; lambda 1.0), no collapse (min train CE 0.293-0.374), 69-88 min per run.
   Seeds 43 and 44 each ran out of GPU memory once in epoch 1 and finished on the automatic re-run
   (crash rule). Seed 42 clean val 0.792 vs tlit 0.770, so seeds 43/44 were trained. *Source:*
-  `tlit_m10_val.csv`, `tlit_m10_history_l1_seed*.csv`. *Status:* draft.
+  `tlit_m10_val.csv`, `tlit_m10_history_l1_seed*.csv`. *Status:* confirmed (approved 2026-12-09).
 - **F29.2 M10 clean:** 0.783 ± 0.002 vs tlit 0.770 (+0.012 [0.006, 0.020]; threshold matched +0.0132
   [0.0065, 0.0205]); hate precision 0.689 vs 0.671, hate recall 0.689 vs 0.676. Level with the XLM-R M10
-  (0.786; -0.003 [-0.012, +0.005]). *Source:* `tlit_m10_clean.csv`, `tlit_m10_summary.csv`. *Status:* draft.
+  (0.786; -0.003 [-0.012, +0.005]). *Source:* `tlit_m10_clean.csv`, `tlit_m10_summary.csv`. *Status:* confirmed (approved 2026-12-09).
 - **F29.3 M10 robustness and success rule:** vs tlit, significant only on weaker tests: multi-change
   50% -0.010 [-0.017, -0.004], calib2 50% -0.009 [-0.015, -0.003], calib 50% -0.008 [-0.015, -0.002],
   targeted 50% -0.005 and 100% -0.013 [-0.019, -0.007] (matched: multi-change, calib2, targeted). Not
@@ -1181,20 +1181,45 @@ tlit only; augmentation for tlit and all HateBERT methods (11c) dropped.
   tlit -> M10: random 50% 0.110 -> 0.073, multi-change 50% 0.107 -> 0.064, calib2 50% 0.101 -> 0.059,
   targeted 100% 0.124 -> 0.079. Vs the XLM-R M10: no significant drop gap at 0.5; matched, tlit M10 is
   less robust on the targeted attested part 100% (+0.004 [0.000, 0.009]). *Source:*
-  `tlit_m10_vs_reference.csv`, `tlit_m10_success.csv`, `tlit_m10_summary.csv`. *Status:* draft.
+  `tlit_m10_vs_reference.csv`, `tlit_m10_success.csv`, `tlit_m10_summary.csv`. *Status:* confirmed (approved 2026-12-09).
 - **F29.4 M10 seen vs unseen:** extra flips on comments with an unseen new spelling do not shrink:
   M10 - tlit -0.33 [-1.44, +0.80] (random 25%) to +0.30 points (random 50%), every CI includes 0.
-  *Source:* `tlit_m10_extra_flips.csv`. *Status:* draft.
+  *Source:* `tlit_m10_extra_flips.csv`. *Status:* confirmed (approved 2026-12-09).
 - **F29.5 M0 char TF-IDF + tlit:** weight of char TF-IDF chosen on val 0.6. Clean 0.780 ± 0.004, above
   tlit, its best clean member (+0.010 [0.004, 0.016]; equal weights +0.0085; matched +0.0105). Against
   the best member per setting it is more robust on no fair type and less robust than char TF-IDF on
   random 50% (+0.010 [0.002, 0.018]; equal weights also targeted 100% +0.0075 [0.0005, 0.0148]). Success rule: fails
   (all 3 versions). *Source:* `tlit_m0_clean.csv`, `tlit_m0_vs_best_member.csv`, `tlit_m0_success.csv`,
-  `tlit_m0_weights_val.csv`. *Status:* draft.
+  `tlit_m0_weights_val.csv`. *Status:* confirmed (approved 2026-12-09).
 - **F29.6 Reading:** as for XLM-R (F19.3-F19.6), M10 makes tlit more accurate and more stable under
   realistic multi-change, calibrated and key-word noise, but not on the fair types, and it does not
   help with unseen spellings. Rows in `method_comparison.csv` ("M10_phonetic_consistency_tlit",
-  "M0_ensemble_tlit"). *Status:* draft.
+  "M0_ensemble_tlit"). *Status:* confirmed (approved 2026-12-09).
+
+### Section 30: Post-hoc, hate recall drop under M10 (notebook 06; secondary analysis)
+POST-HOC: requested by the user on 2026-12-09, after the step 11b results; it does not change any
+success-rule verdict (F19.6, F29.3 stand). Why recall: the headline (target message) is about missed
+hate (key-word re-spelling cuts hate recall), so we also check whether M10 reduces the loss of hate
+recall, not only the macro-F1 drop. Design: paired bootstrap (1,000 resamples of the test comments,
+seed 42) of hate recall drop (clean minus noisy) of M10 minus that of the clean model of the same
+seed, mean over 3 model seeds and 3 perturbation seeds; fair types only (random, attested, attested
+part of key-word noise); threshold 0.5 and threshold matched (negative = M10 loses less hate recall).
+- **F30.1 tlit M10: less hate recall lost on all 3 fair types.** Random 25% -0.021 [-0.030, -0.012],
+  50% -0.037 [-0.048, -0.025] (recall drop 0.110 -> 0.073); attested 50% -0.017 [-0.026, -0.008]
+  (0.023 -> 0.006); targeted attested part 50% -0.012 [-0.018, -0.006], 100% -0.023 [-0.032,
+  -0.013] (0.048 -> 0.025). Threshold matched also 3 of 3 (random 50% -0.033 [-0.044, -0.020]).
+  Every per-seed gap is negative. *Source:* `m10_recall_drop_posthoc.csv`. *Status:* draft (post-hoc).
+- **F30.2 XLM-R M10: less hate recall lost on 2 of 3 fair types.** Attested 50% -0.012 [-0.020,
+  -0.005] (0.023 -> 0.010); targeted attested part 50% -0.014 [-0.019, -0.008], 100% -0.022 [-0.031,
+  -0.013] (0.046 -> 0.024). Not random (50%: -0.004 [-0.016, +0.006]; the seeds disagree: +0.008,
+  +0.024, -0.046). Threshold matched also 2 of 3. No fair type is significantly worse for either
+  model. *Source:* `m10_recall_drop_posthoc.csv`. *Status:* draft (post-hoc).
+- **F30.3 Reading:** by the pre-registered macro-F1 drop, M10 is more robust on 1 of 3 fair types
+  (XLM-R) and 0 of 3 (tlit); by hate recall drop on 2 and 3. The robustness M10 adds is mostly
+  fewer missed hate comments under re-spelling, which is the error the headline is about, and it
+  survives threshold matching (so it is not only from predicting more hate). Post-hoc and chosen
+  after seeing the 11b recall numbers (C40): supporting evidence only, not a method success.
+  *Status:* draft (post-hoc).
 
 ---
 
@@ -1415,6 +1440,12 @@ tlit only; augmentation for tlit and all HateBERT methods (11c) dropped.
   on TB-OLID val labels (500 comments, never test), so those results are not zero-shot; results
   at threshold 0.5 (no TB-OLID information) are always shown next to them.
 
+- **C40 The recall-drop check of M10 is post-hoc (F30.1-F30.3):** it was chosen after the step 11b
+  report showed smaller hate recall drops for M10, so it can only support, not establish, a
+  robustness gain; the success-rule verdicts (macro-F1 drop) stand. It covers 2 models x 3 fair types
+  x 2 rates x 2 threshold versions (24 tests), so a single significant setting means little; we read
+  only types that agree across rates, seeds and threshold versions.
+
 ---
 
 ## 5. Open questions and pending checks
@@ -1455,13 +1486,17 @@ tlit only; augmentation for tlit and all HateBERT methods (11c) dropped.
   from training on more (keyed and re-spelled) views, not from the consistency term.
   Update (2026-12-08, step 11b): the same pattern holds for tlit: M10 adds +0.012 clean and
   robustness only on weaker tests (multi-change, calibrated, key words), not on the fair types
-  (F29.2-F29.3).
+  (F29.2-F29.3). Post-hoc (2026-12-09, F30.1-F30.3, C40): measured by hate recall drop instead, M10
+  loses less hate under re-spelling on 3 of 3 fair types for tlit and 2 of 3 for XLM-R, also
+  threshold matched: its robustness shows in missed hate rather than in macro-F1.
 - **Phase 3:** TB-OLID Stages 1-4 done (data F20.1-F20.5, in-domain models F21.1-F21.3, noise
   F22.1-F22.5, cross-dataset test F23.1-F23.6); XLM-R training length tested (F24.1-F24.5) and
   Stage 5 done (F25.1-F27.3: no method passes on TB-OLID; approved 2026-12-07). Step 11a done
   (F28.1-F28.8, approved 2026-12-08): tlit and HateBERT measured on both datasets. Step 11 revised
   from the 11a results (PLAN.md): augmentation for tlit and 11c (HateBERT methods) dropped. Step 11b
-  done (F29.1-F29.6, awaiting review): M10 and M0 for tlit fail the success rule. Later: LLM check.
+  done (F29.1-F29.6, approved 2026-12-09): M10 and M0 for tlit fail the success rule; step 11
+  complete. Post-hoc recall check of M10 (F30.1-F30.3). Step 12 (local zero-shot LLM check)
+  pre-registered in PLAN.md, not run.
 - **Why does Romanized pre-training help on TB-OLID but not on BanTH? (open)** tlit gains +0.042 over
   XLM-R on TB-OLID (4,000 training comments) and nothing on BanTH (29,879). One reading: further
   pre-training matters when fine-tuning data are small; another: BanglaTLit-PT texts are closer to
@@ -1723,6 +1758,9 @@ tlit only; augmentation for tlit and all HateBERT methods (11c) dropped.
 - `tlit_m10_thresholds.csv`, `tlit_m10_summary.csv`, `tlit_m10_drops.csv`, `tlit_m10_vs_reference.csv`, `tlit_m10_clean.csv`, `tlit_m10_success.csv`: tlit M10 vs tlit (success rule) and vs the XLM-R M10 (descriptive).
 - `tlit_m10_extra_flips.csv`: seen vs unseen extra flips, M10 minus tlit.
 - `tlit_m0_weights_val.csv`, `tlit_m0_thresholds.csv`, `tlit_m0_summary.csv`, `tlit_m0_drops.csv`, `tlit_m0_vs_members.csv`, `tlit_m0_vs_best_member.csv`, `tlit_m0_clean.csv`, `tlit_m0_success.csv`: M0 ensembles of char TF-IDF and tlit.
+
+**Post-hoc: hate recall drop under M10 (06 §30)**
+- `m10_recall_drop_posthoc.csv`: paired bootstrap of hate recall drop, M10 minus the clean model of the same seed (XLM-R and tlit), fair types, threshold 0.5 and matched, with per-seed gaps (column `note`: post-hoc).
 
 **TB-OLID robustness methods (06 §25-27)**
 - `tbolid_aug_bilstm_history_seed42.csv`, `tbolid_aug_bilstm_history_seed43.csv`, `tbolid_aug_bilstm_history_seed44.csv`, `tbolid_aug_xlmr_long_history_seed42.csv`, `tbolid_aug_xlmr_long_history_seed43.csv`, `tbolid_aug_xlmr_long_history_seed44.csv`, `tbolid_m1_bilstm_history_seed42.csv`, `tbolid_m1_bilstm_history_seed43.csv`, `tbolid_m1_bilstm_history_seed44.csv`, `tbolid_m10_history_l1_seed42.csv`: training histories.

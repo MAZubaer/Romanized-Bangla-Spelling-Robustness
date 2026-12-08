@@ -257,3 +257,38 @@ def method_success(vs_reference, clean, pairs, fair, weaker=()):
                      "weaker_tests_significant": ", ".join(n for n in weaker if g.loc[g["noise"] == n, "significant"].any()) or "none",
                      "fair_types_worse": ", ".join(n for n in fair if g.loc[g["noise"] == n, "worse"].any()) or "none"})
     return pd.DataFrame(rows)
+
+
+def recall_drop_gaps(preds, model_groups, pairs, settings, n_boot=1000, seed=42, noise_seeds=NOISE_SEEDS):
+    """Paired bootstrap of hate-recall drop(model) - hate-recall drop(reference) (negative = the model loses less
+    hate recall under noise). Model seed i is paired with reference seed i (same model seed); every run uses the
+    same resampled test sets; mean over model seeds and perturbation seeds.
+    settings: list of (noise, rate). Also returns each seed's point gap."""
+    y = preds.loc[preds["set"] == "clean", "label"].to_numpy()
+    full = np.arange(len(y))[None, :]
+    idx = np.random.default_rng(seed).integers(0, len(y), size=(n_boot, len(y)))
+    by_set = dict(tuple(preds.groupby("set")))
+
+    def recall(pred, rows):
+        hate = y[rows] == 1
+        return ((pred[rows] == 1) & hate).sum(axis=1) / hate.sum(axis=1)
+
+    def drop(col, noise, rate, rows):
+        clean = recall(by_set["clean"][col].to_numpy(), rows)
+        return np.mean([clean - recall(by_set[f"{noise}_{rate}_seed{p}"][col].to_numpy(), rows) for p in noise_seeds], axis=0)
+
+    rows_out = []
+    for m, ref in pairs:
+        cols, ref_cols = model_groups[m], model_groups[ref]
+        assert [c[-2:] for c in cols] == [c[-2:] for c in ref_cols], "model seeds are not paired"
+        for n, r in settings:
+            gap = np.mean([drop(c, n, r, idx) - drop(o, n, r, idx) for c, o in zip(cols, ref_cols)], axis=0)
+            point = {c[-6:]: (drop(c, n, r, full) - drop(o, n, r, full))[0] for c, o in zip(cols, ref_cols)}
+            rows_out.append({"model": m, "reference": ref, "noise": n, "rate": r,
+                             "recall_drop_model": np.mean([drop(c, n, r, full)[0] for c in cols]),
+                             "recall_drop_reference": np.mean([drop(o, n, r, full)[0] for o in ref_cols]),
+                             "gap": np.mean(list(point.values())), "ci_low": np.percentile(gap, 2.5),
+                             "ci_high": np.percentile(gap, 97.5), **{f"gap_{k}": v for k, v in point.items()}})
+    out = pd.DataFrame(rows_out)
+    out["significant"], out["worse"] = out["ci_high"] < 0, out["ci_low"] > 0
+    return out.round(4)
