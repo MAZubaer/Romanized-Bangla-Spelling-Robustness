@@ -1208,18 +1208,61 @@ part of key-word noise); threshold 0.5 and threshold matched (negative = M10 los
   50% -0.037 [-0.048, -0.025] (recall drop 0.110 -> 0.073); attested 50% -0.017 [-0.026, -0.008]
   (0.023 -> 0.006); targeted attested part 50% -0.012 [-0.018, -0.006], 100% -0.023 [-0.032,
   -0.013] (0.048 -> 0.025). Threshold matched also 3 of 3 (random 50% -0.033 [-0.044, -0.020]).
-  Every per-seed gap is negative. *Source:* `m10_recall_drop_posthoc.csv`. *Status:* draft (post-hoc).
+  Every per-seed gap is negative. *Source:* `m10_recall_drop_posthoc.csv`. *Status:* confirmed as post-hoc (approved 2026-12-09).
 - **F30.2 XLM-R M10: less hate recall lost on 2 of 3 fair types.** Attested 50% -0.012 [-0.020,
   -0.005] (0.023 -> 0.010); targeted attested part 50% -0.014 [-0.019, -0.008], 100% -0.022 [-0.031,
   -0.013] (0.046 -> 0.024). Not random (50%: -0.004 [-0.016, +0.006]; the seeds disagree: +0.008,
   +0.024, -0.046). Threshold matched also 2 of 3. No fair type is significantly worse for either
-  model. *Source:* `m10_recall_drop_posthoc.csv`. *Status:* draft (post-hoc).
+  model. *Source:* `m10_recall_drop_posthoc.csv`. *Status:* confirmed as post-hoc (approved 2026-12-09).
 - **F30.3 Reading:** by the pre-registered macro-F1 drop, M10 is more robust on 1 of 3 fair types
   (XLM-R) and 0 of 3 (tlit); by hate recall drop on 2 and 3. The robustness M10 adds is mostly
   fewer missed hate comments under re-spelling, which is the error the headline is about, and it
   survives threshold matching (so it is not only from predicting more hate). Post-hoc and chosen
   after seeing the 11b recall numbers (C40): supporting evidence only, not a method success.
-  *Status:* draft (post-hoc).
+  *Status:* confirmed as post-hoc (approved 2026-12-09).
+
+### Section 31: Zero-shot LLM check, local models (notebook 06; step 12, pre-registered)
+Pre-registered in PLAN.md on 2026-12-09 before any LLM run. Local only: no API; no comment text
+left the PC. 4-bit models; P(hate) read from the yes/no next-token probabilities (no free text).
+Same 500 test comments for every model (stratified by label and by key-word change; 130 change
+under key-word noise); clean, random 50%, calib2 50%, key-word (targeted) 100% and its matched
+control, 3 perturbation seeds. XLM-R, char TF-IDF and tlit from earlier caches on the same comments.
+- **F31.1 Setup:** Qwen3-4B-Instruct-2507 and Gemma 4 E4B-it (both Apache 2.0). Prompt chosen on 300
+  val comments only, then fixed: P3 (definition + spelling note) for both (val macro-F1 Qwen
+  0.554 / 0.588 / 0.598, Gemma 0.565 / 0.581 / 0.610 for P1 / P2 / P3). Probability on the yes/no
+  tokens 1.000 (Qwen) and 0.996 (Gemma) on test. Matched threshold (val share of XLM-R, 28.6%):
+  Qwen 0.699, Gemma 0.0051 (Gemma predicts hate for only 8.3% of val at 0.5). *Source:*
+  `step12_prompt_choice.csv`, `step12_thresholds.csv`, `step12_run_log.csv`,
+  `step12_test_subset_ids.csv`. *Status:* draft.
+- **F31.2 Clean: far below the trained models.** Macro-F1 Qwen 0.583 (matched 0.584), Gemma 0.568
+  (matched 0.647) vs XLM-R 0.778, char TF-IDF 0.782, tlit 0.782 on the same comments; Qwen - XLM-R
+  -0.196 [-0.250, -0.141], Gemma - XLM-R -0.210 [-0.273, -0.154] (matched -0.132 [-0.188, -0.077]).
+  Qwen over-predicts hate (recall 0.507, precision 0.387); Gemma at 0.5 under-predicts (recall
+  0.197, precision 0.609). *Source:* `step12_clean.csv`, `step12_summary.csv`. *Status:* draft.
+- **F31.3 Smaller drops, from a low level.** Macro-F1 drop at random 50% / calib2 50% / key-word
+  100%: Qwen 0.004 / 0.018 / 0.001, Gemma 0.036 / 0.012 / 0.018 vs XLM-R 0.062 / 0.050 / 0.047 and
+  char TF-IDF 0.023 / 0.037 / 0.029. Vs XLM-R significant for Qwen on random (-0.059 [-0.096,
+  -0.023]) and key words (-0.046 [-0.080, -0.012]), matched on all 3; for Gemma on calib2 (-0.039
+  [-0.074, -0.003]) and key words (-0.029 [-0.059, -0.000]). Vs char TF-IDF only Qwen on key words
+  (-0.028 [-0.057, -0.002]). Hate recall drop: Qwen 0.026 / 0.023 / 0.005, Gemma 0.049 / 0.019 /
+  0.026 vs XLM-R 0.132 / 0.105 / 0.138 and char 0.070 / 0.084 / 0.101 (smaller than XLM-R for both
+  LLMs on all 3, e.g. Qwen key words -0.134 [-0.207, -0.061]). *Source:* `step12_vs_reference.csv`,
+  `step12_recall_vs_reference.csv`, `step12_summary.csv`. *Status:* draft.
+- **F31.4 But the LLM predictions are less stable.** Flip rate at random 50%: Qwen 19.1% (10.4% to
+  non-hate, 8.7% to hate), Gemma 6.6% at 0.5 and 17.3% matched, vs XLM-R 11.2% and char 10.0%;
+  calib2 50%: Qwen 18.0% vs XLM-R 11.7%. Flips go both ways, so totals (macro-F1, recall) change
+  little while single predictions change often. Descriptive (no bootstrap). *Source:*
+  `step12_summary.csv`. *Status:* draft.
+- **F31.5 Key words barely matter for the LLMs.** Key-word minus matched-control drop at 100%: Qwen
+  -0.011 [-0.032, +0.009], Gemma +0.017 [+0.000, +0.034] vs XLM-R +0.042 [+0.018, +0.065], tlit
+  +0.045 [+0.020, +0.071], char TF-IDF +0.021 [+0.001, +0.043]. Hate recall drop, key words vs
+  control: Qwen 0.005 vs 0.028, Gemma 0.026 vs 0.002, XLM-R 0.139 vs 0.001. *Source:*
+  `step12_targeted_vs_control.csv`. *Status:* draft.
+- **F31.6 Reading:** small local zero-shot LLMs are not a better option here: they are about 0.13-0.21
+  macro-F1 below the trained models. Their smaller drops come with a low starting level and less
+  stable predictions, so they are not evidence of real robustness (C41). The key-word vulnerability
+  belongs to classifiers trained on BanTH, which learn the key words; zero-shot models do not rely
+  on them. The target message is unchanged; it is about trained classifiers. *Status:* draft.
 
 ---
 
@@ -1446,6 +1489,18 @@ part of key-word noise); threshold 0.5 and threshold matched (negative = M10 los
   x 2 rates x 2 threshold versions (24 tests), so a single significant setting means little; we read
   only types that agree across rates, seeds and threshold versions.
 
+- **C41 LLM robustness numbers start from a low level (F31.3-F31.4):** a model near chance has
+  less to lose, and flips in both directions cancel in macro-F1 and recall; small LLM drops are not
+  evidence of robustness. Only 500 comments (130 changed by key-word noise), so CIs are wide.
+- **C42 Step 12 models and setup:** two small 4-bit local models only (not large hosted LLMs); one
+  prompt per model chosen on 300 val comments; the LLMs may have seen BanTH (public since
+  2024-25) in pre-training (not checkable). Gemma 4 E4B needed about 9 GB of GPU memory at 4-bit
+  and ran partly in Windows shared memory (slower, same results); the plan's fallback (E2B "if
+  it does not fit 6 GB") was not used because E4B ran (PLAN.md decisions log).
+- **C43 LLM scoring change between models:** Gemma's test scores use the last position only
+  (logits_to_keep=1, after a GPU out-of-memory crash); this is the same computation (8 val
+  comments re-scored: largest difference 0.0001). Qwen was scored before the change.
+
 ---
 
 ## 5. Open questions and pending checks
@@ -1495,8 +1550,10 @@ part of key-word noise); threshold 0.5 and threshold matched (negative = M10 los
   (F28.1-F28.8, approved 2026-12-08): tlit and HateBERT measured on both datasets. Step 11 revised
   from the 11a results (PLAN.md): augmentation for tlit and 11c (HateBERT methods) dropped. Step 11b
   done (F29.1-F29.6, approved 2026-12-09): M10 and M0 for tlit fail the success rule; step 11
-  complete. Post-hoc recall check of M10 (F30.1-F30.3). Step 12 (local zero-shot LLM check)
-  pre-registered in PLAN.md, not run.
+  complete. Post-hoc recall check of M10 (F30.1-F30.3, approved 2026-12-09). Step 12 done
+  (F31.1-F31.6, awaiting review): two local zero-shot LLMs are 0.13-0.21 macro-F1 below the
+  trained models, change less in total under noise but flip more, and do not depend on key words.
+  Phase 3 complete after review.
 - **Why does Romanized pre-training help on TB-OLID but not on BanTH? (open)** tlit gains +0.042 over
   XLM-R on TB-OLID (4,000 training comments) and nothing on BanTH (29,879). One reading: further
   pre-training matters when fine-tuning data are small; another: BanglaTLit-PT texts are closer to
@@ -1761,6 +1818,13 @@ part of key-word noise); threshold 0.5 and threshold matched (negative = M10 los
 
 **Post-hoc: hate recall drop under M10 (06 §30)**
 - `m10_recall_drop_posthoc.csv`: paired bootstrap of hate recall drop, M10 minus the clean model of the same seed (XLM-R and tlit), fair types, threshold 0.5 and matched, with per-seed gaps (column `note`: post-hoc).
+
+**Step 12: zero-shot LLM check, local models (06 §31)**
+- `step12_val_subset_ids.csv`, `step12_test_subset_ids.csv`: fixed subsets (id, label; test also `kw_changed`), seed 42.
+- `step12_llm_val_probabilities.csv`, `step12_llm_probabilities.csv`: P(hate) and yes/no probability mass per comment (no text).
+- `step12_prompt_choice.csv`, `step12_run_log.csv`: val macro-F1 of the 3 prompts and the chosen prompt; smoke tests, speed, GPU memory, disk and deletions.
+- `step12_thresholds.csv`, `step12_summary.csv`, `step12_drops.csv`, `step12_vs_reference.csv`, `step12_clean.csv`: shared evaluation on the subset, LLMs vs XLM-R and char TF-IDF (tlit descriptive).
+- `step12_recall_vs_reference.csv`, `step12_targeted_vs_control.csv`: hate recall drop gaps; key words vs matched control.
 
 **TB-OLID robustness methods (06 §25-27)**
 - `tbolid_aug_bilstm_history_seed42.csv`, `tbolid_aug_bilstm_history_seed43.csv`, `tbolid_aug_bilstm_history_seed44.csv`, `tbolid_aug_xlmr_long_history_seed42.csv`, `tbolid_aug_xlmr_long_history_seed43.csv`, `tbolid_aug_xlmr_long_history_seed44.csv`, `tbolid_m1_bilstm_history_seed42.csv`, `tbolid_m1_bilstm_history_seed43.csv`, `tbolid_m1_bilstm_history_seed44.csv`, `tbolid_m10_history_l1_seed42.csv`: training histories.

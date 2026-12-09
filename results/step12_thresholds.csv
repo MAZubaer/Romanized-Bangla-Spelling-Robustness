@@ -1,0 +1,3 @@
+model,prompt,threshold,val_hate_pct_at_0.5,val_hate_pct_xlmr
+llm_qwen3_4b,P3,0.6987,33.3333,28.5556
+llm_gemma4_e4b,P3,0.0051,8.3333,28.5556

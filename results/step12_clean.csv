@@ -1,0 +1,9 @@
+model,reference,clean_f1,clean_f1_ref,clean_diff,ci_low,ci_high
+llm_qwen3_4b,xlmr_base,0.5826,0.7781,-0.1955,-0.2503,-0.1407
+llm_qwen3_4b,tfidf_char,0.5826,0.7818,-0.1992,-0.2543,-0.1414
+llm_qwen3_4b_tm,xlmr_base,0.584,0.7781,-0.1941,-0.2506,-0.1366
+llm_qwen3_4b_tm,tfidf_char,0.584,0.7818,-0.1978,-0.2577,-0.1424
+llm_gemma4_e4b,xlmr_base,0.5677,0.7781,-0.2104,-0.2725,-0.1539
+llm_gemma4_e4b,tfidf_char,0.5677,0.7818,-0.2141,-0.2765,-0.1528
+llm_gemma4_e4b_tm,xlmr_base,0.6466,0.7781,-0.1315,-0.1876,-0.0765
+llm_gemma4_e4b_tm,tfidf_char,0.6466,0.7818,-0.1352,-0.1913,-0.0763
