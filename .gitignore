@@ -7,6 +7,7 @@ results/bilstm_val_errors.csv
 results/char_types_train.csv
 results/label_check_sample.csv
 results/human/
+results/human.zip
 # large prediction tables that can be regenerated stay local
 results/noisy_predictions.csv
 results/noisy_predictions_aug.csv

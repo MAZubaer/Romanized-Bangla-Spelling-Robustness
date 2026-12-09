@@ -1,0 +1,17 @@
+mode,model,n_train,micro_batch,accum,checkpointing,fits,train_loss_epoch1,val_hate_pct,train_seconds_500,predict_seconds_500,gpu_peak_alloc_mb,gpu_peak_reserved_mb,gpu_free_start_mb,gpu_total_mb,ram_free_gb,device,note
+bilstm,kwaug_bilstm_fasttext (smoke),500,64,1.0,False,,0.6895,,3.6,,57,,5128,6143,3.18,cuda,valid
+xlmr,kwaug_xlmr_base (smoke),500,16,1.0,False,,0.6962,0.0,7.2,0.5,5351,6458.0,5128,6143,1.38,cuda,valid
+byt5,"byt5 probe (512 bytes, fwd+bwd+step)",500,8,,False,False,,,,,7243,7378.0,5128,6143,1.38,cuda,invalid probe: model in eval mode (checkpointing off) and earlier probes in the same process; superseded
+byt5,"byt5 probe (512 bytes, fwd+bwd+step)",500,4,,False,False,,,,,4286,6204.0,5128,6143,2.59,cuda,invalid probe: model in eval mode (checkpointing off) and earlier probes in the same process; superseded
+byt5,"byt5 probe (512 bytes, fwd+bwd+step)",500,8,,True,False,,,,,7243,7390.0,5128,6143,1.36,cuda,invalid probe: model in eval mode (checkpointing off) and earlier probes in the same process; superseded
+byt5,"byt5 probe (512 bytes, fwd+bwd+step)",500,4,,True,False,,,,,4286,6204.0,5128,6143,2.71,cuda,invalid probe: model in eval mode (checkpointing off) and earlier probes in the same process; superseded
+byt5,"byt5 probe (512 bytes, fwd+bwd+step)",500,2,,True,False,,,,,4191,6106.0,5128,6143,2.83,cuda,invalid probe: model in eval mode (checkpointing off) and earlier probes in the same process; superseded
+byt5,"byt5 probe (512 bytes, fwd+bwd+step)",500,4,,False,False,,,,,4424,6032.0,5128,6143,2.6,cuda,"valid: one probe per fresh process, train mode"
+byt5,"byt5 probe (512 bytes, fwd+bwd+step)",500,2,,False,False,,,,,4185,6130.0,5128,6143,2.59,cuda,"valid: one probe per fresh process, train mode"
+byt5,"byt5 probe (512 bytes, fwd+bwd+step)",500,8,,True,True,,,,,4203,4490.0,5128,6143,2.85,cuda,"valid: one probe per fresh process, train mode"
+byt5,"byt5 probe (512 bytes, fwd+bwd+step)",500,4,,True,True,,,,,4183,4518.0,5128,6143,2.68,cuda,"valid: one probe per fresh process, train mode"
+byt5,"byt5 probe (512 bytes, fwd+bwd+step)",500,2,,True,True,,,,,4194,4762.0,5128,6143,2.67,cuda,"valid: one probe per fresh process, train mode"
+byt5,"byt5 probe (512 bytes, fwd+bwd+step)",500,8,,True,True,,,,,4203,4490.0,5128,6143,2.7,cuda,"valid: one probe per fresh process, train mode"
+byt5,byt5_small (smoke),500,8,2.0,True,,0.6916,0.8,19.2,77.8,4348,7706.0,5128,6143,2.28,cuda,superseded: prediction ran without freeing the GPU cache (spilled to shared memory); fixed in src/byt5.py
+byt5,byt5_small (smoke),500,8,2.0,True,,0.6914,0.2,20.1,69.7,4351,7706.0,5128,6143,2.35,cuda,superseded: prediction ran without freeing the GPU cache (spilled to shared memory); fixed in src/byt5.py
+byt5,byt5_small (smoke),500,8,2.0,True,,0.6912,0.2,20.3,6.3,3502,4108.0,5128,6143,3.83,cuda,valid: GPU cache freed before prediction (src/byt5.py free_cache)
